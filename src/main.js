@@ -6,6 +6,7 @@ import m1 from '../results/m1_validation.json';
 import { createEarthScene } from './scenes/earthScene.js';
 import { createEnergyScene } from './scenes/energyScene.js';
 import { createOceanScene } from './scenes/oceanScene.js';
+import { createDensityScene } from './scenes/densityScene.js';
 import { renderPredict, renderSpeak } from './learning/widgets.js';
 import { CHAPTERS } from './story/chapters.js';
 import { pickActive, createTween, changedFrom, litLinks } from './story/engine.js';
@@ -107,7 +108,7 @@ function boot() {
   }
   document.body.classList.toggle('no-webgl', !app.webgl);
 
-  const scenes = [createEarthScene(app), createEnergyScene(app), createOceanScene(app)];
+  const scenes = [createEarthScene(app), createEnergyScene(app), createOceanScene(app), createDensityScene(app)];
   const chapters = CHAPTERS.filter((c) => scenes.some((s) => s.id === c.id));
   const sceneOf = (id) => scenes.find((s) => s.id === id);
   const chapterOf = (id) => chapters.find((c) => c.id === id);
