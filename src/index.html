@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Climate in Motion: an offline, beginner-friendly 3D explainer of observed warming, Earth's energy balance and wind-driven ocean transport.">
+<title>Climate in Motion · three balances you can explain</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<a class="skip" href="#panel">Skip to explanation</a>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true" class="logo"><defs><linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#4aa8ff"/><stop offset="1" stop-color="#ff7a59"/></linearGradient></defs><circle cx="20" cy="20" r="13" fill="none" stroke="url(#lg)" stroke-width="3"/><path d="M5 24c6-5 12 5 18 0s8-6 12-3" fill="none" stroke="#3ad1c5" stroke-width="2.4" stroke-linecap="round"/><circle cx="31" cy="9" r="3.2" fill="#ffc857"/></svg>
+    <div><strong>Climate in Motion</strong><span>Three balances you can explain without equations</span></div>
+  </div>
+  <nav class="tabs" aria-label="Scenes" role="tablist" id="tabs"></nav>
+  <div class="tools" role="toolbar" aria-label="Display options">
+    <button type="button" id="btn-text" aria-pressed="false" title="Text and table view (T)"><span aria-hidden="true">☰</span> Text view</button>
+    <button type="button" id="btn-motion" aria-pressed="false" title="Reduce motion (M)"><span aria-hidden="true">◐</span> Reduce motion</button>
+    <button type="button" id="btn-reset" title="Reset this scene (R)"><span aria-hidden="true">↺</span> Reset</button>
+    <button type="button" id="btn-help" title="Keyboard help (?)" aria-haspopup="dialog"><span aria-hidden="true">?</span><span class="sr-only">Help</span></button>
+  </div>
+</header>
+<main class="layout">
+  <section class="stage" id="stage" aria-label="Interactive scene">
+    <div class="stage-3d" id="stage-3d"></div>
+    <div class="stage-2d" id="stage-2d" hidden></div>
+    <div class="stage-text" id="stage-text" hidden tabindex="-1"></div>
+    <div class="hero" id="hero"></div>
+    <div class="controlbar" id="controlbar"></div>
+    <div class="notice" id="notice" role="status" hidden></div>
+  </section>
+  <aside class="panel" id="panel" tabindex="-1" aria-label="Explanation"></aside>
+</main>
+<div class="sr-only" aria-live="polite" id="live"></div>
+<dialog id="help" aria-labelledby="help-title">
+  <h2 id="help-title">How to use this</h2>
+  <ul class="keys">
+    <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> switch scene</li>
+    <li><kbd>←</kbd> <kbd>→</kbd> previous / next year (scene 1) or step a slider</li>
+    <li><kbd>Space</kbd> play / pause</li>
+    <li><kbd>R</kbd> reset scene · <kbd>T</kbd> text view · <kbd>M</kbd> reduce motion</li>
+    <li>Drag (or use arrow keys on the 3D view) to turn it; scroll or pinch to zoom.</li>
+  </ul>
+  <p>Everything runs offline in this one file. Measured data and toy models are labelled differently: <span class="tag data">measured</span> <span class="tag model">model</span>.</p>
+  <form method="dialog"><button type="submit" class="primary">Close</button></form>
+</dialog>
+<noscript><p class="noscript">This page needs JavaScript for the interactive scenes. The data source and method are described in the source package (docs/DATA.md).</p></noscript>
+<script>/*__JS__*/</script>
+</body>
+</html>

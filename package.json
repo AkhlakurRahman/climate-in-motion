@@ -6,7 +6,7 @@
   "description": "Offline three-scene teaching demo: observed warming (GISTEMP), radiative balance, Ekman transport.",
   "license": "MIT",
   "scripts": {
-    "test": "node --test tests/node/",
+    "test": "node --test \"tests/node/*.test.mjs\"",
     "build": "node scripts/build.mjs",
     "e2e": "node tests/e2e/browser.mjs",
     "package": "node scripts/package.mjs"

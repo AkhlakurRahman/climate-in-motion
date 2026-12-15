@@ -1,0 +1,27 @@
+
+> climate-in-motion@0.1.0 test
+> node --test "tests/node/*.test.mjs"
+
+✔ decodeFrame restores centi-kelvin values and NaN for missing (2.971704ms)
+✔ nearestYear snaps to available frame years (0.270981ms)
+✔ describeYear produces a plain-language summary with signed numbers and units (0.878841ms)
+✔ real payload: frames decode to 90x180, change between years and Leipzig is readable (20.760857ms)
+✔ zero anomaly is near-neutral (light) (1.490256ms)
+✔ positive anomalies are red-dominant, negative blue-dominant (0.222306ms)
+✔ lightness is monotonic away from zero (readable without hue) (1.585295ms)
+✔ values beyond the limit are clamped (1.099229ms)
+✔ missing data uses a distinct grey (0.261241ms)
+✔ legend stops span -LIMIT..LIMIT symmetrically (0.27324ms)
+✔ lonLatToUV maps 180W/90N to top-left and 180E/90S to bottom-right (uv.y = 1 at north) (1.951394ms)
+✔ lonLatToVector agrees with THREE.SphereGeometry vertices at the same UV (5.288661ms)
+✔ cardinal directions: north pole is +y, Greenwich/equator is +x, 90E is -z (0.213455ms)
+✔ vectorToLonLat inverts lonLatToVector (Leipzig) (0.301612ms)
+✔ cellIndex uses data layout row 0 = 89N, col 0 = 179W on a 2-degree grid (0.413348ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 154.940499

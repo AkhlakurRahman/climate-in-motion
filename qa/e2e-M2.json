@@ -1,0 +1,156 @@
+{
+ "when": "2026-12-15T02:44:56.484Z",
+ "dist_bytes": 1500759,
+ "chromium": "/home/rabby/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+ "gates": [
+  "M2"
+ ],
+ "passed": 24,
+ "failed": 0,
+ "results": [
+  {
+   "gate": "M2",
+   "name": "page boots with WebGL",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "render loop advances",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "default year is latest complete year (2025)",
+   "ok": true,
+   "detail": "2025"
+  },
+  {
+   "gate": "M2",
+   "name": "globe mesh built",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "ArrowLeft moves to previous snapshot (2024)",
+   "ok": true,
+   "detail": "2024"
+  },
+  {
+   "gate": "M2",
+   "name": "texture changes with year",
+   "ok": true,
+   "detail": "2f5f97cb -> d2bb2b0f"
+  },
+  {
+   "gate": "M2",
+   "name": "slider to 0 selects 1880 and sets aria-valuetext",
+   "ok": true,
+   "detail": "1880: global −0.20 kelvin"
+  },
+  {
+   "gate": "M2",
+   "name": "year box shows 1880",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "legend shows scale, baseline and no-data key",
+   "ok": true,
+   "detail": "\n          \n          −4−20+2≥+4 K\n          vs 1951–1980 average no data\n        "
+  },
+  {
+   "gate": "M2",
+   "name": "measured-data tag visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "projection: centre click on Leipzig view reads 51°N 12°E",
+   "ok": true,
+   "detail": "51°N 12°E: +2.22 K"
+  },
+  {
+   "gate": "M2",
+   "name": "projection: probe value equals data cell value",
+   "ok": true,
+   "detail": "51°N 12°E: +2.22 K vs +2.22"
+  },
+  {
+   "gate": "M2",
+   "name": "Leipzig 2025 value matches Node decode of payload",
+   "ok": true,
+   "detail": "2.22 vs 2.2200000286102295"
+  },
+  {
+   "gate": "M2",
+   "name": "text view lists every snapshot",
+   "ok": true,
+   "detail": "19"
+  },
+  {
+   "gate": "M2",
+   "name": "text view has plain-language description and NASA column",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "no external network requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "no-WebGL: app reports fallback",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "no-WebGL: 2D map shown with notice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "no-WebGL: year control still works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "no-WebGL: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "mobile: no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M2",
+   "name": "mobile: slider visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "mobile: no errors",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}
