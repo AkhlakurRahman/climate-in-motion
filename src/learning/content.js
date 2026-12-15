@@ -103,6 +103,25 @@ export const LEARNING = {
         keyTerms: ['salt', 'feedback', 'two stable states', 'threshold', 'hysteresis'] },
     ],
   },
+  seaice: {
+    predict: {
+      question: 'Two floes sit in the same −20 °C air: one is 0.5 m thick, the other 2 m. Which grows faster at its base, and by how much?',
+      options: [
+        { label: 'The thick one: it has more ice for water to freeze onto', feedback: 'Thickness works against growth: the heat must be conducted through the whole slab, and a thick slab conducts less.' },
+        { label: 'Both the same: the air is equally cold', feedback: 'The air is the same, but the conducted heat flux k(T_f − T_a)/h depends on the thickness h too.' },
+        { label: 'The thin one, about 2 times faster', feedback: 'Close: the thin one wins, but the rate scales as 1/h, and 2 m is four times 0.5 m.' },
+        { label: 'The thin one, about 4 times faster', correct: true, feedback: 'Yes. Growth ∝ 1/h, so a quarter of the thickness grows four times faster. That is why thickness grows like √t.' },
+      ],
+    },
+    speak: [
+      { seconds: 30, target: 'sea ice growth', prompt: 'Why does sea ice grow at the bottom, and why does thick ice grow slowly?',
+        answer: 'Cold air removes heat from the top of the ice. That heat is conducted up through the ice from the water at the base, which sits at the freezing point of sea water, about −1.8 °C, so water freezes onto the bottom. The conductive flux is k times the temperature difference divided by the thickness, so thick ice conducts less heat and grows slower; thickness grows like the square root of time.',
+        keyTerms: ['conducted', 'bottom', 'freezing point', 'thickness', 'square root'] },
+      { seconds: 90, target: 'sea ice drift', prompt: 'Which forces move sea ice in free drift, and why does it move to the right of the wind in the Northern Hemisphere?',
+        answer: 'A scale analysis of the sea-ice momentum equation shows that air stress, ocean stress and internal stress are the largest terms, about 0.1 N m⁻²; the Coriolis force is about ten times smaller, and acceleration and sea-surface tilt are smaller still. In free drift the floes do not interact, so internal stress is zero and, to first order, air stress balances ocean stress, with the Coriolis force as a smaller correction. The ice then moves at roughly two percent of the wind speed. Because the Coriolis force acts to the right in the Northern Hemisphere and the water drag is turned by the Ekman angle, the drift is deflected to the right of the wind; in the Southern Hemisphere it is deflected to the left.',
+        keyTerms: ['air stress', 'ocean stress', 'Coriolis', 'free drift', 'right'] },
+    ],
+  },
 };
 
 export function gradePrediction(sceneId, optionIndex) {

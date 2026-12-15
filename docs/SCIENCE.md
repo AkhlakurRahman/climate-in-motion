@@ -57,6 +57,26 @@ converges to both stable branches, collapse beyond E = 1/4, hysteresis sweep (co
 prediction answer agrees with the model; browser: analytic state via UI, reversal with particles, hysteresis
 through the UI, salt conserved, labels readable, plot dot, fallbacks.
 
+## Scene 6 · Sea ice (toy model; lecture 05 Cryosphere, slides 2–3, 6–7)
+Growth (slide 3): F_c = k_i(T_a − T_f)/h, F_c + L_f ρ_i ḣ = 0 → ḣ = −k_i(T_a − T_f)/(L_f ρ_i h), T_f = −1.8 °C;
+stepped exactly as h² ← h² + 2k_i(T_f − T_a)Δt/(ρ_i L_f) (Stefan, valid from open water). No growth for T_a ≥ T_f.
+Melt: illustrative 1 cm day⁻¹ K⁻¹ above 0 °C (not from the lecture; real melt is mostly radiative); nothing between T_f and 0 °C.
+Drift (slides 6–7, free drift ∇·σ = 0): 0 = ρ_aC_a|u_a|u_a + ρ_wC_w|u_o − u|R_θ(u_o − u) − m f k×(u − u_o), where the
+sea-surface tilt term is taken to balance a geostrophic ocean current (−mg∇h = m f k×u_o). Solved exactly in complex
+form v = τ_a/(ρ_wC_w|v|e^{iθ} + i m f), |v| by bisection; θ and f change sign in the south.
+| Symbol | Value | Status |
+|---|---|---|
+| k_i, ρ_i, L_f | 2.0 W m⁻¹ K⁻¹, 917 kg m⁻³, 3.34×10⁵ J kg⁻¹ | typical values (assumption) |
+| C_a, C_w, ρ_w | 0.0012, 0.0055, 1000 kg m⁻³ | slide 6 |
+| ρ_a, θ | 1.3 kg m⁻³, 20° (slide range 0–34°) | assumption |
+| φ | ±80°, ocean at rest in the UI | assumption |
+Checks: 120 days at −20 °C from 0.1 m → 1.57 m; wind factor √(ρ_aC_a/ρ_wC_w) = 1.7 %; 10 m s⁻¹ wind at 80°N, 1.5 m ice →
+≈ 0.16 m s⁻¹, ≈ 31–34° right of the wind. Snow cover, ocean heat flux, internal ice stress and ridging are not modelled.
+Tests (`seaice.test.mjs`, `seaiceContent.test.mjs`, e2e gate M10): slide-3 rate, no growth at/above T_f, Stefan law
+independent of step size and √t, thinner/colder grows faster, melt season, free-drift limiting cases, NH right / SH
+left mirror, ice moves with the current without wind, slide-7 balance residual < 10⁻⁹ N m⁻² and scales; browser:
+no growth in the UI, Stefan law via the UI, 3D thickness = h, labels, melt, hemisphere drift, plot dot, fallbacks, mobile.
+
 ## Learning layer
 `src/learning/content.js`: one prediction and a 30 s + 90 s oral prompt per scene; model answers are
 tested to contain their key terms; the five M6 teach-back targets (anomaly vs absolute, unequal warming,

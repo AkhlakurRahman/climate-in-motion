@@ -8,6 +8,7 @@ import { createEnergyScene } from './scenes/energyScene.js';
 import { createOceanScene } from './scenes/oceanScene.js';
 import { createDensityScene } from './scenes/densityScene.js';
 import { createStommelScene } from './scenes/stommelScene.js';
+import { createSeaIceScene } from './scenes/seaiceScene.js';
 import { renderPredict, renderSpeak } from './learning/widgets.js';
 import { CHAPTERS } from './story/chapters.js';
 import { pickActive, createTween, changedFrom, litLinks } from './story/engine.js';
@@ -109,7 +110,7 @@ function boot() {
   }
   document.body.classList.toggle('no-webgl', !app.webgl);
 
-  const scenes = [createEarthScene(app), createEnergyScene(app), createOceanScene(app), createDensityScene(app), createStommelScene(app)];
+  const scenes = [createEarthScene(app), createEnergyScene(app), createOceanScene(app), createDensityScene(app), createStommelScene(app), createSeaIceScene(app)];
   const chapters = CHAPTERS.filter((c) => scenes.some((s) => s.id === c.id));
   const sceneOf = (id) => scenes.find((s) => s.id === id);
   const chapterOf = (id) => chapters.find((c) => c.id === id);

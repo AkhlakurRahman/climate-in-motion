@@ -8,13 +8,14 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { gateM7 } from './gates/m7.mjs';
 import { gateM8 } from './gates/m8.mjs';
 import { gateM9 } from './gates/m9.mjs';
+import { gateM10 } from './gates/m10.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const DIST = path.join(root, 'dist/index.html');
 const SHOTS = path.join(root, 'qa/screenshots');
 mkdirSync(SHOTS, { recursive: true });
 const URL_ = pathToFileURL(DIST).href;
-const gates = process.argv.slice(2).length ? process.argv.slice(2) : ['M2', 'M3', 'M4', 'M5', 'M7', 'M8', 'M9'];
+const gates = process.argv.slice(2).length ? process.argv.slice(2) : ['M2', 'M3', 'M4', 'M5', 'M7', 'M8', 'M9', 'M10'];
 
 const CHROME = process.env.CIM_CHROME || path.join(os.homedir(), '.cache/ms-playwright/chromium-1255/chrome-linux64/chrome');
 const SHORT_TMP = path.join(os.homedir(), '.cache/cimpw');
@@ -446,7 +447,7 @@ async function gateM5() {
 }
 
 const H = { open, check, dbg, shot, SHOTS, DIST, root };
-const GATES = { M2: gateM2, M3: gateM3, M4: gateM4, M5: gateM5, M7: () => gateM7(H), M8: () => gateM8(H), M9: () => gateM9(H) };
+const GATES = { M2: gateM2, M3: gateM3, M4: gateM4, M5: gateM5, M7: () => gateM7(H), M8: () => gateM8(H), M9: () => gateM9(H), M10: () => gateM10(H) };
 for (const g of gates) {
   if (!GATES[g]) { console.log(`skip ${g} (not implemented yet)`); continue; }
   try { await GATES[g](); } catch (e) { check(g, 'gate ran without exception', false, e.stack || e.message); }

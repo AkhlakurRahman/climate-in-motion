@@ -1,0 +1,24 @@
+{
+ "when": "2026-12-15T07:22:01.616Z",
+ "dist_bytes": 1640692,
+ "chromium": "/home/rabby/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+ "gates": [
+  "M10"
+ ],
+ "passed": 0,
+ "failed": 2,
+ "results": [
+  {
+   "gate": "M10",
+   "name": "sea-ice chapter exists as chapter 6",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "gate": "M10",
+   "name": "gate ran without exception",
+   "ok": false,
+   "detail": "TypeError: Cannot read properties of undefined (reading 'day')\n    at file:///home/rabby/Personal%20Project/Studies/Meteorology/Summer%20Semester%2026/Dynamics%20of%20the%20Global%20Climate%20System/Climate%20in%20Motion/tests/e2e/gates/m10.mjs:25:103\n    at gateM10 (file:///home/rabby/Personal%20Project/Studies/Meteorology/Summer%20Semester%2026/Dynamics%20of%20the%20Global%20Climate%20System/Cli"
+  }
+ ]
+}
