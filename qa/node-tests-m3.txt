@@ -1,0 +1,43 @@
+
+> climate-in-motion@0.1.0 test
+> node --test "tests/node/*.test.mjs"
+
+✔ decodeFrame restores centi-kelvin values and NaN for missing (3.618579ms)
+✔ nearestYear snaps to available frame years (0.316795ms)
+✔ describeYear produces a plain-language summary with signed numbers and units (0.536231ms)
+✔ real payload: frames decode to 90x180, change between years and Leipzig is readable (18.918151ms)
+✔ zero anomaly is near-neutral (light) (1.44259ms)
+✔ positive anomalies are red-dominant, negative blue-dominant (0.229007ms)
+✔ lightness is monotonic away from zero (readable without hue) (1.450491ms)
+✔ values beyond the limit are clamped (1.034983ms)
+✔ missing data uses a distinct grey (0.207068ms)
+✔ legend stops span -LIMIT..LIMIT symmetrically (0.229427ms)
+✔ geometry: sphere area is exactly 4x the intercepting disc (1.783819ms)
+✔ lecture values: S0/4 = 340, absorbed (1-α)S0/4 = 238, emission temperature ≈ 255 K (0.381364ms)
+✔ CO2 forcing: zero at the reference concentration (0.232086ms)
+✔ CO2 forcing: sign follows the concentration change (0.223435ms)
+✔ CO2 forcing: doubling gives 5.35 ln 2 = 3.71 W/m2 and is logarithmic (0.247982ms)
+✔ CO2 forcing rejects non-physical concentrations (0.37673ms)
+✔ aerosol forcing is illustrative cooling: never positive, adds to CO2 forcing (0.314804ms)
+✔ feedback parameter uses the lecture sign convention (λ < 0) and gives ECS ≈ 3 K (0.282163ms)
+✔ TOA imbalance ΔR = F + λΔT: zero at equilibrium, positive right after forcing (0.28604ms)
+✔ heat capacity and timescale have sensible units (100 m mixed layer → ~10 years) (0.368057ms)
+✔ transient warming lags equilibrium: 63 % after one τ, never overshoots (0.5047ms)
+✔ time stepping is exact: many small steps equal one big step (2.857016ms)
+✔ restoration: removing the forcing returns temperature to zero while energy is lost (2.885772ms)
+✔ zero forcing keeps the climate at rest (0.253486ms)
+✔ aerosol cooling offsets part of the CO2 warming (0.135712ms)
+✔ outgoing longwave balances absorbed sunlight at equilibrium (OLR = ASR − ΔR) (0.203531ms)
+✔ lonLatToUV maps 180W/90N to top-left and 180E/90S to bottom-right (uv.y = 1 at north) (1.961937ms)
+✔ lonLatToVector agrees with THREE.SphereGeometry vertices at the same UV (5.317159ms)
+✔ cardinal directions: north pole is +y, Greenwich/equator is +x, 90E is -z (0.226588ms)
+✔ vectorToLonLat inverts lonLatToVector (Leipzig) (0.277125ms)
+✔ cellIndex uses data layout row 0 = 89N, col 0 = 179W on a 2-degree grid (0.414427ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 242.475063

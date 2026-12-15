@@ -137,7 +137,102 @@ async function gateM2() {
   await mo.ctx.close();
 }
 
-const GATES = { M2: gateM2 };
+// ------------------------------------------------------------------ M3 · Energy balance
+async function gateM3() {
+  const G = 'M3';
+  const { ctx, page, external, errors } = await open();
+  await page.locator('#panel').focus();
+  await page.keyboard.press('2');
+  check(G, 'key 2 opens energy scene', (await page.evaluate(() => window.__CIM.scene())) === 'energy');
+  check(G, 'tab marked selected', (await page.locator('#tab-energy').getAttribute('aria-selected')) === 'true');
+  await page.evaluate(() => window.__CIM.api('energy').pause());
+  let d = await dbg(page, 'energy');
+  check(G, 'zero: 280 ppm, no aerosol → F = 0, ΔR = 0, ΔT = 0', d.F === 0 && d.R === 0 && d.T === 0 && d.Teq === 0, JSON.stringify(d));
+  check(G, 'zero: outgoing = absorbed 238 W m⁻²', Math.abs(d.olr - 238) < 1e-9, d.olr);
+  // geometry
+  await page.locator('#g-spread').fill('0');
+  const disc = await page.locator('#g-spreadv').textContent();
+  await page.locator('#g-spread').fill('100');
+  const sphere = await page.locator('#g-spreadv').textContent();
+  d = await dbg(page, 'energy');
+  check(G, 'geometry: disc 1360 → sphere 340 W m⁻² (4:1)', /1360/.test(disc) && /340/.test(sphere), `${disc} | ${sphere}`);
+  check(G, 'geometry: 3D skin morph reaches sphere', d.morph === 1, d.morph);
+  await page.waitForTimeout(300);
+  await shot(page, 'm3-sphere-340.png');
+  await page.locator('#g-spread').fill('0');
+  // doubling
+  await page.getByRole('button', { name: 'Double 560' }).click();
+  d = await dbg(page, 'energy');
+  check(G, 'doubling: F = 5.35 ln 2 = 3.71 W m⁻²', Math.abs(d.F - 5.35 * Math.log(2)) < 1e-9 && /\+3\.71/.test(await page.locator('#g-chips').textContent()), d.F);
+  check(G, 'doubling: imbalance positive at t=0 (planet gains energy)', d.R > 3.7 && d.T === 0);
+  const tau = await page.evaluate(() => 1025 * 3990 * 100 / 1.25 / (365.25 * 86400));
+  await page.evaluate((t) => window.__CIM.api('energy').advance(t), tau);
+  d = await dbg(page, 'energy');
+  check(G, 'transient: after one τ, ΔT ≈ 63 % of equilibrium and below it', Math.abs(d.T / d.Teq - (1 - Math.exp(-1))) < 0.01 && d.T < d.Teq, `${d.T.toFixed(3)} / ${d.Teq.toFixed(3)}`);
+  await page.waitForTimeout(300);
+  await shot(page, 'm3-doubled-transient.png');
+  await page.evaluate(() => window.__CIM.api('energy').advance(200));
+  d = await dbg(page, 'energy');
+  check(G, 'equilibrium: ΔR → 0 and ΔT → −F/λ ≈ 2.97 K', Math.abs(d.R) < 0.01 && Math.abs(d.T - 2.966) < 0.01, `R=${d.R} T=${d.T}`);
+  // restoration
+  await page.getByRole('button', { name: 'Pre-industrial 280' }).click();
+  d = await dbg(page, 'energy');
+  check(G, 'restoration: back to 280 → planet loses energy (ΔR < 0)', d.R < -3.5, d.R);
+  await page.evaluate(() => window.__CIM.api('energy').advance(200));
+  d = await dbg(page, 'energy');
+  check(G, 'restoration: ΔT returns to 0', Math.abs(d.T) < 0.01, d.T);
+  // sign
+  await page.locator('#g-co2').fill('200');
+  d = await dbg(page, 'energy');
+  check(G, 'sign: less CO₂ than 280 → negative forcing and cooling', d.F < 0 && d.Teq < 0, d.F);
+  await page.locator('#g-co2').fill('280');
+  await page.locator('#g-aer').fill('-1');
+  d = await dbg(page, 'energy');
+  check(G, 'sign: aerosol −1 W m⁻² alone → F = −1, cooling', Math.abs(d.F + 1) < 1e-9 && d.Teq < 0, d.F);
+  await page.locator('#g-co2').fill('420');
+  d = await dbg(page, 'energy');
+  check(G, 'aerosol offsets part of CO₂ forcing', Math.abs(d.F - (5.35 * Math.log(420 / 280) - 1)) < 1e-9, d.F);
+  const panel = await page.locator('#panel').textContent();
+  check(G, 'assumptions and units shown', /λ = −1\.25|λ = -1\.25/.test(panel) && /W m⁻²/.test(panel) && /assumption/.test(panel) && /illustrative/.test(panel) && /5\.35/.test(panel) && /100 m/.test(panel));
+  check(G, 'model/illustrative tags visible', (await page.locator('.controlbar .tag.model').isVisible()) && (await page.locator('.controlbar .tag.illus').isVisible()));
+  await page.keyboard.press('r');
+  d = await dbg(page, 'energy');
+  check(G, 'reset returns to balanced 280 ppm', d.co2 === 280 && d.aerosol === 0 && d.T === 0);
+  await page.locator('#panel').focus();
+  await page.getByRole('button', { name: 'Double 560' }).click();
+  await page.waitForTimeout(2500); // model time runs live
+  d = await dbg(page, 'energy');
+  check(G, 'live model time advances when playing', d.since > 5 && d.T > 0, d.since);
+  await shot(page, 'm3-live.png');
+  await page.keyboard.press('t');
+  const tv = await page.locator('#stage-text').textContent();
+  check(G, 'text view gives table with units', /W m⁻²/.test(tv) && /Equilibrium/.test(tv));
+  await page.keyboard.press('t');
+  check(G, 'no external requests', external.length === 0, external.join(', '));
+  check(G, 'no console errors', errors.length === 0, errors.join(' | '));
+  await ctx.close();
+
+  const nw = await open({ noWebGL: true, hash: '#energy' });
+  await nw.page.getByRole('button', { name: 'Double 560' }).click();
+  await nw.page.waitForTimeout(1200);
+  const svg = await nw.page.locator('#stage-2d svg').getAttribute('aria-label');
+  check(G, 'no-WebGL: SVG diagram with live numbers', /gain/.test(svg) && /absorbs 238/.test(svg), svg);
+  await shot(nw.page, 'm3-no-webgl.png');
+  check(G, 'no-WebGL: no errors', nw.errors.length === 0, nw.errors.join(' | '));
+  await nw.ctx.close();
+
+  const mo = await open({ viewport: { width: 390, height: 844 }, isMobile: true, hash: '#energy' });
+  check(G, 'mobile: no horizontal overflow', (await mo.page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)) <= 0);
+  await mo.page.getByRole('button', { name: 'Double 560' }).click();
+  await mo.page.waitForTimeout(1500);
+  await mo.page.evaluate(() => window.scrollTo(0, 0));
+  await mo.page.waitForTimeout(200);
+  await shot(mo.page, 'm3-mobile.png');
+  check(G, 'mobile: no errors', mo.errors.length === 0, mo.errors.join(' | '));
+  await mo.ctx.close();
+}
+
+const GATES = { M2: gateM2, M3: gateM3 };
 for (const g of gates) {
   if (!GATES[g]) { console.log(`skip ${g} (not implemented yet)`); continue; }
   try { await GATES[g](); } catch (e) { check(g, 'gate ran without exception', false, e.stack || e.message); }

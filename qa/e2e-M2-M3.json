@@ -1,0 +1,313 @@
+{
+ "when": "2026-12-15T02:52:55.809Z",
+ "dist_bytes": 1543313,
+ "chromium": "/home/rabby/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+ "gates": [
+  "M2",
+  "M3"
+ ],
+ "passed": 50,
+ "failed": 0,
+ "results": [
+  {
+   "gate": "M2",
+   "name": "page boots with WebGL",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "render loop advances",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "default year is latest complete year (2025)",
+   "ok": true,
+   "detail": "2025"
+  },
+  {
+   "gate": "M2",
+   "name": "globe mesh built",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "ArrowLeft moves to previous snapshot (2024)",
+   "ok": true,
+   "detail": "2024"
+  },
+  {
+   "gate": "M2",
+   "name": "texture changes with year",
+   "ok": true,
+   "detail": "2f5f97cb -> d2bb2b0f"
+  },
+  {
+   "gate": "M2",
+   "name": "slider to 0 selects 1880 and sets aria-valuetext",
+   "ok": true,
+   "detail": "1880: global −0.20 kelvin"
+  },
+  {
+   "gate": "M2",
+   "name": "year box shows 1880",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "legend shows scale, baseline and no-data key",
+   "ok": true,
+   "detail": "\n          \n          −4−20+2≥+4 K\n          vs 1951–1980 average no data\n        "
+  },
+  {
+   "gate": "M2",
+   "name": "measured-data tag visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "projection: centre click on Leipzig view reads 51°N 12°E",
+   "ok": true,
+   "detail": "51°N 12°E: +2.22 K"
+  },
+  {
+   "gate": "M2",
+   "name": "projection: probe value equals data cell value",
+   "ok": true,
+   "detail": "51°N 12°E: +2.22 K vs +2.22"
+  },
+  {
+   "gate": "M2",
+   "name": "Leipzig 2025 value matches Node decode of payload",
+   "ok": true,
+   "detail": "2.22 vs 2.2200000286102295"
+  },
+  {
+   "gate": "M2",
+   "name": "text view lists every snapshot",
+   "ok": true,
+   "detail": "19"
+  },
+  {
+   "gate": "M2",
+   "name": "text view has plain-language description and NASA column",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "no external network requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "no-WebGL: app reports fallback",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "no-WebGL: 2D map shown with notice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "no-WebGL: year control still works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "no-WebGL: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "mobile: no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M2",
+   "name": "mobile: slider visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "mobile: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "key 2 opens energy scene",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "tab marked selected",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "zero: 280 ppm, no aerosol → F = 0, ΔR = 0, ΔT = 0",
+   "ok": true,
+   "detail": "{\"co2\":280,\"aerosol\":0,\"F\":0,\"T\":0,\"Teq\":0,\"R\":0,\"olr\":237.99999999999997,\"t\":0,\"since\":0,\"spread\":0,\"playing\":false,\"morph\":0}"
+  },
+  {
+   "gate": "M3",
+   "name": "zero: outgoing = absorbed 238 W m⁻²",
+   "ok": true,
+   "detail": "237.99999999999997"
+  },
+  {
+   "gate": "M3",
+   "name": "geometry: disc 1360 → sphere 340 W m⁻² (4:1)",
+   "ok": true,
+   "detail": "0 % · 1360 W m⁻² | 100 % · 340 W m⁻²"
+  },
+  {
+   "gate": "M3",
+   "name": "geometry: 3D skin morph reaches sphere",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "gate": "M3",
+   "name": "doubling: F = 5.35 ln 2 = 3.71 W m⁻²",
+   "ok": true,
+   "detail": "3.708337415995707"
+  },
+  {
+   "gate": "M3",
+   "name": "doubling: imbalance positive at t=0 (planet gains energy)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "transient: after one τ, ΔT ≈ 63 % of equilibrium and below it",
+   "ok": true,
+   "detail": "1.875 / 2.967"
+  },
+  {
+   "gate": "M3",
+   "name": "equilibrium: ΔR → 0 and ΔT → −F/λ ≈ 2.97 K",
+   "ok": true,
+   "detail": "R=5.715511619541758e-9 T=2.966669928224156"
+  },
+  {
+   "gate": "M3",
+   "name": "restoration: back to 280 → planet loses energy (ΔR < 0)",
+   "ok": true,
+   "detail": "-3.7083374102801954"
+  },
+  {
+   "gate": "M3",
+   "name": "restoration: ΔT returns to 0",
+   "ok": true,
+   "detail": "1.2429096748235121e-8"
+  },
+  {
+   "gate": "M3",
+   "name": "sign: less CO₂ than 280 → negative forcing and cooling",
+   "ok": true,
+   "detail": "-1.8001264659234888"
+  },
+  {
+   "gate": "M3",
+   "name": "sign: aerosol −1 W m⁻² alone → F = −1, cooling",
+   "ok": true,
+   "detail": "-1"
+  },
+  {
+   "gate": "M3",
+   "name": "aerosol offsets part of CO₂ forcing",
+   "ok": true,
+   "detail": "1.1692383283786794"
+  },
+  {
+   "gate": "M3",
+   "name": "assumptions and units shown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "model/illustrative tags visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "reset returns to balanced 280 ppm",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "live model time advances when playing",
+   "ok": true,
+   "detail": "13.600000000000003"
+  },
+  {
+   "gate": "M3",
+   "name": "text view gives table with units",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "no external requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "no-WebGL: SVG diagram with live numbers",
+   "ok": true,
+   "detail": "Diagram: Sun on the left sends sunlight to Earth's disc; Earth absorbs 238, reflects 102 and emits 236.1 W per square metre; net gain 1.85."
+  },
+  {
+   "gate": "M3",
+   "name": "no-WebGL: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "mobile: no horizontal overflow",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "mobile: no errors",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import data from './generated/climate_data.json';
 import m1 from '../results/m1_validation.json';
 import { createEarthScene } from './scenes/earthScene.js';
+import { createEnergyScene } from './scenes/energyScene.js';
 
 export const VERSION = '0.1.0';
 
@@ -46,7 +47,7 @@ function boot() {
   }
   document.body.classList.toggle('no-webgl', !app.webgl);
 
-  const scenes = [createEarthScene(app)];
+  const scenes = [createEarthScene(app), createEnergyScene(app)];
   const tabs = $('tabs');
   tabs.innerHTML = scenes.map((s) => `<button class="tab" role="tab" id="tab-${s.id}" aria-controls="panel" aria-selected="false" data-id="${s.id}" style="--tabc:${s.color}"><span class="num">${s.num}</span>${s.label}</button>`).join('');
   tabs.addEventListener('click', (e) => { const b = e.target.closest('.tab'); if (b) activate(b.dataset.id); });
@@ -133,6 +134,8 @@ function boot() {
     reduced: () => app.reducedMotion, text: () => app.textView,
     debug: (id) => scenes.find((s) => s.id === (id ?? app.active.id))?.debug?.(),
     scenes: () => scenes.map((s) => s.id),
+    api: (id) => scenes.find((s) => s.id === id)?.api,
+    activate: (id) => activate(id),
   };
   const fromHash = location.hash.replace('#', '');
   activate(scenes.some((s) => s.id === fromHash) ? fromHash : scenes[0].id);
