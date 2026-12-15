@@ -36,6 +36,22 @@ Tests (`ekman.test.mjs`): f sign, stress, |M|, 90° right, hemisphere reversal, 
 exclusion, 45° surface, e^(−z/D) decay and turning, spiral integral = bulk transport (0.2 %),
 transport independent of A_z.
 
+## Scene 4 · Seawater density (toy model; lecture 03 Ocean, slides 1 and 4)
+| Symbol | Value | Status |
+|---|---|---|
+| ρ(T,S,p) | ρ₀[1 − α(T−T₀) + β(S−S₀) + γp] | linear equation of state (lecture form) |
+| ρ₀, T₀, S₀ | 1027 kg m⁻³, 10 °C, 35 g kg⁻¹ | reference state |
+| α, β, γ | 1.67×10⁻⁴ K⁻¹, 7.8×10⁻⁴ (g/kg)⁻¹, 4.39×10⁻¹⁰ Pa⁻¹ | typical textbook values (assumption) |
+| p | ρ₀ g z, g = 9.81 m s⁻² | hydrostatic, relative to the surface |
+| column | T = 1 + 17 e^(−z/700 m) °C, S = 34.7 + 0.5 e^(−z/400 m) g kg⁻¹, 0–3000 m | illustrative stratified profile |
+| parcel speed | 800 m per model-second per kg m⁻³ of Δρ, capped at 250 | illustrative animation rate, not a real sinking speed |
+Buoyancy compares potential densities (σ, pressure term cancels at the same depth); the neutral depth is
+found by bisection; the parcel never crosses it. Sliders: T −2…30 °C, S 30…40 g kg⁻¹, depth 0…3000 m.
+Tests (`density.test.mjs`, `densityContent.test.mjs`): ρ(T₀,S₀,0) = ρ₀; ∂ρ/∂T < 0, ∂ρ/∂S > 0, ∂ρ/∂p > 0;
+all slider corners within 1000–1050 kg m⁻³; stable column; pressure cancels in buoyancy; ambient water's
+neutral depth = its own depth; float/floor limits; monotonic, converging parcel motion; prediction answer
+(4 °C surface parcel → ≈ 2350 m) = model.
+
 ## Scene 5 · Stommel two-box overturning (toy model; lecture 03 Ocean, slide 7)
 Convention exactly as on the slide: **box 1 = high latitudes (cold), box 2 = low latitudes (warm)**;
 ρᵢ = ρ₀(1 − αTᵢ + βSᵢ); q = k(ρ₁ − ρ₂)/ρ₀ = k[α(T₂ − T₁) − β(S₂ − S₁)]; **q > 0 = sinking in box 1** (thermal mode).
