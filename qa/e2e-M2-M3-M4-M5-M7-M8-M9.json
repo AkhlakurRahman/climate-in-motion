@@ -1,0 +1,1386 @@
+{
+ "when": "2026-12-15T07:16:10.617Z",
+ "dist_bytes": 1635202,
+ "chromium": "/home/rabby/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+ "gates": [
+  "M2",
+  "M3",
+  "M4",
+  "M5",
+  "M7",
+  "M8",
+  "M9"
+ ],
+ "passed": 228,
+ "failed": 0,
+ "results": [
+  {
+   "gate": "M2",
+   "name": "page boots with WebGL",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "render loop advances",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "default year is latest complete year (2025)",
+   "ok": true,
+   "detail": "2025"
+  },
+  {
+   "gate": "M2",
+   "name": "globe mesh built",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "ArrowLeft moves to previous snapshot (2024)",
+   "ok": true,
+   "detail": "2024"
+  },
+  {
+   "gate": "M2",
+   "name": "texture changes with year",
+   "ok": true,
+   "detail": "2f5f97cb -> d2bb2b0f"
+  },
+  {
+   "gate": "M2",
+   "name": "slider to 0 selects 1880 and sets aria-valuetext",
+   "ok": true,
+   "detail": "1880: global −0.20 kelvin"
+  },
+  {
+   "gate": "M2",
+   "name": "year box shows 1880",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "legend shows scale, baseline and no-data key",
+   "ok": true,
+   "detail": "\n          \n          −4−20+2≥+4 K\n          vs 1951–1980 average no data\n        "
+  },
+  {
+   "gate": "M2",
+   "name": "measured-data tag visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "projection: centre click on Leipzig view reads 51°N 12°E",
+   "ok": true,
+   "detail": "51°N 12°E: +2.22 K"
+  },
+  {
+   "gate": "M2",
+   "name": "projection: probe value equals data cell value",
+   "ok": true,
+   "detail": "51°N 12°E: +2.22 K vs +2.22"
+  },
+  {
+   "gate": "M2",
+   "name": "Leipzig 2025 value matches Node decode of payload",
+   "ok": true,
+   "detail": "2.22 vs 2.2200000286102295"
+  },
+  {
+   "gate": "M2",
+   "name": "text view lists every snapshot",
+   "ok": true,
+   "detail": "19"
+  },
+  {
+   "gate": "M2",
+   "name": "text view has plain-language description and NASA column",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "no external network requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "no-WebGL: app reports fallback",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "no-WebGL: 2D map shown with notice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "no-WebGL: year control still works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "no-WebGL: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "mobile: no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M2",
+   "name": "mobile: slider visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "mobile: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "key 2 opens energy scene",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "chapter nav marks energy as current",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "zero: 280 ppm, no aerosol → F = 0, ΔR = 0, ΔT = 0",
+   "ok": true,
+   "detail": "{\"co2\":280,\"aerosol\":0,\"F\":0,\"T\":0,\"Teq\":0,\"R\":0,\"olr\":237.99999999999997,\"t\":0,\"since\":0,\"spread\":0,\"playing\":false,\"morph\":0,\"photon0\":0}"
+  },
+  {
+   "gate": "M3",
+   "name": "zero: outgoing = absorbed 238 W m⁻²",
+   "ok": true,
+   "detail": "237.99999999999997"
+  },
+  {
+   "gate": "M3",
+   "name": "geometry: disc 1360 → sphere 340 W m⁻² (4:1)",
+   "ok": true,
+   "detail": "0 % · 1360 W m⁻² | 100 % · 340 W m⁻²"
+  },
+  {
+   "gate": "M3",
+   "name": "geometry: 3D skin morph reaches sphere",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "gate": "M3",
+   "name": "doubling: F = 5.35 ln 2 = 3.71 W m⁻²",
+   "ok": true,
+   "detail": "3.708337415995707"
+  },
+  {
+   "gate": "M3",
+   "name": "doubling: imbalance positive at t=0 (planet gains energy)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "transient: after one τ, ΔT ≈ 63 % of equilibrium and below it",
+   "ok": true,
+   "detail": "1.875 / 2.967"
+  },
+  {
+   "gate": "M3",
+   "name": "equilibrium: ΔR → 0 and ΔT → −F/λ ≈ 2.97 K",
+   "ok": true,
+   "detail": "R=5.715511619541758e-9 T=2.966669928224156"
+  },
+  {
+   "gate": "M3",
+   "name": "restoration: back to 280 → planet loses energy (ΔR < 0)",
+   "ok": true,
+   "detail": "-3.7083374102801954"
+  },
+  {
+   "gate": "M3",
+   "name": "restoration: ΔT returns to 0",
+   "ok": true,
+   "detail": "1.2429096748235121e-8"
+  },
+  {
+   "gate": "M3",
+   "name": "sign: less CO₂ than 280 → negative forcing and cooling",
+   "ok": true,
+   "detail": "-1.8001264659234888"
+  },
+  {
+   "gate": "M3",
+   "name": "sign: aerosol −1 W m⁻² alone → F = −1, cooling",
+   "ok": true,
+   "detail": "-1"
+  },
+  {
+   "gate": "M3",
+   "name": "aerosol offsets part of CO₂ forcing",
+   "ok": true,
+   "detail": "1.1692383283786794"
+  },
+  {
+   "gate": "M3",
+   "name": "assumptions and units shown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "model/illustrative tags visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "reset returns to balanced 280 ppm",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "live model time advances when playing",
+   "ok": true,
+   "detail": "15.99920000000001"
+  },
+  {
+   "gate": "M3",
+   "name": "text view gives table with units",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "no external requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "no-WebGL: SVG diagram with live numbers",
+   "ok": true,
+   "detail": "Diagram: Sun on the left sends sunlight to Earth's disc; Earth absorbs 238, reflects 102 and emits 236.3 W per square metre; net gain 1.74."
+  },
+  {
+   "gate": "M3",
+   "name": "no-WebGL: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "mobile: no horizontal overflow",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "mobile: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "key 3 opens ocean scene",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "default 45°N, wind toward E: net transport 90° right",
+   "ok": true,
+   "detail": "-90"
+  },
+  {
+   "gate": "M4",
+   "name": "surface current 45° right (idealised)",
+   "ok": true,
+   "detail": "-45.00000000000001"
+  },
+  {
+   "gate": "M4",
+   "name": "transport magnitude = τ/(ρ f)",
+   "ok": true,
+   "detail": "1.5004160599618022"
+  },
+  {
+   "gate": "M4",
+   "name": "readout says 90° right → S",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "depth decay: speed(30 m) = speed(0)·exp(−30/D)",
+   "ok": true,
+   "detail": "0.3816 vs 0.3816"
+  },
+  {
+   "gate": "M4",
+   "name": "depth decay: speeds monotonically decrease",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "3D current arrows shrink with depth",
+   "ok": true,
+   "detail": "1.25,0.91,0.66,0.48,0.35,0.25,0.18,0.13,0.10,0.07,0.05,0.04,0.03,0.02,0.01"
+  },
+  {
+   "gate": "M4",
+   "name": "arrows rotate with depth (right-turning in NH)",
+   "ok": true,
+   "detail": "-63.4 → -137.0"
+  },
+  {
+   "gate": "M4",
+   "name": "hemisphere reversal: 45°S transport 90° left, same magnitude",
+   "ok": true,
+   "detail": "90.00000000000001"
+  },
+  {
+   "gate": "M4",
+   "name": "hemisphere reversal: surface current 45° left",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "wind toward N at 45°N → transport toward E",
+   "ok": true,
+   "detail": "{\"x\":1.5004160599618022,\"y\":0}"
+  },
+  {
+   "gate": "M4",
+   "name": "zero stress: no transport, no currents, no arrows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "equator excluded: transport undefined and flagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "equator: warning label visible in 3D",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "boundary |φ| = 5° is valid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "assumptions shown (A_z, C_D, idealised 45°, exclusions)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "reset to 45°N, 10 m/s, east",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "text view lists 15 depth levels",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "no external requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "no-WebGL: top-view SVG with transport direction",
+   "ok": true,
+   "detail": "Top view: wind toward E; currents turn right with depth and the net transport points S, 1.50 square metres per second."
+  },
+  {
+   "gate": "M4",
+   "name": "no-WebGL: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "mobile: no horizontal overflow",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "mobile: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "laptop: scene earth active",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "earth: chapter headline asks instead of giving away the prediction",
+   "ok": true,
+   "detail": "The planet has warmed. Has it warmed evenly?"
+  },
+  {
+   "gate": "M5",
+   "name": "laptop earth: no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M5",
+   "name": "earth: prediction offered (≥ 3 options)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "earth: prediction comes before the beat that gives the answer (arctic)",
+   "ok": true,
+   "detail": "{\"p\":2,\"a\":4}"
+  },
+  {
+   "gate": "M5",
+   "name": "earth: feedback appears after predicting",
+   "ok": true,
+   "detail": "Good prediction. Yes. In the measured data the Arctic warms "
+  },
+  {
+   "gate": "M5",
+   "name": "earth: oral prompt model answer revealable (aria-expanded)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "earth: oral timer counts down",
+   "ok": true,
+   "detail": "29s"
+  },
+  {
+   "gate": "M5",
+   "name": "laptop: scene energy active",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "energy: chapter headline asks instead of giving away the prediction",
+   "ok": true,
+   "detail": "Add CO₂. How fast does the planet respond?"
+  },
+  {
+   "gate": "M5",
+   "name": "laptop energy: no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M5",
+   "name": "energy: prediction offered (≥ 3 options)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "energy: prediction comes before the beat that gives the answer (delay)",
+   "ok": true,
+   "detail": "{\"p\":3,\"a\":4}"
+  },
+  {
+   "gate": "M5",
+   "name": "energy: feedback appears after predicting",
+   "ok": true,
+   "detail": "Interesting guess. The ocean has to be heated first. Watch t"
+  },
+  {
+   "gate": "M5",
+   "name": "energy: oral prompt model answer revealable (aria-expanded)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "energy: oral timer counts down",
+   "ok": true,
+   "detail": "29s"
+  },
+  {
+   "gate": "M5",
+   "name": "laptop: scene ocean active",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "ocean: chapter headline asks instead of giving away the prediction",
+   "ok": true,
+   "detail": "Wind blows east. Which way does the water go?"
+  },
+  {
+   "gate": "M5",
+   "name": "laptop ocean: no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M5",
+   "name": "ocean: prediction offered (≥ 3 options)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "ocean: prediction comes before the beat that gives the answer (transport)",
+   "ok": true,
+   "detail": "{\"p\":2,\"a\":4}"
+  },
+  {
+   "gate": "M5",
+   "name": "ocean: feedback appears after predicting",
+   "ok": true,
+   "detail": "Interesting guess. Only the very top layer starts off near t"
+  },
+  {
+   "gate": "M5",
+   "name": "ocean: oral prompt model answer revealable (aria-expanded)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "ocean: oral timer counts down",
+   "ok": true,
+   "detail": "29s"
+  },
+  {
+   "gate": "M5",
+   "name": "model descriptions of 3D assets present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "prediction answer persists after switching chapters",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "correct prediction gets positive feedback",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "reset (earth) returns to 2025",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "reset (ocean) returns to 45°N",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "keyboard: ? opens help dialog",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "keyboard: Escape closes help",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "keyboard: Tab reaches the CO₂ slider",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "keyboard: focus ring visible",
+   "ok": true,
+   "detail": "solid"
+  },
+  {
+   "gate": "M5",
+   "name": "keyboard: arrow on slider changes CO₂",
+   "ok": true,
+   "detail": "280"
+  },
+  {
+   "gate": "M5",
+   "name": "M toggles reduced motion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "a11y audit: names, labels, lang, canvas label, live region, single h1, unique ids",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "render rate (SwiftShader software GL) 10 fps ≥ 5",
+   "ok": true,
+   "detail": "9.5"
+  },
+  {
+   "gate": "M5",
+   "name": "offline: zero network requests during full session",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "console: zero errors during full session",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "console warnings recorded (0)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "reduced motion: OS preference honoured",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "reduced motion: globe auto-rotation off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "reduced motion: photon animation frozen",
+   "ok": true,
+   "detail": "-4.133087158203125 -4.133087158203125"
+  },
+  {
+   "gate": "M5",
+   "name": "reduced motion: sea-surface waves frozen",
+   "ok": true,
+   "detail": "9.975769070631952e-17 9.975769070631952e-17"
+  },
+  {
+   "gate": "M5",
+   "name": "reduced motion: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "control: photons move when motion allowed",
+   "ok": true,
+   "detail": "-3.4787869453430176 -2.758425712585449"
+  },
+  {
+   "gate": "M5",
+   "name": "no-WebGL: chapter 1 shows 2D fallback",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "no-WebGL: chapter 2 shows 2D fallback",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "no-WebGL: chapter 3 shows 2D fallback",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "no-WebGL: zero errors across chapters",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "mobile earth: no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M5",
+   "name": "mobile energy: no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M5",
+   "name": "mobile ocean: no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M5",
+   "name": "mobile: zero errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "bundle: single file 1.56 MB ≤ 3 MB",
+   "ok": true,
+   "detail": "1635202"
+  },
+  {
+   "gate": "M5",
+   "name": "bundle: no external script/style/img/fetch references",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "bundle: CSP forbids network connections",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "bundle: Three.js embedded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "one page h1 (title) and chapters in story order",
+   "ok": true,
+   "detail": "{\"h1\":[\"Climate in Motion\"],\"chapters\":[\"earth\",\"energy\",\"ocean\",\"density\",\"stommel\"],\"stagePos\":\"fixed\"}"
+  },
+  {
+   "gate": "M7",
+   "name": "stage is pinned (fixed) while the story scrolls",
+   "ok": true,
+   "detail": "fixed"
+  },
+  {
+   "gate": "M7",
+   "name": "mouse wheel over the 3D stage scrolls the story into later chapters",
+   "ok": true,
+   "detail": "earth,energy,ocean"
+  },
+  {
+   "gate": "M7",
+   "name": "earth beats visited in order while scrolling",
+   "ok": true,
+   "detail": "_open,anomaly,_predict,time,arctic,gaps,_free"
+  },
+  {
+   "gate": "M7",
+   "name": "every story beat shows one sentence",
+   "ok": true,
+   "detail": "28"
+  },
+  {
+   "gate": "M7",
+   "name": "one-sentence rule holds with the unit-tested counter",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "camera glides (eased, in-between frame) to the new beat",
+   "ok": true,
+   "detail": "0.35 / 2.85"
+  },
+  {
+   "gate": "M7",
+   "name": "arctic beat looks from high northern latitude",
+   "ok": true,
+   "detail": "1.45,3.38,-0.39"
+  },
+  {
+   "gate": "M7",
+   "name": "arctic beat focuses the \"Arctic ΔT\" chain node",
+   "ok": true,
+   "detail": "{\"values\":[\"2025\",\"+1.20 K\",\"+2.91 K\",\"×2.4\"],\"lit\":[],\"focus\":2}"
+  },
+  {
+   "gate": "M7",
+   "name": "in-world label: Leipzig shows the live data value",
+   "ok": true,
+   "detail": "Leipzig +2.22 K"
+  },
+  {
+   "gate": "M7",
+   "name": "beat spotlights exactly its control (year slider)",
+   "ok": true,
+   "detail": "e-slider"
+  },
+  {
+   "gate": "M7",
+   "name": "chain: changing the year lights the downstream links",
+   "ok": true,
+   "detail": "{\"values\":[\"1930\",\"−0.14 K\",\"+0.51 K\",\"n/a\"],\"lit\":[0,1,2],\"focus\":1}"
+  },
+  {
+   "gate": "M7",
+   "name": "live plot: current-state dot moves with the state",
+   "ok": true,
+   "detail": "350,41.81 → 142.9655172413793,110.66"
+  },
+  {
+   "gate": "M7",
+   "name": "chain: links go dark again when nothing changes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "energy \"double\" beat sets 560 ppm and the model runs in time",
+   "ok": true,
+   "detail": "{\"co2\":560,\"playing\":true}"
+  },
+  {
+   "gate": "M7",
+   "name": "chain: warming evolves, so ΔR→ΔT links stay lit while it changes",
+   "ok": true,
+   "detail": "[2,3]"
+  },
+  {
+   "gate": "M7",
+   "name": "time indicator visible while the model runs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "in-world label: net imbalance label tracks ΔR",
+   "ok": true,
+   "detail": "gaining 0.42 W m⁻² vs 0.42"
+  },
+  {
+   "gate": "M7",
+   "name": "disc→sphere morph evolves continuously (no jump)",
+   "ok": true,
+   "detail": "0.99 → 0.99"
+  },
+  {
+   "gate": "M7",
+   "name": "Why? drawer opens with a short mechanism",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "Equation drawer shows maths and the lecture slide",
+   "ok": true,
+   "detail": "EquationS₀/4 = 340 W m⁻²  ·  (1 − α) S₀/4 = 238 W m⁻², α = 0.3Lecture: 01 Basics, slides 31–33 (S₀/4, absorbed solar rad"
+  },
+  {
+   "gate": "M7",
+   "name": "every Equation drawer cites a lecture slide",
+   "ok": true,
+   "detail": "21"
+  },
+  {
+   "gate": "M7",
+   "name": "ocean transport beat looks down from above",
+   "ok": true,
+   "detail": "0.6,12.5,2.6"
+  },
+  {
+   "gate": "M7",
+   "name": "free-play beat unlocks every control (no spotlight dimming)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "keyboard J/K step through beats",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "no external requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "reduced motion: beat camera change is instant",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "reduced motion: card transitions disabled",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "reduced motion: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "no-WebGL: beats still switch chapters and drive state",
+   "ok": true,
+   "detail": "[\"560 ppm\",\"+3.71 W m⁻²\",\"+3.43 W m⁻²\",\"+0.22 K\",\"234.6 W m⁻²\"]"
+  },
+  {
+   "gate": "M7",
+   "name": "no-WebGL: 2D diagram visible with notice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "no-WebGL: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "mobile: active card sits fully below the pinned stage",
+   "ok": true,
+   "detail": "{\"stageBottom\":554.390625,\"cardTop\":626.6875,\"cardBottom\":772,\"h\":844,\"ov\":0}"
+  },
+  {
+   "gate": "M7",
+   "name": "mobile: no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M7",
+   "name": "mobile: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "density chapter exists as chapter 4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "surface parcel with surface water properties is neutral at the surface",
+   "ok": true,
+   "detail": "{\"T\":18,\"S\":35.2,\"z\":0,\"rho\":1025.78814,\"rhoWater\":1025.78814,\"drho\":0,\"neutral\":0,\"state\":\"at rest\",\"w\":0,\"camKey\":\"column\",\"parcelY\":2.8,\"labelOK\":true}"
+  },
+  {
+   "gate": "M8",
+   "name": "sign: warmer → lighter (∂ρ/∂T < 0)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "sign: saltier → denser (∂ρ/∂S > 0)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "sign: deeper → denser in situ (∂ρ/∂p > 0)",
+   "ok": true,
+   "detail": "1036.0845707282201 vs 1031.54228536411"
+  },
+  {
+   "gate": "M8",
+   "name": "pressure cancels: UI Δρ equals σ_parcel − σ_water(z) (no pressure term)",
+   "ok": true,
+   "detail": "-1.138508161245909 vs -1.138508161245909 at z 2000"
+  },
+  {
+   "gate": "M8",
+   "name": "range: ρ(-2 °C, 40, 3000 m) = 1046.7 inside 1000–1050",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "range: ρ(30 °C, 30, 0 m) = 1019.6 inside 1000–1050",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "range: ρ(-2 °C, 30, 3000 m) = 1038.7 inside 1000–1050",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "range: ρ(30 °C, 40, 0 m) = 1027.6 inside 1000–1050",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "cooled parcel sinks continuously (several intermediate depths, monotonic)",
+   "ok": true,
+   "detail": "25 → 96 → 188 → 263 → 333 → 429"
+  },
+  {
+   "gate": "M8",
+   "name": "parcel comes to rest at its neutral depth (≈ 2350 m for 4 °C)",
+   "ok": true,
+   "detail": "2260.1 / 2260.6"
+  },
+  {
+   "gate": "M8",
+   "name": "Δρ ≈ 0 at the neutral depth",
+   "ok": true,
+   "detail": "0.00008039899034884002"
+  },
+  {
+   "gate": "M8",
+   "name": "3D parcel sits at its model depth",
+   "ok": true,
+   "detail": "-1.4188349119281911"
+  },
+  {
+   "gate": "M8",
+   "name": "in-world label shows the live neutral depth",
+   "ok": true,
+   "detail": "neutral depth 2261 m"
+  },
+  {
+   "gate": "M8",
+   "name": "in-world parcel label shows its live density",
+   "ok": true,
+   "detail": "ρ 1038.46 · 4.0 °C · 35.2 g/kg"
+  },
+  {
+   "gate": "M8",
+   "name": "a parcel below its neutral depth rises",
+   "ok": true,
+   "detail": "rising 2922.803813316392"
+  },
+  {
+   "gate": "M8",
+   "name": "cool beat lowers T continuously (in-between value, no jump)",
+   "ok": true,
+   "detail": "17.2503 → 14.1003"
+  },
+  {
+   "gate": "M8",
+   "name": "chain lights while the parcel changes",
+   "ok": true,
+   "detail": "{\"values\":[\"15.0 °C · 35.2 · 63 m\",\"1026.59 kg m⁻³\",\"+0.32 kg m⁻³\",\"sinking\",\"179 m\"],\"lit\":[0,1,2,3],\"focus\":0}"
+  },
+  {
+   "gate": "M8",
+   "name": "cool beat spotlights the temperature slider",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "profile plot dot follows the sinking parcel",
+   "ok": true,
+   "detail": "52.95103919508092 → 63.843839195080946"
+  },
+  {
+   "gate": "M8",
+   "name": "pressure beat equation cites 03 Ocean slide 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "depth slider spotlighted on the pressure beat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "text view lists densities and neutral depth with units",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "no external requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "no-WebGL: SVG column with live parcel depth and neutral depth",
+   "ok": true,
+   "detail": "Side view of the water column: parcel at 224 metres, density 1028.32 kilograms per cubic metre, sinking; neutral depth 704 metres."
+  },
+  {
+   "gate": "M8",
+   "name": "no-WebGL: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "mobile: no horizontal overflow",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "mobile: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "Stommel chapter exists as chapter 5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "starts in the present-day thermal mode (q > 0, sinking in the polar box)",
+   "ok": true,
+   "detail": "{\"q\":15.969120851222472,\"sink\":\"polar\"}"
+  },
+  {
+   "gate": "M9",
+   "name": "model time runs (time indicator advances)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "integrated state matches the analytic thermal steady state (x and q)",
+   "ok": true,
+   "detail": "x 0.11270 vs 0.11270"
+  },
+  {
+   "gate": "M9",
+   "name": "beyond the tipping point the overturning reverses (q < 0, sinking in the tropics)",
+   "ok": true,
+   "detail": "-4.348544805671808"
+  },
+  {
+   "gate": "M9",
+   "name": "hysteresis: back at E = 0.1 the loop stays reversed, on the analytic saline branch",
+   "ok": true,
+   "detail": "x 1.09161 vs 1.09161"
+  },
+  {
+   "gate": "M9",
+   "name": "hysteresis: only below zero fresh water does the thermal loop recover (q > 0)",
+   "ok": true,
+   "detail": "18.856350211118226"
+  },
+  {
+   "gate": "M9",
+   "name": "salt conserved through the whole loop (S₁ + S₂ constant)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M9",
+   "name": "temperature only: q > 0, particles move poleward at the surface",
+   "ok": true,
+   "detail": "17.997465145754116 2.8610075897493634 → 3.421007589749364"
+  },
+  {
+   "gate": "M9",
+   "name": "salt only: the loop runs backwards (q < 0) and the particles reverse",
+   "ok": true,
+   "detail": "-5.690259110380536 6.201165474851251 → 6.03146309929156"
+  },
+  {
+   "gate": "M9",
+   "name": "in-world q label shows the live reversed flow",
+   "ok": true,
+   "detail": "q −5.7 Sv ← reversed"
+  },
+  {
+   "gate": "M9",
+   "name": "fresh-water beat ramps H continuously toward its goal",
+   "ok": true,
+   "detail": "0.245 → 0.341 (goal 0.440)"
+  },
+  {
+   "gate": "M9",
+   "name": "chain lights downstream of the fresh-water node",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "fresh-water slider spotlighted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "bifurcation plot shows the bistable band and the dashed unstable branch",
+   "ok": true,
+   "detail": "{\"band\":true,\"dashed\":true,\"cx\":\"189.82173122974015\"}"
+  },
+  {
+   "gate": "M9",
+   "name": "plot dot moves as the fresh water ramps",
+   "ok": true,
+   "detail": "189.82173122974015 → 213.96869322871086"
+  },
+  {
+   "gate": "M9",
+   "name": "tipping Equation cites 03 Ocean slide 7",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "labels readable at beat \"boxes\" (no overlap with plot, chain or story card)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "labels readable at beat \"thermal\" (no overlap with plot, chain or story card)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "labels readable at beat \"saline\" (no overlap with plot, chain or story card)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "labels readable at beat \"fresh\" (no overlap with plot, chain or story card)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "labels readable at beat \"tip\" (no overlap with plot, chain or story card)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "text view reports q, salt total and forcing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "no external requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "no-WebGL: SVG boxes with live temperatures, salinities and q",
+   "ok": true,
+   "detail": "Two boxes: tropics 25.0 degrees, salinity 35.24; polar sea 5.0 degrees, salinity 34.76. Overturning 16.0 sverdrup, poleward at the surface, sinking in the polar box."
+  },
+  {
+   "gate": "M9",
+   "name": "no-WebGL: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "mobile: no horizontal overflow",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "mobile: no errors",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

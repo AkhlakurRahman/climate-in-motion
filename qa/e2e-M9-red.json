@@ -1,0 +1,24 @@
+{
+ "when": "2026-12-15T07:04:20.378Z",
+ "dist_bytes": 1614357,
+ "chromium": "/home/rabby/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+ "gates": [
+  "M9"
+ ],
+ "passed": 0,
+ "failed": 2,
+ "results": [
+  {
+   "gate": "M9",
+   "name": "Stommel chapter exists as chapter 5",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "gate ran without exception",
+   "ok": false,
+   "detail": "TypeError: Cannot read properties of undefined (reading 'q')\n    at gateM9 (file:///home/rabby/Personal%20Project/Studies/Meteorology/Summer%20Semester%2026/Dynamics%20of%20the%20Global%20Climate%20System/Climate%20in%20Motion/tests/e2e/gates/m9.mjs:12:90)\n    at async file:///home/rabby/Personal%20Project/Studies/Meteorology/Summer%20Semester%2026/Dynamics%20of%20the%20Global%20Climate%20System/C"
+  }
+ ]
+}

@@ -1,0 +1,186 @@
+{
+ "when": "2026-12-15T07:06:19.307Z",
+ "dist_bytes": 1635099,
+ "chromium": "/home/rabby/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+ "gates": [
+  "M9"
+ ],
+ "passed": 24,
+ "failed": 5,
+ "results": [
+  {
+   "gate": "M9",
+   "name": "Stommel chapter exists as chapter 5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "starts in the present-day thermal mode (q > 0, sinking in the polar box)",
+   "ok": true,
+   "detail": "{\"q\":15.969120851222472,\"sink\":\"polar\"}"
+  },
+  {
+   "gate": "M9",
+   "name": "model time runs (time indicator advances)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "integrated state matches the analytic thermal steady state (x and q)",
+   "ok": true,
+   "detail": "x 0.11270 vs 0.11270"
+  },
+  {
+   "gate": "M9",
+   "name": "beyond the tipping point the overturning reverses (q < 0, sinking in the tropics)",
+   "ok": true,
+   "detail": "-4.348544805671808"
+  },
+  {
+   "gate": "M9",
+   "name": "hysteresis: back at E = 0.1 the loop stays reversed, on the analytic saline branch",
+   "ok": true,
+   "detail": "x 1.09161 vs 1.09161"
+  },
+  {
+   "gate": "M9",
+   "name": "hysteresis: only below zero fresh water does the thermal loop recover (q > 0)",
+   "ok": true,
+   "detail": "18.856350211118226"
+  },
+  {
+   "gate": "M9",
+   "name": "salt conserved through the whole loop (S₁ + S₂ constant)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M9",
+   "name": "temperature only: q > 0, particles move poleward at the surface",
+   "ok": true,
+   "detail": "17.997465145754116 2.8404028516254685 → 3.400402851625469"
+  },
+  {
+   "gate": "M9",
+   "name": "salt only: the loop runs backwards (q < 0) and the particles reverse",
+   "ok": true,
+   "detail": "-5.690090023007416 5.892123038099296 → 5.803599060780047"
+  },
+  {
+   "gate": "M9",
+   "name": "in-world q label shows the live reversed flow",
+   "ok": true,
+   "detail": "q −5.7 Sv ← reversed"
+  },
+  {
+   "gate": "M9",
+   "name": "fresh-water beat ramps H continuously toward its goal",
+   "ok": true,
+   "detail": "0.220 → 0.270 (goal 0.440)"
+  },
+  {
+   "gate": "M9",
+   "name": "chain lights downstream of the fresh-water node",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "fresh-water slider spotlighted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "bifurcation plot shows the bistable band and the dashed unstable branch",
+   "ok": true,
+   "detail": "{\"band\":true,\"dashed\":true,\"cx\":\"172.59973122974006\"}"
+  },
+  {
+   "gate": "M9",
+   "name": "plot dot moves as the fresh water ramps",
+   "ok": true,
+   "detail": "172.59973122974006 → 184.75357738358622"
+  },
+  {
+   "gate": "M9",
+   "name": "tipping Equation cites 03 Ocean slide 7",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "labels readable at beat \"boxes\" (no overlap with plot, chain or story card)",
+   "ok": false,
+   "detail": "Polar sea 5.0 °C · S 34. × plot; sinking here × plot"
+  },
+  {
+   "gate": "M9",
+   "name": "labels readable at beat \"thermal\" (no overlap with plot, chain or story card)",
+   "ok": false,
+   "detail": "Tropics 25.0 °C · S 35.4 × chain; Polar sea 5.0 °C · S 34. × chain; q +18.0 Sv → poleward × chain; sinking here × plot"
+  },
+  {
+   "gate": "M9",
+   "name": "labels readable at beat \"saline\" (no overlap with plot, chain or story card)",
+   "ok": false,
+   "detail": "Tropics 25.0 °C · S 35.5 × chain; Polar sea 5.0 °C · S 34. × chain; q −4.7 Sv ← reversed × chain"
+  },
+  {
+   "gate": "M9",
+   "name": "labels readable at beat \"fresh\" (no overlap with plot, chain or story card)",
+   "ok": false,
+   "detail": "Tropics 25.0 °C · S 35.7 × chain; Polar sea 5.0 °C · S 34. × chain; q +11.9 Sv → poleward × chain; sinking here × plot"
+  },
+  {
+   "gate": "M9",
+   "name": "labels readable at beat \"tip\" (no overlap with plot, chain or story card)",
+   "ok": false,
+   "detail": "Polar sea 5.0 °C · S 34. × plot; sinking here × plot"
+  },
+  {
+   "gate": "M9",
+   "name": "text view reports q, salt total and forcing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "no external requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "no-WebGL: SVG boxes with live temperatures, salinities and q",
+   "ok": true,
+   "detail": "Two boxes: tropics 25.0 degrees, salinity 35.24; polar sea 5.0 degrees, salinity 34.76. Overturning 16.0 sverdrup, poleward at the surface, sinking in the polar box."
+  },
+  {
+   "gate": "M9",
+   "name": "no-WebGL: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "mobile: no horizontal overflow",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "mobile: no errors",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

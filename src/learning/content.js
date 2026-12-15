@@ -84,6 +84,25 @@ export const LEARNING = {
         keyTerms: ['stratified', 'neutral depth', 'surrounding', 'cancels'] },
     ],
   },
+  stommel: {
+    predict: {
+      question: 'You slowly pour more and more fresh water into the northern box, then slowly take it away again. What happens to the overturning?',
+      options: [
+        { label: 'It weakens, then recovers as soon as the water is removed', feedback: 'That would be a system without memory. Watch the plot: past the tipping point the state jumps to the reversed branch and stays there.' },
+        { label: 'It weakens, collapses at a threshold, and stays collapsed after the water is removed', correct: true, feedback: 'Yes. The salt-advection feedback gives two stable states. You must remove much more fresh water than you added before the thermal loop restarts: hysteresis.' },
+        { label: 'Nothing changes; fresh water does not affect density', feedback: 'Fresh water lowers salinity, and salinity is part of density. Lighter northern water sinks less.' },
+        { label: 'It speeds up, because more water flows', feedback: 'More fresh water makes the northern surface lighter, which weakens the sinking that drives the loop.' },
+      ],
+    },
+    speak: [
+      { seconds: 30, target: 'thermohaline', prompt: 'Why do thermal-only and saline-only circulations in Stommel’s model run in opposite directions?',
+        answer: 'In Stommel’s box model the flow q is driven by the density difference between the high-latitude and low-latitude boxes. If only temperature matters, the cold high-latitude water is denser, so it sinks at high latitudes and the surface flow goes poleward. If only salinity matters, the salty low-latitude water is denser, so sinking happens at low latitudes and the circulation reverses.',
+        keyTerms: ['denser', 'high-latitude', 'low-latitude', 'reverses'] },
+      { seconds: 90, target: 'thermohaline', prompt: 'Explain the salt-advection feedback and why it can produce two stable states and hysteresis?',
+        answer: 'The overturning carries salty tropical water north. If fresh water is added in the north, the surface there becomes lighter, sinking weakens and q decreases. A weaker q carries less salt north, so the north freshens further: this salt-advection feedback amplifies the change. Because temperature is held by the atmosphere but salinity is not, the model has two stable states for the same forcing: a strong thermal loop and a weak reversed saline loop. Beyond a threshold the thermal state disappears and the loop collapses; removing the fresh water does not restore it until the forcing is much smaller. That path dependence is hysteresis.',
+        keyTerms: ['salt', 'feedback', 'two stable states', 'threshold', 'hysteresis'] },
+    ],
+  },
 };
 
 export function gradePrediction(sceneId, optionIndex) {

@@ -1,0 +1,192 @@
+{
+ "when": "2026-12-15T07:12:42.704Z",
+ "dist_bytes": 1635202,
+ "chromium": "/home/rabby/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+ "gates": [
+  "M8"
+ ],
+ "passed": 30,
+ "failed": 0,
+ "results": [
+  {
+   "gate": "M8",
+   "name": "density chapter exists as chapter 4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "surface parcel with surface water properties is neutral at the surface",
+   "ok": true,
+   "detail": "{\"T\":18,\"S\":35.2,\"z\":0,\"rho\":1025.78814,\"rhoWater\":1025.78814,\"drho\":0,\"neutral\":0,\"state\":\"at rest\",\"w\":0,\"camKey\":\"column\",\"parcelY\":2.8,\"labelOK\":true}"
+  },
+  {
+   "gate": "M8",
+   "name": "sign: warmer → lighter (∂ρ/∂T < 0)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "sign: saltier → denser (∂ρ/∂S > 0)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "sign: deeper → denser in situ (∂ρ/∂p > 0)",
+   "ok": true,
+   "detail": "1036.0845707282201 vs 1031.54228536411"
+  },
+  {
+   "gate": "M8",
+   "name": "pressure cancels: UI Δρ equals σ_parcel − σ_water(z) (no pressure term)",
+   "ok": true,
+   "detail": "-1.138508161245909 vs -1.138508161245909 at z 2000"
+  },
+  {
+   "gate": "M8",
+   "name": "range: ρ(-2 °C, 40, 3000 m) = 1046.7 inside 1000–1050",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "range: ρ(30 °C, 30, 0 m) = 1019.6 inside 1000–1050",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "range: ρ(-2 °C, 30, 3000 m) = 1038.7 inside 1000–1050",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "range: ρ(30 °C, 40, 0 m) = 1027.6 inside 1000–1050",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "cooled parcel sinks continuously (several intermediate depths, monotonic)",
+   "ok": true,
+   "detail": "0 → 75 → 108 → 196 → 271 → 350"
+  },
+  {
+   "gate": "M8",
+   "name": "parcel comes to rest at its neutral depth (≈ 2350 m for 4 °C)",
+   "ok": true,
+   "detail": "2260.1 / 2260.6"
+  },
+  {
+   "gate": "M8",
+   "name": "Δρ ≈ 0 at the neutral depth",
+   "ok": true,
+   "detail": "0.00007988089896571182"
+  },
+  {
+   "gate": "M8",
+   "name": "3D parcel sits at its model depth",
+   "ok": true,
+   "detail": "-1.418840901740042"
+  },
+  {
+   "gate": "M8",
+   "name": "in-world label shows the live neutral depth",
+   "ok": true,
+   "detail": "neutral depth 2261 m"
+  },
+  {
+   "gate": "M8",
+   "name": "in-world parcel label shows its live density",
+   "ok": true,
+   "detail": "ρ 1038.46 · 4.0 °C · 35.2 g/kg"
+  },
+  {
+   "gate": "M8",
+   "name": "a parcel below its neutral depth rises",
+   "ok": true,
+   "detail": "rising 2920.9533295857277"
+  },
+  {
+   "gate": "M8",
+   "name": "cool beat lowers T continuously (in-between value, no jump)",
+   "ok": true,
+   "detail": "18 → 15.0003"
+  },
+  {
+   "gate": "M8",
+   "name": "chain lights while the parcel changes",
+   "ok": true,
+   "detail": "{\"values\":[\"15.0 °C · 35.2 · 63 m\",\"1026.59 kg m⁻³\",\"+0.32 kg m⁻³\",\"sinking\",\"179 m\"],\"lit\":[0,1,2,3],\"focus\":0}"
+  },
+  {
+   "gate": "M8",
+   "name": "cool beat spotlights the temperature slider",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "profile plot dot follows the sinking parcel",
+   "ok": true,
+   "detail": "54.79585536464617 → 64.24812203131285"
+  },
+  {
+   "gate": "M8",
+   "name": "pressure beat equation cites 03 Ocean slide 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "depth slider spotlighted on the pressure beat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "text view lists densities and neutral depth with units",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "no external requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "no-WebGL: SVG column with live parcel depth and neutral depth",
+   "ok": true,
+   "detail": "Side view of the water column: parcel at 193 metres, density 1027.98 kilograms per cubic metre, sinking; neutral depth 565 metres."
+  },
+  {
+   "gate": "M8",
+   "name": "no-WebGL: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "mobile: no horizontal overflow",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "mobile: no errors",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

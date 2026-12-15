@@ -178,6 +178,7 @@ input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 
 .chart .pipe { stroke: var(--accent); stroke-dasharray: 4 3; stroke-width: 1.5; }
 .chart .alt { stroke: var(--accent); stroke-width: 1.8; }
 .chart .ghost { stroke: rgba(239,233,223,.35); stroke-dasharray: 3 3; }
+.chart .band { fill: var(--accent); opacity: .1; }
 .chart .marker line { stroke: var(--accent); stroke-width: 1; opacity: .6; }
 .chart .marker circle { fill: var(--accent); stroke: var(--bg); stroke-width: 2; r: 5px; }
 .keyline { display: flex; gap: 12px; font-size: 11px; color: var(--muted); flex-wrap: wrap; margin-top: 2px; }

@@ -21,7 +21,8 @@ export async function gateM8({ open, check, dbg, shot }) {
   await api({ T: 10, S: 35, z: 2000 });
   d = await dbg(page, 'density');
   check(G, 'sign: deeper → denser in situ (∂ρ/∂p > 0)', d.rho > base, `${d.rho} vs ${base}`);
-  check(G, 'pressure cancels: UI Δρ equals σ_parcel − σ_water(z) (no pressure term)', Math.abs(d.drho - (D.sigma(10, 35) - D.ambientSigma(2000))) < 1e-9, `${d.drho} vs ${D.sigma(10, 35) - D.ambientSigma(2000)}`);
+  // the parcel keeps moving after api(); compare at the depth sampled in the same debug snapshot
+  check(G, 'pressure cancels: UI Δρ equals σ_parcel − σ_water(z) (no pressure term)', Math.abs(d.drho - (D.sigma(d.T, d.S) - D.ambientSigma(d.z))) < 1e-9 && Math.abs(d.z - 2000) < 50, `${d.drho} vs ${D.sigma(d.T, d.S) - D.ambientSigma(d.z)} at z ${d.z}`);
   for (const [T, S, z] of [[-2, 40, 3000], [30, 30, 0], [-2, 30, 3000], [30, 40, 0]]) {
     await api({ T, S, z });
     const r = (await dbg(page, 'density')).rho;
