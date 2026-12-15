@@ -1,0 +1,21 @@
+{
+  "name": "climate-in-motion",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline three-scene teaching demo: observed warming (GISTEMP), radiative balance, Ekman transport.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/node/",
+    "build": "node scripts/build.mjs",
+    "e2e": "node tests/e2e/browser.mjs",
+    "package": "node scripts/package.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.0"
+  }
+}
