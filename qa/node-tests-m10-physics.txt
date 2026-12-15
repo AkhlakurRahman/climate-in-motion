@@ -1,0 +1,17 @@
+✔ bottom growth follows slide 3: dh/dt = −k_i (T_a − T_f)/(ρ_i L_f h), T_f = −1.8 °C (5.294839ms)
+✔ no growth when the air is at or above the freezing point of sea water (0.194719ms)
+✔ Stefan law: h² − h₀² = 2 k_i FDD/(ρ_i L_f), so h grows like √t, independent of step size (0.691909ms)
+✔ thicker ice grows slower, colder air grows ice faster (0.210588ms)
+✔ melt season: above 0 °C the ice thins (illustrative degree-day melt), never below zero; between T_f and 0 °C nothing changes (0.306271ms)
+✔ free drift limiting cases: calm → at rest; no rotation and no turning → along the wind at √(ρ_aC_a/ρ_wC_w) of its speed (1.226652ms)
+✔ free drift: Northern Hemisphere ice moves to the right of the wind, Southern Hemisphere to the left, same speed (0.515608ms)
+✔ free drift: with no wind the ice moves with the ocean current (0.210509ms)
+✔ free drift satisfies the slide-7 force balance and the slide-7 scales (τ_a ~ 10⁻¹ N m⁻², u ~ 0.1 m s⁻¹) (1.24183ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 93.008123
