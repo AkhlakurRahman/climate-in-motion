@@ -1,0 +1,65 @@
+{
+ "generated": "2026-12-15T03:11:51.636Z",
+ "pytest": {
+  "passed": 20,
+  "failed": 0
+ },
+ "node_unit": {
+  "passed": 49,
+  "failed": 0
+ },
+ "browser_e2e": {
+  "passed": 135,
+  "failed": 0,
+  "by_gate": {
+   "M2": {
+    "passed": 24,
+    "failed": 0
+   },
+   "M3": {
+    "passed": 26,
+    "failed": 0
+   },
+   "M4": {
+    "passed": 25,
+    "failed": 0
+   },
+   "M5": {
+    "passed": 60,
+    "failed": 0
+   }
+  },
+  "chromium": "/home/rabby/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome"
+ },
+ "data_validation": {
+  "cos_weighted": {
+   "n": 146,
+   "max_abs_diff": 0.03270840823650359,
+   "worst_year": 1883,
+   "mean_diff": -0.0009441289099009898,
+   "rmse": 0.010088872940798748,
+   "frac_within_0p02": 0.9383561643835616
+  },
+  "three_band_gistemp_style": {
+   "n": 146,
+   "max_abs_diff": 0.026559950709342944,
+   "worst_year": 1883,
+   "mean_diff": -0.002034864134078668,
+   "rmse": 0.007892859323903493,
+   "frac_within_0p02": 0.9726027397260274
+  },
+  "cos_max_abs_1880_1899": 0.03270840823650359,
+  "three_band_max_abs_1880_1899": 0.026559950709342944,
+  "cos_max_abs_1950_on": 0.016879176795482634,
+  "three_band_max_abs_1950_on": 0.018224014043807968,
+  "frame_years": 19
+ },
+ "bundle": {
+  "bytes": 1574345,
+  "sha256": "3497a082f6a4f34e8ea115d14e5dfed8c28fb5492329811679886064b6e7c42d",
+  "three": "0.187.0"
+ },
+ "pending": [
+  "M6 external validation: novice teach-back (≥4/5 unaided), professor review, logged corrections"
+ ]
+}

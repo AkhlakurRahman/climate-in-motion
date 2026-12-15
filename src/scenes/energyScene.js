@@ -297,7 +297,7 @@ export function createEnergyScene(app) {
   return {
     id: 'energy', num: 2, label: 'Energy balance', color: 'var(--sun)',
     modelMeta: [sunMeta, planetMeta],
-    hero: `<div class="kicker">Scene 2 · Energy balance <span class="tag model">toy model</span></div><h1>Change the balance, then wait.</h1><p>Sunlight in, heat out. Add CO₂ and the planet gains energy until it is warm enough to shed it again.</p>`,
+    hero: `<div class="kicker">Scene 2 · Energy balance <span class="tag model">toy model</span></div><h1>Add CO₂. How fast does the planet respond?</h1><p>Sunlight in, heat out. Change the balance and follow the energy until it settles again.</p>`,
     buildPanel, buildControls,
     activate() {
       if (app.webgl) {
@@ -361,7 +361,7 @@ export function createEnergyScene(app) {
       return `<h2>Scene 2 in words and numbers</h2><p>Toy model. Earth catches sunlight on a disc and spreads it over a sphere four times larger. Extra CO₂ reduces outgoing heat, the planet gains energy and warms with a delay of about ${E.timescaleYears().toFixed(0)} years until outgoing heat again equals absorbed sunlight.</p>
         <table class="data"><caption>Current model state</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Value</th><th scope="col">Unit</th><th scope="col" style="text-align:left">Meaning</th></tr></thead><tbody>${rows}</tbody></table>`;
     },
-    debug: () => ({ co2: s.co2, aerosol: s.aerosol, F: F(), T: s.T, Teq: Teq(), R: R(), olr: olr(), t: s.t, since: s.since, spread: s.spread, playing: s.playing, morph: three?.skin.mesh.morphTargetInfluences[0] ?? null }),
+    debug: () => ({ co2: s.co2, aerosol: s.aerosol, F: F(), T: s.T, Teq: Teq(), R: R(), olr: olr(), t: s.t, since: s.since, spread: s.spread, playing: s.playing, morph: three?.skin.mesh.morphTargetInfluences[0] ?? null, photon0: three ? three.photons.geometry.attributes.position.array[0] : null }),
     api: {
       set(o) { if (o.spread !== undefined) s.spread = o.spread; setForcing({ co2: o.co2 ?? s.co2, aerosol: o.aerosol ?? s.aerosol }, false); },
       advance(y) { advance(y); sync(); drawChart(); },

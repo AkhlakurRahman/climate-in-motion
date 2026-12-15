@@ -1,0 +1,5 @@
+
+> climate-in-motion@0.1.0 build
+> node scripts/build.mjs
+
+dist/index.html 1537 KiB sha256 3497a082f6a4f34e

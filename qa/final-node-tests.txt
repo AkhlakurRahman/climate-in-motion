@@ -1,0 +1,61 @@
+
+> climate-in-motion@0.1.0 test
+> node --test "tests/node/*.test.mjs"
+
+✔ decodeFrame restores centi-kelvin values and NaN for missing (3.167631ms)
+✔ nearestYear snaps to available frame years (0.392689ms)
+✔ describeYear produces a plain-language summary with signed numbers and units (0.555054ms)
+✔ real payload: frames decode to 90x180, change between years and Leipzig is readable (12.615639ms)
+✔ zero anomaly is near-neutral (light) (1.512835ms)
+✔ positive anomalies are red-dominant, negative blue-dominant (0.278872ms)
+✔ lightness is monotonic away from zero (readable without hue) (1.979045ms)
+✔ values beyond the limit are clamped (1.072626ms)
+✔ missing data uses a distinct grey (0.260697ms)
+✔ legend stops span -LIMIT..LIMIT symmetrically (0.232697ms)
+✔ Coriolis parameter: f = 2Ω sin φ, positive north, negative south, zero at equator (2.929042ms)
+✔ wind stress: bulk formula, zero for calm, quadratic in speed, along the wind (0.369126ms)
+✔ net Ekman transport magnitude is τ/(ρ f) per metre width (units m² s⁻¹) (0.317752ms)
+✔ Northern Hemisphere: transport 90° to the right of the wind (0.276985ms)
+✔ hemisphere reversal: Southern Hemisphere transport is 90° to the left, same magnitude (0.396632ms)
+✔ zero stress gives zero transport and zero currents at every depth (0.350624ms)
+✔ equator excluded: theory invalid where |φ| < 5° (0.754431ms)
+✔ idealised surface current is 45° right of the wind (NH) and 45° left (SH) (0.457969ms)
+✔ depth decay: speed falls as exp(−z/D) and turns by z/D radians (0.554253ms)
+✔ decay depth D = sqrt(2 A_z / |f|) with the stated eddy viscosity (≈ 31 m at 45°) (0.685503ms)
+✔ integrating the spiral over depth reproduces the bulk transport (consistency) (18.989859ms)
+✔ bulk transport does not depend on the assumed eddy viscosity (3.508466ms)
+✔ profile helper returns levels with depth, speed and angle relative to the wind (0.403014ms)
+✔ geometry: sphere area is exactly 4x the intercepting disc (1.800198ms)
+✔ lecture values: S0/4 = 340, absorbed (1-α)S0/4 = 238, emission temperature ≈ 255 K (0.362397ms)
+✔ CO2 forcing: zero at the reference concentration (0.238482ms)
+✔ CO2 forcing: sign follows the concentration change (0.322883ms)
+✔ CO2 forcing: doubling gives 5.35 ln 2 = 3.71 W/m2 and is logarithmic (0.341068ms)
+✔ CO2 forcing rejects non-physical concentrations (0.401793ms)
+✔ aerosol forcing is illustrative cooling: never positive, adds to CO2 forcing (0.637684ms)
+✔ feedback parameter uses the lecture sign convention (λ < 0) and gives ECS ≈ 3 K (0.315256ms)
+✔ TOA imbalance ΔR = F + λΔT: zero at equilibrium, positive right after forcing (0.665807ms)
+✔ heat capacity and timescale have sensible units (100 m mixed layer → ~10 years) (0.629799ms)
+✔ transient warming lags equilibrium: 63 % after one τ, never overshoots (0.515088ms)
+✔ time stepping is exact: many small steps equal one big step (1.710584ms)
+✔ restoration: removing the forcing returns temperature to zero while energy is lost (2.644097ms)
+✔ zero forcing keeps the climate at rest (0.612124ms)
+✔ aerosol cooling offsets part of the CO2 warming (0.146217ms)
+✔ outgoing longwave balances absorbed sunlight at equilibrium (OLR = ASR − ΔR) (0.227479ms)
+✔ every scene has one prediction with exactly one correct option and feedback for each option (1.491146ms)
+✔ gradePrediction returns correctness and the option feedback (2.232164ms)
+✔ each scene has a 30-second and a 90-second oral prompt with model answer and key terms (0.599053ms)
+✔ the five M6 teach-back targets are each covered by a prompt (0.268203ms)
+✔ the ocean prediction answer agrees with the physics module (90° right at 45°N) (1.458919ms)
+✔ lonLatToUV maps 180W/90N to top-left and 180E/90S to bottom-right (uv.y = 1 at north) (1.961181ms)
+✔ lonLatToVector agrees with THREE.SphereGeometry vertices at the same UV (5.512184ms)
+✔ cardinal directions: north pole is +y, Greenwich/equator is +x, 90E is -z (0.21914ms)
+✔ vectorToLonLat inverts lonLatToVector (Leipzig) (0.304671ms)
+✔ cellIndex uses data layout row 0 = 89N, col 0 = 179W on a 2-degree grid (0.42682ms)
+ℹ tests 49
+ℹ suites 0
+ℹ pass 49
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 292.582635

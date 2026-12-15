@@ -5,6 +5,13 @@ import m1 from '../results/m1_validation.json';
 import { createEarthScene } from './scenes/earthScene.js';
 import { createEnergyScene } from './scenes/energyScene.js';
 import { createOceanScene } from './scenes/oceanScene.js';
+import { renderPredict, renderSpeak } from './learning/widgets.js';
+
+function footerHTML(scene) {
+  const models = scene.modelMeta.map((m) => `<li><b>${m.title}</b>: ${m.description} <i>(${m.license})</i></li>`).join('');
+  return `<div class="foot"><details><summary>3D models in this scene (text descriptions)</summary><ul>${models}</ul></details>
+    <p>Climate in Motion v${VERSION} · Md Akhlakur Rahman, Leipzig · built for teaching; not a forecast and not an official University of Leipzig product. Measured data: NASA GISTEMP v4 via NOAA PSL. Toy models are labelled <span class="tag model">model</span>. Runs fully offline.</p></div>`;
+}
 
 export const VERSION = '0.1.0';
 
@@ -27,7 +34,7 @@ function boot() {
   const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
   const app = {
     data, validation, stage3d, renderer: null, webgl: hasWebGL(),
-    reducedMotion: !!mq?.matches, textView: false, active: null,
+    reducedMotion: !!mq?.matches, textView: false, active: null, answers: {}, timers: [],
     announce(msg) { const l = $('live'); l.textContent = ''; setTimeout(() => { l.textContent = msg; }, 30); },
     isTextView: () => app.textView, activeId: () => app.active?.id,
     refreshText() { stageText.innerHTML = app.active.textView(); },
@@ -64,6 +71,10 @@ function boot() {
     tabs.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.id === next.id)));
     $('hero').innerHTML = next.hero;
     next.buildPanel($('panel'));
+    app.timers.splice(0).forEach((stop) => stop());
+    renderPredict($('panel').querySelector('[id$="-predict-slot"]'), next.id, app);
+    renderSpeak($('panel').querySelector('[id$="-speak-slot"]'), next.id, app);
+    $('panel').insertAdjacentHTML('beforeend', footerHTML(next));
     next.buildControls($('controlbar'));
     stage3d.hidden = !app.webgl || app.textView;
     stage2d.hidden = app.webgl || app.textView;

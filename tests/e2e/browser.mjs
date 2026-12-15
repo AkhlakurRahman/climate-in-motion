@@ -301,7 +301,154 @@ async function gateM4() {
   await mo.ctx.close();
 }
 
-const GATES = { M2: gateM2, M3: gateM3, M4: gateM4 };
+// ------------------------------------------------------------------ M5 · integration
+async function gateM5() {
+  const G = 'M5';
+  // laptop pass through all scenes with learning features
+  const { ctx, page, external, errors } = await open({ viewport: { width: 1366, height: 768 } });
+  const warnings = [];
+  page.on('console', (m) => { if (m.type() === 'warning') warnings.push(m.text()); });
+  for (const [key, id] of [['1', 'earth'], ['2', 'energy'], ['3', 'ocean']]) {
+    await page.locator('#panel').focus();
+    await page.keyboard.press(key);
+    check(G, `laptop: scene ${id} active`, (await page.evaluate(() => window.__CIM.scene())) === id);
+    const h1 = await page.locator('#hero h1').textContent();
+    check(G, `${id}: headline asks instead of giving away the prediction`, h1.trim().endsWith('?'), h1);
+    const ov = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    check(G, `laptop ${id}: no horizontal overflow`, ov <= 0, ov);
+    const choices = page.locator(`#panel [data-opt]`);
+    check(G, `${id}: prediction offered before explanation`, (await choices.count()) >= 3);
+    const opts = await page.evaluate((sid) => { const b = [...document.querySelectorAll('#panel [data-opt]')]; return b.map((x) => x.textContent); }, id);
+    await choices.nth(0).click();
+    const fb1 = await page.locator('#panel .feedback').textContent();
+    check(G, `${id}: feedback appears after predicting`, fb1.length > 20, fb1.slice(0, 60));
+    const reveal = page.locator('#panel [data-reveal]').first();
+    await reveal.click();
+    check(G, `${id}: oral prompt model answer revealable (aria-expanded)`, (await reveal.getAttribute('aria-expanded')) === 'true' && await page.locator(`#${id}-ans-0`).isVisible());
+    const timerBtn = page.locator('#panel [data-timer]').first();
+    await timerBtn.click();
+    await page.waitForTimeout(1300);
+    const left = await page.locator('#panel [data-left]').first().textContent();
+    check(G, `${id}: oral timer counts down`, /^(2[0-9])s$/.test(left), left);
+    await timerBtn.click();
+    check(G, `${id}: model descriptions of 3D assets present`, (await page.locator('#panel .foot li').count()) >= 1);
+    await page.locator('#panel').evaluate((el) => { el.scrollTop = 0; });
+    await page.waitForTimeout(300);
+    await shot(page, `m5-laptop-${id}.png`);
+    check(G, `${id}: options = ${opts.length}`, opts.length >= 3);
+  }
+  // prediction persists across scene switches
+  await page.keyboard.press('1');
+  check(G, 'prediction answer persists after switching scenes', (await page.locator('#panel [data-opt][aria-pressed="true"]').count()) === 1);
+  // correct answer path
+  await page.keyboard.press('3');
+  await page.getByRole('button', { name: /South, 90°/ }).click();
+  check(G, 'correct prediction gets positive feedback', await page.locator('#panel .feedback.good').isVisible());
+  // reset buttons
+  await page.keyboard.press('1');
+  await page.locator('#panel').focus();
+  await page.keyboard.press('Home');
+  await page.locator('#btn-reset').click();
+  check(G, 'reset (earth) returns to 2025', (await dbg(page, 'earth')).year === 2025);
+  await page.keyboard.press('3');
+  await page.getByRole('button', { name: '45°S' }).click();
+  await page.locator('#btn-reset').click();
+  check(G, 'reset (ocean) returns to 45°N', (await dbg(page, 'ocean')).lat === 45);
+  // keyboard
+  await page.keyboard.press('?');
+  check(G, 'keyboard: ? opens help dialog', await page.locator('#help').isVisible());
+  await page.keyboard.press('Escape');
+  check(G, 'keyboard: Escape closes help', !(await page.locator('#help').isVisible()));
+  await page.keyboard.press('2');
+  await page.locator('body').evaluate(() => document.activeElement.blur());
+  let reached = false, ring = 'none';
+  for (let i = 0; i < 40 && !reached; i++) {
+    await page.keyboard.press('Tab');
+    const id = await page.evaluate(() => document.activeElement?.id);
+    if (id === 'g-co2') { reached = true; ring = await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle); }
+  }
+  check(G, 'keyboard: Tab reaches the CO₂ slider', reached);
+  check(G, 'keyboard: focus ring visible', ring !== 'none', ring);
+  await page.keyboard.press('ArrowRight');
+  check(G, 'keyboard: arrow on slider changes CO₂', (await dbg(page, 'energy')).co2 === 290);
+  await page.locator('#panel').focus();
+  await page.keyboard.press('m');
+  check(G, 'M toggles reduced motion', await page.evaluate(() => window.__CIM.reduced() && document.body.classList.contains('reduced')));
+  await page.keyboard.press('m');
+  // accessibility audit
+  const audit = await page.evaluate(() => {
+    const issues = [];
+    document.querySelectorAll('button').forEach((b) => { const n = (b.getAttribute('aria-label') || b.textContent || '').trim(); if (!n && b.offsetParent) issues.push('button without name: ' + b.outerHTML.slice(0, 60)); });
+    document.querySelectorAll('input').forEach((i) => { const ok = i.labels?.length || i.getAttribute('aria-label') || i.getAttribute('aria-labelledby'); if (!ok) issues.push('input without label: ' + i.id); });
+    if (!document.documentElement.lang) issues.push('no lang');
+    const c = document.querySelector('#stage-3d canvas'); if (c && !c.getAttribute('aria-label')) issues.push('canvas without aria-label');
+    if (!document.querySelector('[aria-live]')) issues.push('no live region');
+    if (document.querySelectorAll('h1').length !== 1) issues.push('h1 count ' + document.querySelectorAll('h1').length);
+    return issues;
+  });
+  check(G, 'a11y audit: names, labels, lang, canvas label, live region, single h1', audit.length === 0, audit.join('; '));
+  const f0 = await page.evaluate(() => window.__CIM.frames());
+  await page.waitForTimeout(2000);
+  const fps = ((await page.evaluate(() => window.__CIM.frames())) - f0) / 2;
+  check(G, `render rate (SwiftShader software GL) ${fps.toFixed(0)} fps ≥ 5`, fps >= 5, fps);
+  check(G, 'offline: zero network requests during full session', external.length === 0, external.join(', '));
+  check(G, 'console: zero errors during full session', errors.length === 0, errors.join(' | '));
+  check(G, `console warnings recorded (${warnings.length})`, true, warnings.slice(0, 3).join(' | '));
+  await ctx.close();
+
+  // reduced motion via OS preference
+  const rm = await open({ reducedMotion: 'reduce' });
+  check(G, 'reduced motion: OS preference honoured', await rm.page.evaluate(() => window.__CIM.reduced()));
+  await rm.page.waitForTimeout(300);
+  check(G, 'reduced motion: globe auto-rotation off', (await dbg(rm.page, 'earth')).autoRotate === false);
+  await rm.page.keyboard.press('2');
+  await rm.page.waitForTimeout(200);
+  const p1 = (await dbg(rm.page, 'energy')).photon0; await rm.page.waitForTimeout(500); const p2 = (await dbg(rm.page, 'energy')).photon0;
+  check(G, 'reduced motion: photon animation frozen', p1 === p2, `${p1} ${p2}`);
+  await rm.page.keyboard.press('3');
+  await rm.page.waitForTimeout(200);
+  const w1 = (await dbg(rm.page, 'ocean')).wave0; await rm.page.waitForTimeout(500); const w2 = (await dbg(rm.page, 'ocean')).wave0;
+  check(G, 'reduced motion: sea-surface waves frozen', w1 === w2, `${w1} ${w2}`);
+  check(G, 'reduced motion: no errors', rm.errors.length === 0, rm.errors.join(' | '));
+  await rm.ctx.close();
+  // and normal motion really moves (control for the frozen checks)
+  const nm = await open({ hash: '#energy' });
+  const q1 = (await dbg(nm.page, 'energy')).photon0; await nm.page.waitForTimeout(500); const q2 = (await dbg(nm.page, 'energy')).photon0;
+  check(G, 'control: photons move when motion allowed', q1 !== q2, `${q1} ${q2}`);
+  await nm.ctx.close();
+
+  // no WebGL across all scenes
+  const nw = await open({ noWebGL: true });
+  for (const k of ['1', '2', '3']) {
+    await nw.page.keyboard.press(k);
+    await nw.page.waitForTimeout(300);
+    check(G, `no-WebGL: scene ${k} shows 2D fallback`, await nw.page.locator('#stage-2d > *').first().isVisible());
+  }
+  check(G, 'no-WebGL: zero errors across scenes', nw.errors.length === 0, nw.errors.join(' | '));
+  await nw.ctx.close();
+
+  // mobile across scenes
+  const mo = await open({ viewport: { width: 390, height: 844 }, isMobile: true });
+  for (const [k, id] of [['1', 'earth'], ['2', 'energy'], ['3', 'ocean']]) {
+    await mo.page.evaluate((x) => window.__CIM.activate(x), id);
+    await mo.page.waitForTimeout(500);
+    const ov = await mo.page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    check(G, `mobile ${id}: no horizontal overflow`, ov <= 0, ov);
+    await mo.page.screenshot({ path: path.join(SHOTS, `m5-mobile-${id}.png`), fullPage: true });
+  }
+  check(G, 'mobile: zero errors', mo.errors.length === 0, mo.errors.join(' | '));
+  await mo.ctx.close();
+
+  // bundle checks
+  const html = readFileSync(DIST, 'utf8');
+  const size = statSync(DIST).size;
+  check(G, `bundle: single file ${(size / 1024 / 1024).toFixed(2)} MB ≤ 3 MB`, size <= 3 * 1024 * 1024, size);
+  check(G, 'bundle: no external script/style/img/fetch references', !/<script[^>]+src=|<link[^>]+href=|<img[^>]+src="http|fetch\(\s*["']http|new Worker\(/i.test(html));
+  check(G, 'bundle: CSP forbids network connections', /connect-src 'none'/.test(html) && /default-src 'none'/.test(html));
+  check(G, 'bundle: Three.js embedded', /REVISION="187"|"187"/.test(html) || html.includes('three.module'), '');
+}
+
+const GATES = { M2: gateM2, M3: gateM3, M4: gateM4, M5: gateM5 };
 for (const g of gates) {
   if (!GATES[g]) { console.log(`skip ${g} (not implemented yet)`); continue; }
   try { await GATES[g](); } catch (e) { check(g, 'gate ran without exception', false, e.stack || e.message); }

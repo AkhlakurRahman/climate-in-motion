@@ -42,7 +42,7 @@ export function createOceanScene(app) {
     scene.add(new THREE.HemisphereLight(0xbfefff, 0x0a1830, 1.1));
     const dl = new THREE.DirectionalLight(0xffffff, 1.4); dl.position.set(3, 6, 4); scene.add(dl);
     const camera = new THREE.PerspectiveCamera(38, 1, 0.05, 100);
-    camera.position.set(7.2, 4.6, 9.6);
+    camera.position.set(8.2, 5.0, 11.0);
     const controls = new OrbitControls(camera, app.renderer.domElement);
     controls.enableDamping = true; controls.enablePan = false; controls.minDistance = 4; controls.maxDistance = 16;
     controls.target.set(0, -2.0, 0); controls.maxPolarAngle = Math.PI * 0.62;
@@ -213,8 +213,8 @@ export function createOceanScene(app) {
   function buildPanel(panel) {
     panel.innerHTML = `
       <section class="step"><h2><span class="n">1</span>Observe <span class="tag model">model</span></h2>
-        <p>Wind pushes the sea surface. Earth's rotation (the <b>Coriolis effect</b>) deflects moving water to the <b>right</b> in the Northern Hemisphere and to the <b>left</b> in the Southern.</p>
-        <p>Each layer drags the one below, which is turned a little further and moves more slowly: the arrows form a <b>spiral</b> that fades within about ${Math.round(Math.PI * K.decayDepth(45))} m at 45°.</p>
+        <p>You are looking at a block of sea about 150 m deep. <b>White arrows</b>: the wind. <b>Teal arrows</b>: the current every 10 m from the surface down. <b>Gold arrow</b>: the net water transport of the whole wind-driven layer. N, E, S, W mark the compass.</p>
+        <p class="small">Make your prediction below before you read the numbers.</p>
       </section>
       <section class="step" id="o-predict-slot"></section>
       <section class="step"><h2><span class="n">3</span>Explore</h2>
@@ -226,6 +226,7 @@ export function createOceanScene(app) {
         </ul>
       </section>
       <section class="step"><h2><span class="n">4</span>Explain</h2>
+        <p><b>Rotation deflects.</b> Earth's rotation (the <b>Coriolis effect</b>) deflects moving water to the <b>right</b> in the Northern Hemisphere and to the <b>left</b> in the Southern. Each layer drags the one below, which is turned a little further and moves more slowly: the arrows form a <b>spiral</b> that fades within about ${Math.round(Math.PI * K.decayDepth(45))} m at 45°.</p>
         <p><b>Wind vs transport.</b> In a steady Ekman layer the Coriolis force on the whole layer must balance the wind stress. A force can only balance the wind if it points against it, and Coriolis acts at right angles to the motion, so the <b>net water transport is 90° to the wind</b>, not along it.</p>
         <p class="small">The 45° surface angle is an idealised result (constant eddy viscosity, deep ocean). Real surface currents are often 10–45° off the wind; the 90° net transport is the robust part.</p>
         <p class="small">Why it matters: winds along a coast push surface water offshore and pull cold, nutrient-rich water up (coastal upwelling); converging Ekman transport piles water into the centre of ocean gyres.</p>
@@ -274,7 +275,7 @@ export function createOceanScene(app) {
   return {
     id: 'ocean', num: 3, label: 'Wind & ocean', color: 'var(--sea)',
     modelMeta: [oceanMeta, arrowMeta],
-    hero: `<div class="kicker">Scene 3 · Wind-driven ocean <span class="tag model">idealised model</span></div><h1>Wind blows east. Water moves south.</h1><p>In the Northern Hemisphere the net push of the wind moves the upper ocean 90° to the right of the wind.</p>`,
+    hero: `<div class="kicker">Scene 3 · Wind-driven ocean <span class="tag model">idealised model</span></div><h1>Wind blows east. Which way does the water go?</h1><p>Wind drags the sea surface, but Earth is spinning underneath. Predict first, then watch the gold arrow.</p>`,
     buildPanel, buildControls,
     activate() {
       if (app.webgl) {
@@ -297,7 +298,7 @@ export function createOceanScene(app) {
       if (!three) return;
       const narrow = w < 700;
       three.camera.aspect = w / h; three.camera.fov = narrow ? 58 : 38;
-      three.camera.setViewOffset(w, h, narrow ? 0 : -w * 0.13, h * (narrow ? -0.04 : 0.02), w, h);
+      three.camera.setViewOffset(w, h, narrow ? 0 : -w * 0.13, h * (narrow ? -0.04 : 0.07), w, h);
       three.camera.updateProjectionMatrix();
     },
     reset() {
@@ -320,7 +321,7 @@ export function createOceanScene(app) {
     },
     debug: () => {
       const m = model();
-      return { lat: s.lat, speed: s.speed, dir: s.dir, valid: m.valid, tau: m.tauMag, M: m.M, Mmag: m.Mmag ?? null, transportRel: m.transportRel ?? null, surfaceRel: m.surfaceRel ?? null, D: m.D, levels: m.levels.map((l) => ({ z: l.z, speed: l.speed, rel: l.relAngle })), arrowLens: three ? three.currents.map((a) => a.length) : null, transportLen: three ? three.transportArrow.length : null };
+      return { lat: s.lat, speed: s.speed, dir: s.dir, valid: m.valid, tau: m.tauMag, M: m.M, Mmag: m.Mmag ?? null, transportRel: m.transportRel ?? null, surfaceRel: m.surfaceRel ?? null, D: m.D, levels: m.levels.map((l) => ({ z: l.z, speed: l.speed, rel: l.relAngle })), arrowLens: three ? three.currents.map((a) => a.length) : null, transportLen: three ? three.transportArrow.length : null, wave0: three ? three.column.surface.geometry.attributes.position.getY(60) : null };
     },
     api: { set: (o) => set(o, false) },
   };

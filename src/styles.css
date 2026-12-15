@@ -43,7 +43,7 @@ button, input, select { font: inherit; color: inherit; }
 .stage { position: relative; min-height: 520px; overflow: hidden; }
 .stage-3d, .stage-2d, .stage-text { position: absolute; inset: 0; }
 .stage-3d canvas { display: block; width: 100% !important; height: 100% !important; touch-action: none; }
-.stage-2d { display: grid; place-items: center; padding: 250px 24px 170px; }
+.stage-2d { display: grid; place-items: center; padding: 240px 24px 250px; }
 .stage-2d canvas, .stage-2d svg { max-width: 100%; max-height: 100%; border-radius: 12px; box-shadow: var(--shadow); }
 .stage-text { z-index: 4; overflow: auto; padding: 90px 28px 160px; background: linear-gradient(180deg, rgba(6,10,19,.96), rgba(6,10,19,.98)); }
 .hero { position: absolute; left: 24px; top: 20px; max-width: min(520px, 60%); pointer-events: none; z-index: 2; }

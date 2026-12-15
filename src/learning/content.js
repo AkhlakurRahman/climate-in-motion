@@ -1,0 +1,74 @@
+// Learning layer: one prediction and two oral-exam prompts per scene (plan PDF: Predict → Speak).
+// Model answers are written for a beginner and checked by tests for the key terms they must contain.
+
+export const M6_TARGETS = [
+  { id: 'anomaly', label: 'Anomaly vs absolute temperature' },
+  { id: 'unequal', label: 'Unequal warming' },
+  { id: 'absorbed-emitted', label: 'Absorbed vs emitted radiation' },
+  { id: 'delay', label: 'Delayed response' },
+  { id: 'wind-transport', label: 'Wind vs transport' },
+];
+
+export const LEARNING = {
+  earth: {
+    predict: {
+      question: 'Before you press play: compared with the global average, how much has the Arctic warmed since 1951–1980?',
+      options: [
+        { label: 'More than the global average', correct: true, feedback: 'Yes. In the measured data the Arctic warms roughly two to three times as much as the globe. Check 2025 in the readouts: Arctic vs Global.' },
+        { label: 'About the same as everywhere', feedback: 'Not quite. Press play and compare the Arctic and Global readouts: the north warms much more than the average.' },
+        { label: 'Less, because it is so cold there', feedback: 'A common intuition, but the anomaly is measured against each place\'s own past. The cold Arctic has warmed the most.' },
+      ],
+    },
+    speak: [
+      { seconds: 30, target: 'anomaly', prompt: 'What is a temperature anomaly, and why do climate scientists use it instead of absolute temperature?',
+        answer: 'An anomaly is the difference between the temperature in a year and the average for the same place over a reference period, here 1951–1980. Using anomalies lets us compare places with very different climates, such as a desert and an ice sheet, and anomalies vary smoothly over large distances, so sparse stations still give a reliable global picture.',
+        keyTerms: ['difference', 'reference period', 'compare'] },
+      { seconds: 90, target: 'unequal', prompt: 'Why is the warming not the same everywhere, and why does the Arctic warm fastest?',
+        answer: 'Warming is unequal because regions respond differently to the same global energy gain. In the Arctic, melting snow and sea ice expose darker ocean and land, which absorb more sunlight: the ice-albedo feedback. The shallow, stable polar lower atmosphere keeps the extra heat near the surface (lapse-rate feedback). Land warms faster than ocean because the ocean has a large heat capacity and mixes heat downward. Single years also contain natural variability such as El Niño.',
+        keyTerms: ['albedo', 'sea ice', 'heat capacity', 'variability'] },
+    ],
+  },
+  energy: {
+    predict: {
+      question: 'You double CO₂ and then keep it fixed. What happens to the global temperature?',
+      options: [
+        { label: 'It jumps to the new value immediately', feedback: 'The ocean has to be heated first. Watch the dashed line: it only creeps toward the equilibrium line over decades.' },
+        { label: 'It rises gradually toward a new, higher balance', correct: true, feedback: 'Right. The imbalance heats the ocean; as the planet warms it radiates more, the imbalance shrinks and the temperature levels off.' },
+        { label: 'It keeps rising for ever', feedback: 'Not in this model. A warmer planet emits more heat (λ < 0), so a new balance is reached. Run it for 100 model years.' },
+      ],
+    },
+    speak: [
+      { seconds: 30, target: 'absorbed-emitted', prompt: 'Why do we divide the solar constant by four, and what does the planet absorb on average?',
+        answer: 'Earth intercepts sunlight with its disc, area pi R squared, but that energy is spread over the whole rotating sphere, area 4 pi R squared, so the average is 1360 divided by four, 340 W per square metre. About 30 percent is reflected (albedo 0.3), so about 240 W per square metre is absorbed, and in balance the same amount is emitted as infrared.',
+        keyTerms: ['disc', 'sphere', 'albedo', 'emitted'] },
+      { seconds: 90, target: 'delay', prompt: 'Explain what a radiative forcing does to the energy balance and why the warming is delayed?',
+        answer: 'A forcing such as extra CO2 makes the atmosphere more opaque to infrared, so heat escapes from a higher, colder level and less is emitted than is absorbed. This positive imbalance heats the climate system. Most of the energy goes into the ocean, whose large heat capacity slows the warming. As the surface warms it radiates more, the imbalance shrinks, and the temperature approaches the equilibrium value minus F over lambda. Removing the forcing reverses the sign: the planet loses energy and cools.',
+        keyTerms: ['forcing', 'imbalance', 'heat capacity', 'equilibrium'] },
+    ],
+  },
+  ocean: {
+    predict: {
+      question: 'At 45°N a steady wind blows toward the east. Where does the upper ocean move overall (the net transport)?',
+      options: [
+        { label: 'East, with the wind', feedback: 'Only the very top layer starts off near the wind direction. Rotation turns each layer further; the total ends up at right angles.' },
+        { label: 'South, 90° to the right of the wind', correct: true, feedback: 'Correct. In the Northern Hemisphere the depth-integrated Ekman transport is 90° to the right of the wind.' },
+        { label: 'North, 90° to the left of the wind', feedback: 'That is the Southern Hemisphere answer. Press 45°S to see it mirrored.' },
+        { label: 'West, against the wind', feedback: 'Water is not pushed back against the wind. Coriolis acts at right angles to motion, so the balance gives 90°.' },
+      ],
+    },
+    speak: [
+      { seconds: 30, target: 'wind-transport', prompt: 'Why does the net Ekman transport go at right angles to the wind?',
+        answer: 'In a steady Ekman layer the wind stress on the surface must be balanced by the Coriolis force acting on the whole moving layer. The Coriolis force always acts at right angles to the motion, so to point against the wind the net transport must be 90 degrees to the wind: to the right in the Northern Hemisphere. Its size is tau divided by rho f per metre of width.',
+        keyTerms: ['wind stress', 'Coriolis', '90 degrees', 'right'] },
+      { seconds: 90, target: 'wind-transport', prompt: 'Describe the Ekman spiral and say what changes in the Southern Hemisphere and near the equator?',
+        answer: 'The surface current is turned away from the wind, idealised as 45 degrees. Each layer drags the next deeper layer through friction, and that layer is turned further and moves more slowly, so the current spirals and decays exponentially with depth. In the Southern Hemisphere f is negative, so everything turns to the left instead of the right. Near the equator f goes to zero, there is nothing to balance the wind, and the Ekman theory does not apply.',
+        keyTerms: ['spiral', 'friction', 'decays', 'left', 'equator'] },
+    ],
+  },
+};
+
+export function gradePrediction(sceneId, optionIndex) {
+  const opt = LEARNING[sceneId]?.predict.options[optionIndex];
+  if (!opt) throw new RangeError('unknown option');
+  return { correct: !!opt.correct, feedback: opt.feedback };
+}

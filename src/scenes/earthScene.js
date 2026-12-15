@@ -148,9 +148,6 @@ export function createEarthScene(app) {
     panel.innerHTML = `
       <section class="step"><h2><span class="n">1</span>Observe <span class="tag data">measured</span></h2>
         <p>Each coloured box (2° × 2°) is a <b>temperature anomaly</b>: how much warmer (red) or cooler (blue) that place was over one calendar year than <b>its own</b> 1951–1980 average.</p>
-        <p id="e-desc" class="small" aria-live="off"></p>
-        <div id="e-chart"></div>
-        <div class="keyline"><span><i></i>NASA published global mean</span><span><i class="pipe"></i>this project's recomputation</span></div>
       </section>
       <section class="step" id="e-predict-slot"></section>
       <section class="step"><h2><span class="n">3</span>Explore</h2>
@@ -160,10 +157,13 @@ export function createEarthScene(app) {
           <li>Click any box to read its value. The yellow ring marks Leipzig.</li>
           <li>Grey hatching = no measurements nearby. Watch it shrink after 1950.</li>
         </ul>
+        <p id="e-desc" class="small" aria-live="off"></p>
+        <div id="e-chart"></div>
+        <div class="keyline"><span><i></i>NASA published global mean</span><span><i class="pipe"></i>this project's recomputation</span></div>
       </section>
       <section class="step"><h2><span class="n">4</span>Explain</h2>
         <p><b>Anomaly, not temperature.</b> Antarctica is still far below freezing; a red box only says it is warmer than it used to be there. Anomalies let us compare a desert with an ice sheet.</p>
-        <p><b>Warming is unequal.</b> The Arctic warms several times faster than the global mean: melting snow and sea ice expose darker surfaces that absorb more sunlight, and the shallow polar lower atmosphere traps the extra heat near the surface. Oceans warm more slowly than land because water stores heat deep and evaporates.</p>
+        <p><b>Warming is unequal.</b> The Arctic warms two to three times as much as the global mean in these data: melting snow and sea ice expose darker surfaces that absorb more sunlight, and the shallow polar lower atmosphere traps the extra heat near the surface. Oceans warm more slowly than land because water stores heat deep and evaporates.</p>
         <p class="small">A single year also contains weather and El Niño noise; trust the multi-decade pattern more than one box.</p>
       </section>
       <section class="step"><h2><span class="n">5</span>Inspect</h2>
@@ -195,7 +195,7 @@ export function createEarthScene(app) {
   return {
     id: 'earth', num: 1, label: 'Observed warming', color: 'var(--warm)',
     modelMeta: [earthMeta],
-    hero: `<div class="kicker">Scene 1 · Observed warming</div><h1>The planet has warmed, but not evenly.</h1><p>Real measurements from 1880 to ${years.at(-1)}. Colour shows each place's change from its own 1951–1980 average.</p>`,
+    hero: `<div class="kicker">Scene 1 · Observed warming</div><h1>The planet has warmed. Has it warmed evenly?</h1><p>Real measurements from 1880 to ${years.at(-1)}. Colour shows each place's change from its own 1951–1980 average.</p>`,
     buildPanel, buildControls,
     activate() {
       if (app.webgl) {
@@ -252,7 +252,7 @@ export function createEarthScene(app) {
     resize(w, h) {
       if (!three) return;
       const narrow = w < 700;
-      three.camera.aspect = w / h; three.camera.fov = narrow ? 46 : 34;
+      three.camera.aspect = w / h; three.camera.fov = narrow ? 46 : h < 720 ? 40 : 34;
       // shift the globe right of the headline and above the control bar
       three.camera.setViewOffset(w, h, narrow ? 0 : -w * 0.1, h * (narrow ? -0.08 : 0.07), w, h);
       three.camera.updateProjectionMatrix();
