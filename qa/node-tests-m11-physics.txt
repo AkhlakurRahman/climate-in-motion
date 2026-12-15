@@ -1,0 +1,15 @@
+✔ ocean area follows slide 13: A_o = 0.7 · 4π R_E² ≈ 3.6·10¹⁴ m² (2.22449ms)
+✔ sea-level equivalent: Δh = Δm/(ρ_w A_o), so 1000 Gt of melted land ice ≈ 2.8 mm (slide 13 rounds to 3 mm) (0.277864ms)
+✔ signs: losing land ice raises the sea, gaining land ice lowers it, no change gives zero (0.23548ms)
+✔ mass balance = accumulation − melt − calving (Gt/yr); a negative balance raises the sea (0.323698ms)
+✔ floating ice already displaces its own mass: melting it adds only the fresh-vs-salt volume difference (≈ 2.6 % of the grounded case), exactly zero for equal densities (0.26699ms)
+✔ thermosteric rise: Δh = α ΔH/(ρ c_p A_o); expansion efficiency ε ≈ 0.12·10⁻²⁴ m J⁻¹ (04 slide 5) (0.252609ms)
+✔ lecture budget since the 1990s: 3.2 mm/yr = Greenland 0.4 + Antarctica 0.3 + glaciers 0.6 + thermosteric remainder 1.9 (0.266696ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 90.560904

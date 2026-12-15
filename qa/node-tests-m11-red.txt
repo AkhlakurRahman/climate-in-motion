@@ -1,0 +1,99 @@
+✖ ocean area follows slide 13: A_o = 0.7 · 4π R_E² ≈ 3.6·10¹⁴ m² (1.808793ms)
+✖ sea-level equivalent: Δh = Δm/(ρ_w A_o), so 1000 Gt of melted land ice ≈ 2.8 mm (slide 13 rounds to 3 mm) (1.043452ms)
+✖ signs: losing land ice raises the sea, gaining land ice lowers it, no change gives zero (0.222783ms)
+✖ mass balance = accumulation − melt − calving (Gt/yr); a negative balance raises the sea (0.246511ms)
+✖ floating ice already displaces its own mass: melting it adds only the fresh-vs-salt volume difference (≈ 2.6 % of the grounded case), exactly zero for equal densities (0.227584ms)
+✖ thermosteric rise: Δh = α ΔH/(ρ c_p A_o); expansion efficiency ε ≈ 0.12·10⁻²⁴ m J⁻¹ (04 slide 5) (0.218161ms)
+✖ lecture budget since the 1990s: 3.2 mm/yr = Greenland 0.4 + Antarctica 0.3 + glaciers 0.6 + thermosteric remainder 1.9 (0.227342ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 0
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 93.22462
+
+✖ failing tests:
+
+test at tests/node/icesheet.test.mjs:8:1
+✖ ocean area follows slide 13: A_o = 0.7 · 4π R_E² ≈ 3.6·10¹⁴ m² (1.808793ms)
+  AssertionError [ERR_ASSERTION]: undefined
+      at TestContext.<anonymous> (file:///home/rabby/Personal%20Project/Studies/Meteorology/Summer%20Semester%2026/Dynamics%20of%20the%20Global%20Climate%20System/Climate%20in%20Motion/tests/node/icesheet.test.mjs:9:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/node/icesheet.test.mjs:14:1
+✖ sea-level equivalent: Δh = Δm/(ρ_w A_o), so 1000 Gt of melted land ice ≈ 2.8 mm (slide 13 rounds to 3 mm) (1.043452ms)
+  TypeError [Error]: S.sleFromMassLoss is not a function
+      at TestContext.<anonymous> (file:///home/rabby/Personal%20Project/Studies/Meteorology/Summer%20Semester%2026/Dynamics%20of%20the%20Global%20Climate%20System/Climate%20in%20Motion/tests/node/icesheet.test.mjs:15:16)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at tests/node/icesheet.test.mjs:21:1
+✖ signs: losing land ice raises the sea, gaining land ice lowers it, no change gives zero (0.222783ms)
+  TypeError [Error]: S.sleFromMassLoss is not a function
+      at TestContext.<anonymous> (file:///home/rabby/Personal%20Project/Studies/Meteorology/Summer%20Semester%2026/Dynamics%20of%20the%20Global%20Climate%20System/Climate%20in%20Motion/tests/node/icesheet.test.mjs:22:15)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/node/icesheet.test.mjs:28:1
+✖ mass balance = accumulation − melt − calving (Gt/yr); a negative balance raises the sea (0.246511ms)
+  TypeError [Error]: S.massBalance is not a function
+      at TestContext.<anonymous> (file:///home/rabby/Personal%20Project/Studies/Meteorology/Summer%20Semester%2026/Dynamics%20of%20the%20Global%20Climate%20System/Climate%20in%20Motion/tests/node/icesheet.test.mjs:29:18)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/node/icesheet.test.mjs:38:1
+✖ floating ice already displaces its own mass: melting it adds only the fresh-vs-salt volume difference (≈ 2.6 % of the grounded case), exactly zero for equal densities (0.227584ms)
+  TypeError [Error]: S.floatingMeltRise is not a function
+      at TestContext.<anonymous> (file:///home/rabby/Personal%20Project/Studies/Meteorology/Summer%20Semester%2026/Dynamics%20of%20the%20Global%20Climate%20System/Climate%20in%20Motion/tests/node/icesheet.test.mjs:40:18)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/node/icesheet.test.mjs:46:1
+✖ thermosteric rise: Δh = α ΔH/(ρ c_p A_o); expansion efficiency ε ≈ 0.12·10⁻²⁴ m J⁻¹ (04 slide 5) (0.218161ms)
+  TypeError [Error]: S.expansionEfficiency is not a function
+      at TestContext.<anonymous> (file:///home/rabby/Personal%20Project/Studies/Meteorology/Summer%20Semester%2026/Dynamics%20of%20the%20Global%20Climate%20System/Climate%20in%20Motion/tests/node/icesheet.test.mjs:47:17)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests/node/icesheet.test.mjs:55:1
+✖ lecture budget since the 1990s: 3.2 mm/yr = Greenland 0.4 + Antarctica 0.3 + glaciers 0.6 + thermosteric remainder 1.9 (0.227342ms)
+  TypeError [Error]: S.budget is not a function
+      at TestContext.<anonymous> (file:///home/rabby/Personal%20Project/Studies/Meteorology/Summer%20Semester%2026/Dynamics%20of%20the%20Global%20Climate%20System/Climate%20in%20Motion/tests/node/icesheet.test.mjs:56:15)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
