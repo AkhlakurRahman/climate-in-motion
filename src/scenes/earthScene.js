@@ -10,6 +10,8 @@ import { drawAnomalyMap, canvasFingerprint } from '../render/mapCanvas.js';
 import { lineChart } from '../render/chart.js';
 
 const LEIPZIG = { lon: 12.37, lat: 51.34 };
+const ARCTIC_PIN = { lon: 20, lat: 82 };
+const CAMS = { home: [-20, 30, 4.4], atlantic: [-30, 25, 3.9], arctic: [15, 66, 3.7], pacific: [-160, 10, 3.9] };
 
 export function createEarthScene(app) {
   const { data, validation } = app;
@@ -45,13 +47,15 @@ export function createEarthScene(app) {
     earth.group.add(marker);
     const controls = new OrbitControls(camera, app.renderer.domElement);
     controls.enableDamping = true; controls.dampingFactor = 0.08; controls.enablePan = false;
-    controls.minDistance = 1.6; controls.maxDistance = 7; controls.rotateSpeed = 0.6;
+    controls.minDistance = 1.6; controls.maxDistance = 7; controls.rotateSpeed = 0.6; controls.enableZoom = false;
     controls.autoRotateSpeed = 0.35;
     controls.listenToKeyEvents?.(app.renderer.domElement);
     const label = document.createElement('div');
     label.className = 'label3d'; label.textContent = 'Leipzig';
+    const arcticLabel = document.createElement('div');
+    arcticLabel.className = 'label3d'; arcticLabel.textContent = 'Arctic';
     const ray = new THREE.Raycaster();
-    three = { scene, camera, texture, earth, marker, controls, label, ray, startPos: camera.position.clone() };
+    three = { scene, camera, texture, earth, marker, controls, label, arcticLabel, ray, startPos: camera.position.clone() };
   }
 
   function onPointer(e) {
@@ -95,7 +99,12 @@ export function createEarthScene(app) {
         `<span class="chip">Arctic<b>${signed(st.arctic)}</b></span>` +
         `<span class="chip">Tropics<b>${signed(st.tropics)}</b></span>` +
         `<span class="chip">Data cover<b>${Math.round(st.coverage_area_pct)}%</b></span>`;
-      dom.desc.textContent = describeYear(y, st);
+    }
+    if (dom.desc) dom.desc.textContent = describeYear(y, st);
+    if (three) {
+      const lv = valueAt(frameOf(y), LEIPZIG.lon, LEIPZIG.lat);
+      three.label.innerHTML = `Leipzig <b>${Number.isNaN(lv) ? 'no data' : signed(lv) + ' K'}</b>`;
+      three.arcticLabel.innerHTML = `Arctic mean <b>${signed(st.arctic)} K</b>`;
     }
     chart?.setMarker(y, st.published_jd ?? st.global);
     updateProbe();
@@ -143,64 +152,56 @@ export function createEarthScene(app) {
     dom.slider.addEventListener('input', () => { togglePlay(false); setIndex(Number(dom.slider.value)); });
   }
 
-  function buildPanel(panel) {
-    const v = validation;
-    panel.innerHTML = `
-      <section class="step"><h2><span class="n">1</span>Observe <span class="tag data">measured</span></h2>
-        <p>Each coloured box (2° × 2°) is a <b>temperature anomaly</b>: how much warmer (red) or cooler (blue) that place was over one calendar year than <b>its own</b> 1951–1980 average.</p>
-      </section>
-      <section class="step" id="e-predict-slot"></section>
-      <section class="step"><h2><span class="n">3</span>Explore</h2>
-        <ul>
-          <li>Press <b>▶</b> or drag the year slider; ← → also work.</li>
-          <li>Turn the globe to the Arctic, then to the tropical Pacific. Which warms more?</li>
-          <li>Click any box to read its value. The yellow ring marks Leipzig.</li>
-          <li>Grey hatching = no measurements nearby. Watch it shrink after 1950.</li>
-        </ul>
-        <p id="e-desc" class="small" aria-live="off"></p>
-        <div id="e-chart"></div>
-        <div class="keyline"><span><i></i>NASA published global mean</span><span><i class="pipe"></i>this project's recomputation</span></div>
-      </section>
-      <section class="step"><h2><span class="n">4</span>Explain</h2>
-        <p><b>Anomaly, not temperature.</b> Antarctica is still far below freezing; a red box only says it is warmer than it used to be there. Anomalies let us compare a desert with an ice sheet.</p>
-        <p><b>Warming is unequal.</b> The Arctic warms two to three times as much as the global mean in these data: melting snow and sea ice expose darker surfaces that absorb more sunlight, and the shallow polar lower atmosphere traps the extra heat near the surface. Oceans warm more slowly than land because water stores heat deep and evaporates.</p>
-        <p class="small">A single year also contains weather and El Niño noise; trust the multi-decade pattern more than one box.</p>
-      </section>
-      <section class="step"><h2><span class="n">5</span>Inspect</h2>
-        <details><summary>Where the numbers come from</summary>
-          <p class="small">${data.meta.product}. Baseline ${data.meta.baseline}. ${data.meta.annual_rule}. File modified ${data.meta.data_modified}; sha256 <code>${data.meta.source_sha256.slice(0, 16)}…</code></p>
-          <p class="small">${data.meta.citation}</p>
-          <p class="small">${data.meta.license}</p>
-        </details>
-        <details><summary>How the global mean is checked</summary>
-          <p class="eq">global = Σ cos(φ)·T′ / Σ cos(φ) &nbsp;(valid boxes only)</p>
-          <p class="small">Box area shrinks toward the poles as cos(latitude), so polar boxes count less. Recomputed from the grid and compared with NASA's own published series for ${v.n} years: RMSE ${v.rmse.toFixed(3)} K; every year since 1950 within 0.02 K (largest ${v.max1950.toFixed(3)} K). Before 1900 differences reach ${v.maxAll.toFixed(3)} K (${v.worst}) because less than 90 % of Earth was observed and NASA averages latitude zones with fixed weights.</p>
-        </details>
-      </section>
-      <section class="step" id="e-speak-slot"></section>`;
-    dom.desc = panel.querySelector('#e-desc');
+  function buildPlot(host) {
     const s = data.series;
-    chart = lineChart(panel.querySelector('#e-chart'), [
+    host.innerHTML = `<figcaption><b>Global mean</b> vs 1951–1980 <span class="tag data">measured</span></figcaption><div id="e-chart"></div>
+      <div class="keyline"><span><i></i>NASA published</span><span><i class="pipe"></i>this project</span><span><i class="dot"></i>selected year</span></div><p id="e-desc" class="sr-only"></p>`;
+    dom.desc = host.querySelector('#e-desc');
+    chart = lineChart(host.querySelector('#e-chart'), [
       { name: 'NASA published', x: s.years, y: s.published, cls: 'pub' },
       { name: 'pipeline', x: s.years, y: s.pipeline, cls: 'pipe' },
-    ], { yTicks: [-0.5, 0, 0.5, 1, 1.5], xTicks: [1880, 1920, 1960, 2000, 2025], yLabel: 'K vs 1951–1980', ariaLabel: `Global mean temperature anomaly 1880 to ${s.years.at(-1)}, rising from about −0.2 K to about +1.2 K` });
+    ], { yTicks: [-0.5, 0, 0.5, 1, 1.5], xTicks: [1880, 1920, 1960, 2000, 2025], yLabel: 'ΔT (K)', ariaLabel: `Global mean temperature anomaly 1880 to ${s.years.at(-1)}, rising from about −0.2 K to about +1.2 K` });
     chart.svg.addEventListener('click', (e) => {
       const x = chart.xFromClient(e.clientX);
       let best = 0; years.forEach((y, i) => { if (Math.abs(y - x) < Math.abs(years[best] - x)) best = i; });
       togglePlay(false); setIndex(best);
     });
+    redraw();
+  }
+
+  function flyTo(k, hold = true) {
+    if (!three) return;
+    state.hold = hold;
+    const [lon, lat, d] = CAMS[k];
+    const v = lonLatToVector(lon, lat, d);
+    app.fly(three.camera, three.controls, { pos: [v.x, v.y, v.z], target: [0, 0, 0] });
   }
 
   // ----------------------------------------------------------------- public scene API
   return {
     id: 'earth', num: 1, label: 'Observed warming', color: 'var(--warm)',
     modelMeta: [earthMeta],
-    hero: `<div class="kicker">Scene 1 · Observed warming</div><h1>The planet has warmed. Has it warmed evenly?</h1><p>Real measurements from 1880 to ${years.at(-1)}. Colour shows each place's change from its own 1951–1980 average.</p>`,
-    buildPanel, buildControls,
+    buildControls, buildPlot,
+    sources: () => {
+      const v = validation;
+      return `<p class="small">${data.meta.product}. Baseline ${data.meta.baseline}. ${data.meta.annual_rule}. File modified ${data.meta.data_modified}; sha256 <code>${data.meta.source_sha256.slice(0, 16)}…</code></p>
+        <p class="small">${data.meta.citation} ${data.meta.license}</p>
+        <p class="small">Area weighting: box area shrinks toward the poles as cos(latitude). Recomputed global means vs NASA's published series for ${v.n} years: RMSE ${v.rmse.toFixed(3)} K; every year since 1950 within 0.02 K (largest ${v.max1950.toFixed(3)} K). Before 1900 differences reach ${v.maxAll.toFixed(3)} K (${v.worst}) because less than 90 % of Earth was observed.</p>`;
+    },
+    chainValues: () => { const st = stats(); return [String(year()), `${signed(st.global)} K`, `${signed(st.arctic)} K`, st.global > 0.15 ? `×${(st.arctic / st.global).toFixed(1)}` : 'n/a']; },
+    applyBeat(id) {
+      if (id === '_open') { flyTo('home', false); }
+      else if (id === 'anomaly') { togglePlay(false); setIndex(years.length - 1, false); flyTo('atlantic'); }
+      else if (id === 'time') { flyTo('atlantic', false); if (!state.playing) { setIndex(0, false); togglePlay(true); } }
+      else if (id === 'arctic') { togglePlay(false); setIndex(years.length - 1, false); flyTo('arctic'); }
+      else if (id === 'gaps') { togglePlay(false); setIndex(Math.max(0, years.indexOf(1900)), false); flyTo('pacific'); }
+      else if (id === '_free') { state.hold = false; }
+    },
     activate() {
       if (app.webgl) {
         if (!three) build3D();
         app.stage3d.appendChild(three.label);
+        app.stage3d.appendChild(three.arcticLabel);
         three.controls.enabled = true;
         app.renderer.domElement.addEventListener('pointerup', onPointerUp);
         app.renderer.domElement.addEventListener('pointerdown', onPointerDown);
@@ -221,7 +222,7 @@ export function createEarthScene(app) {
     },
     deactivate() {
       togglePlay(false);
-      if (three) { three.controls.enabled = false; three.label.remove(); }
+      if (three) { three.controls.enabled = false; three.label.remove(); three.arcticLabel.remove(); }
       app.renderer?.domElement.removeEventListener('pointerup', onPointerUp);
       app.renderer?.domElement.removeEventListener('pointerdown', onPointerDown);
     },
@@ -248,14 +249,19 @@ export function createEarthScene(app) {
       three.label.style.display = facing ? '' : 'none';
       three.label.style.left = `${(sp.x * 0.5 + 0.5) * el.clientWidth}px`;
       three.label.style.top = `${(-sp.y * 0.5 + 0.5) * el.clientHeight}px`;
+      const ap = lonLatToVector(ARCTIC_PIN.lon, ARCTIC_PIN.lat, 1.0);
+      const aw = three.earth.group.localToWorld(new THREE.Vector3(ap.x, ap.y, ap.z));
+      const aFacing = aw.clone().normalize().dot(three.camera.position.clone().sub(aw).normalize()) > 0.15;
+      const as = aw.clone().project(three.camera);
+      three.arcticLabel.style.display = aFacing ? '' : 'none';
+      three.arcticLabel.style.left = `${(as.x * 0.5 + 0.5) * el.clientWidth}px`;
+      three.arcticLabel.style.top = `${(-as.y * 0.5 + 0.5) * el.clientHeight}px`;
     },
     resize(w, h) {
       if (!three) return;
       const narrow = w < 700;
       three.camera.aspect = w / h; three.camera.fov = narrow ? 46 : h < 720 ? 40 : 34;
-      // shift the globe right of the headline and above the control bar
-      three.camera.setViewOffset(w, h, narrow ? 0 : -w * 0.1, h * (narrow ? -0.08 : 0.07), w, h);
-      three.camera.updateProjectionMatrix();
+      app.frame(three.camera, w, h);
     },
     reset() {
       togglePlay(false); state.probe = null; setIndex(years.length - 1, false);

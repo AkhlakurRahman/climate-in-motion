@@ -1,0 +1,38 @@
+PASS [M7] one page h1 (title) and chapters in story order — {"h1":["Climate in Motion"],"chapters":["earth","energy","ocean"],"stagePos":"fixed"}
+PASS [M7] stage is pinned (fixed) while the story scrolls — fixed
+PASS [M7] mouse wheel over the 3D stage scrolls the story into later chapters — earth,energy,ocean
+PASS [M7] earth beats visited in order while scrolling — _open,anomaly,_predict,time,arctic,gaps,_free
+PASS [M7] every story beat shows one sentence — 16
+PASS [M7] one-sentence rule holds with the unit-tested counter
+PASS [M7] camera glides (eased, in-between frame) to the new beat — 0.62 / 2.58
+PASS [M7] arctic beat looks from high northern latitude — 1.45,3.38,-0.39
+PASS [M7] arctic beat focuses the "Arctic ΔT" chain node — {"values":["2025","+1.20 K","+2.91 K","×2.4"],"lit":[],"focus":2}
+PASS [M7] in-world label: Leipzig shows the live data value — Leipzig +2.22 K
+PASS [M7] beat spotlights exactly its control (year slider) — e-slider
+PASS [M7] chain: changing the year lights the downstream links — {"values":["1930","−0.14 K","+0.51 K","n/a"],"lit":[0,1,2],"focus":1}
+PASS [M7] live plot: current-state dot moves with the state — 350,41.81 → 142.9655172413793,110.66
+PASS [M7] chain: links go dark again when nothing changes
+PASS [M7] energy "double" beat sets 560 ppm and the model runs in time — {"co2":560,"playing":true}
+PASS [M7] chain: warming evolves, so ΔR→ΔT links stay lit while it changes — [2,3]
+PASS [M7] time indicator visible while the model runs
+PASS [M7] in-world label: net imbalance label tracks ΔR — gaining 0.50 W m⁻² vs 0.46
+PASS [M7] disc→sphere morph evolves continuously (no jump) — 0.99 → 0.99
+PASS [M7] Why? drawer opens with a short mechanism
+PASS [M7] Equation drawer shows maths and the lecture slide — EquationS₀/4 = 340 W m⁻²  ·  (1 − α) S₀/4 = 238 W m⁻², α = 0.3Lecture: 01 Basics, slides 31–33 (S₀/4, absorbed solar rad
+PASS [M7] every Equation drawer cites a lecture slide — 11
+PASS [M7] ocean transport beat looks down from above — 0.6,12.5,2.6
+PASS [M7] free-play beat unlocks every control (no spotlight dimming)
+PASS [M7] keyboard J/K step through beats
+PASS [M7] no external requests
+PASS [M7] no console errors
+PASS [M7] reduced motion: beat camera change is instant
+PASS [M7] reduced motion: card transitions disabled
+PASS [M7] reduced motion: no errors
+PASS [M7] no-WebGL: beats still switch chapters and drive state — ["560 ppm","+3.71 W m⁻²","+3.71 W m⁻²","+0.00 K","234.3 W m⁻²"]
+PASS [M7] no-WebGL: 2D diagram visible with notice
+PASS [M7] no-WebGL: no errors
+PASS [M7] mobile: active card sits fully below the pinned stage — {"stageBottom":554.390625,"cardTop":626.6875,"cardBottom":772,"h":844,"ov":0}
+PASS [M7] mobile: no horizontal overflow
+PASS [M7] mobile: no errors
+
+36 passed, 0 failed

@@ -65,6 +65,25 @@ export const LEARNING = {
         keyTerms: ['spiral', 'friction', 'decays', 'left', 'equator'] },
     ],
   },
+  density: {
+    predict: {
+      question: 'A surface parcel is cooled from 18 °C to 4 °C; its salt stays the same. Where does it end up?',
+      options: [
+        { label: 'It stays at the surface', feedback: 'Cooling makes it denser than the warm surface water, so it cannot stay. Watch the chain: ρ rises, Δρ turns positive, the parcel sinks.' },
+        { label: 'It sinks until it meets water of its own density', correct: true, feedback: 'Yes. The column is stratified, so the parcel slides down until the surrounding water is as dense as it is: its neutral depth.' },
+        { label: 'It sinks straight to the sea floor', feedback: 'Only if it is denser than the bottom water. Here the deep water is colder still, so the parcel stops part-way.' },
+        { label: 'Nothing, because pressure holds it in place', feedback: 'Pressure squeezes the parcel and its neighbours equally, so pressure alone cannot hold it up or push it down.' },
+      ],
+    },
+    speak: [
+      { seconds: 30, target: 'density', prompt: 'What controls seawater density, and in which direction does each factor push it?',
+        answer: 'Seawater density depends on temperature, salinity and pressure. Colder water is denser, saltier water is denser, and deeper water is compressed and denser. The range is small, about 1000 to 1040 kg per cubic metre, but those differences drive sinking and the deep circulation.',
+        keyTerms: ['temperature', 'salinity', 'pressure', 'denser'] },
+      { seconds: 90, target: 'density', prompt: 'Why does a cooled parcel stop sinking at a certain depth, and why does pressure not decide that?',
+        answer: 'The ocean is stably stratified: warm, light water lies above cold, dense water. A cooled parcel is denser than the surface water, so it sinks, but deeper water is denser still, so the parcel stops at its neutral depth, where its density equals that of the surrounding water. Pressure increases the density of the parcel and of the surrounding water by the same amount, so the pressure effect cancels and only temperature and salinity decide the buoyancy.',
+        keyTerms: ['stratified', 'neutral depth', 'surrounding', 'cancels'] },
+    ],
+  },
 };
 
 export function gradePrediction(sceneId, optionIndex) {

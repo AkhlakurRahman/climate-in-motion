@@ -1,0 +1,228 @@
+{
+ "when": "2026-12-15T04:18:40.831Z",
+ "dist_bytes": 1588755,
+ "chromium": "/home/rabby/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+ "gates": [
+  "M7"
+ ],
+ "passed": 34,
+ "failed": 2,
+ "results": [
+  {
+   "gate": "M7",
+   "name": "one page h1 (title) and chapters in story order",
+   "ok": true,
+   "detail": "{\"h1\":[\"Climate in Motion\"],\"chapters\":[\"earth\",\"energy\",\"ocean\"],\"stagePos\":\"fixed\"}"
+  },
+  {
+   "gate": "M7",
+   "name": "stage is pinned (fixed) while the story scrolls",
+   "ok": true,
+   "detail": "fixed"
+  },
+  {
+   "gate": "M7",
+   "name": "mouse wheel over the 3D stage scrolls the story into later chapters",
+   "ok": true,
+   "detail": "earth,energy,ocean"
+  },
+  {
+   "gate": "M7",
+   "name": "earth beats visited in order while scrolling",
+   "ok": true,
+   "detail": "_open,anomaly,_predict,time,arctic,gaps,_free"
+  },
+  {
+   "gate": "M7",
+   "name": "every story beat shows one sentence",
+   "ok": true,
+   "detail": "16"
+  },
+  {
+   "gate": "M7",
+   "name": "one-sentence rule holds with the unit-tested counter",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "camera glides (eased, in-between frame) to the new beat",
+   "ok": false,
+   "detail": "0.00 / 0.36"
+  },
+  {
+   "gate": "M7",
+   "name": "arctic beat looks from high northern latitude",
+   "ok": false,
+   "detail": "-3.13,0.87,1.20"
+  },
+  {
+   "gate": "M7",
+   "name": "arctic beat focuses the \"Arctic ΔT\" chain node",
+   "ok": true,
+   "detail": "{\"values\":[\"2025\",\"+1.20 K\",\"+2.91 K\",\"×2.4\"],\"lit\":[],\"focus\":2}"
+  },
+  {
+   "gate": "M7",
+   "name": "in-world label: Leipzig shows the live data value",
+   "ok": true,
+   "detail": "Leipzig +2.22 K"
+  },
+  {
+   "gate": "M7",
+   "name": "beat spotlights exactly its control (year slider)",
+   "ok": true,
+   "detail": "e-slider"
+  },
+  {
+   "gate": "M7",
+   "name": "chain: changing the year lights the downstream links",
+   "ok": true,
+   "detail": "{\"values\":[\"1930\",\"−0.14 K\",\"+0.51 K\",\"n/a\"],\"lit\":[0,1,2],\"focus\":1}"
+  },
+  {
+   "gate": "M7",
+   "name": "live plot: current-state dot moves with the state",
+   "ok": true,
+   "detail": "350,41.81 → 142.9655172413793,110.66"
+  },
+  {
+   "gate": "M7",
+   "name": "chain: links go dark again when nothing changes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "energy \"double\" beat sets 560 ppm and the model runs in time",
+   "ok": true,
+   "detail": "{\"co2\":560,\"playing\":true}"
+  },
+  {
+   "gate": "M7",
+   "name": "chain: warming evolves, so ΔR→ΔT links stay lit while it changes",
+   "ok": true,
+   "detail": "[2,3]"
+  },
+  {
+   "gate": "M7",
+   "name": "time indicator visible while the model runs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "in-world label: net imbalance label tracks ΔR",
+   "ok": true,
+   "detail": "gaining 0.52 W m⁻² vs 0.48"
+  },
+  {
+   "gate": "M7",
+   "name": "disc→sphere morph evolves continuously (no jump)",
+   "ok": true,
+   "detail": "0.99 → 0.99"
+  },
+  {
+   "gate": "M7",
+   "name": "Why? drawer opens with a short mechanism",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "Equation drawer shows maths and the lecture slide",
+   "ok": true,
+   "detail": "EquationS₀/4 = 340 W m⁻²  ·  (1 − α) S₀/4 = 238 W m⁻², α = 0.3Lecture: 01 Basics, slides 31–33 (S₀/4, absorbed solar rad"
+  },
+  {
+   "gate": "M7",
+   "name": "every Equation drawer cites a lecture slide",
+   "ok": true,
+   "detail": "11"
+  },
+  {
+   "gate": "M7",
+   "name": "ocean transport beat looks down from above",
+   "ok": true,
+   "detail": "0.7,12.4,2.7"
+  },
+  {
+   "gate": "M7",
+   "name": "free-play beat unlocks every control (no spotlight dimming)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "keyboard J/K step through beats",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "no external requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "reduced motion: beat camera change is instant",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "reduced motion: card transitions disabled",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "reduced motion: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "no-WebGL: beats still switch chapters and drive state",
+   "ok": true,
+   "detail": "[\"560 ppm\",\"+3.71 W m⁻²\",\"+2.83 W m⁻²\",\"+0.70 K\",\"235.2 W m⁻²\"]"
+  },
+  {
+   "gate": "M7",
+   "name": "no-WebGL: 2D diagram visible with notice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "no-WebGL: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "mobile: active card sits fully below the pinned stage",
+   "ok": true,
+   "detail": "{\"stageBottom\":554.390625,\"cardTop\":626.6875,\"cardBottom\":772,\"h\":844,\"ov\":0}"
+  },
+  {
+   "gate": "M7",
+   "name": "mobile: no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M7",
+   "name": "mobile: no errors",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

@@ -6,6 +6,14 @@ import { createOceanColumn, meta as oceanMeta } from '../../models/oceanColumn.j
 import { createArrow, meta as arrowMeta } from '../../models/arrow.js';
 import { createStarfield, mulberry32 } from '../../models/starfield.js';
 import { createLabels } from '../render/labels.js';
+import { lineChart } from '../render/chart.js';
+
+const CAMS = {
+  oblique: { pos: [8.2, 5.0, 11.0], target: [0, -2.0, 0] },
+  side: { pos: [10.5, -0.6, 7.5], target: [0, -2.3, 0] },
+  top: { pos: [0.6, 12.5, 2.6], target: [0, -1.2, 0] },
+};
+const PLOT_LATS = Array.from({ length: 141 }, (_, i) => i - 70);
 
 const ZMAX = 150;                 // m shown
 const DEPTHS = Array.from({ length: 15 }, (_, i) => i * 10);
@@ -18,7 +26,8 @@ const bearingOf = (v) => (((90 - (Math.atan2(v.y, v.x) * 180) / Math.PI) % 360) 
 
 export function createOceanScene(app) {
   const s = { lat: 45, speed: 10, dir: 90 };
-  let three = null, dom = {}, t = 0;
+  let three = null, dom = {}, t = 0, plot = null;
+  const flyTo = (k) => { if (three) app.fly(three.camera, three.controls, CAMS[k]); };
 
   function model() {
     const tau = K.windStress(s.speed, s.dir);
@@ -44,7 +53,7 @@ export function createOceanScene(app) {
     const camera = new THREE.PerspectiveCamera(38, 1, 0.05, 100);
     camera.position.set(8.2, 5.0, 11.0);
     const controls = new OrbitControls(camera, app.renderer.domElement);
-    controls.enableDamping = true; controls.enablePan = false; controls.minDistance = 4; controls.maxDistance = 16;
+    controls.enableDamping = true; controls.enablePan = false; controls.enableZoom = false; controls.minDistance = 4; controls.maxDistance = 16;
     controls.target.set(0, -2.0, 0); controls.maxPolarAngle = Math.PI * 0.62;
     controls.listenToKeyEvents?.(app.renderer.domElement);
     const column = createOceanColumn();
@@ -169,11 +178,16 @@ export function createOceanScene(app) {
         `<span class="chip">f<b>${(m.f * 1e4).toFixed(2)}×10⁻⁴ s⁻¹</b></span>`;
     }
     if (dom.fallback) drawFallback();
+    if (plot) { if (m.valid) plot.setMarker(s.lat, m.Mmag); else plot.setMarker(s.lat); }
     if (announce) app.announce(m.valid ? `${latTxt}, wind ${s.speed} metres per second toward ${compass(s.dir)}. Net water transport ${m.Mmag.toFixed(2)} square metres per second, 90 degrees to the ${m.side} of the wind.` : 'Near the equator the Coriolis effect vanishes and Ekman transport is undefined.');
     if (app.isTextView() && app.activeId() === 'ocean') app.refreshText();
   }
 
-  function set(o, announce = true) { Object.assign(s, o); sync(announce); }
+  function set(o, announce = true) {
+    Object.assign(s, o);
+    if (dom.plotHost && dom.plotKey !== `${s.speed}|${s.dir}`) buildPlot(dom.plotHost);
+    sync(announce);
+  }
 
   function buildControls(bar) {
     bar.innerHTML = `
@@ -210,41 +224,15 @@ export function createOceanScene(app) {
     sync();
   }
 
-  function buildPanel(panel) {
-    panel.innerHTML = `
-      <section class="step"><h2><span class="n">1</span>Observe <span class="tag model">model</span></h2>
-        <p>You are looking at a block of sea about 150 m deep. <b>White arrows</b>: the wind. <b>Teal arrows</b>: the current every 10 m from the surface down. <b>Gold arrow</b>: the net water transport of the whole wind-driven layer. N, E, S, W mark the compass.</p>
-        <p class="small">Make your prediction below before you read the numbers.</p>
-      </section>
-      <section class="step" id="o-predict-slot"></section>
-      <section class="step"><h2><span class="n">3</span>Explore</h2>
-        <ul>
-          <li>Compare the white wind arrows with the gold <b>net transport</b> arrow.</li>
-          <li>Press <b>45°S</b>: everything mirrors, transport goes to the left.</li>
-          <li>Press <b>Calm</b>: no stress, no current, no transport.</li>
-          <li>Press <b>Equator</b>: f = 0, so the theory has nothing to balance the wind with.</li>
-        </ul>
-      </section>
-      <section class="step"><h2><span class="n">4</span>Explain</h2>
-        <p><b>Rotation deflects.</b> Earth's rotation (the <b>Coriolis effect</b>) deflects moving water to the <b>right</b> in the Northern Hemisphere and to the <b>left</b> in the Southern. Each layer drags the one below, which is turned a little further and moves more slowly: the arrows form a <b>spiral</b> that fades within about ${Math.round(Math.PI * K.decayDepth(45))} m at 45°.</p>
-        <p><b>Wind vs transport.</b> In a steady Ekman layer the Coriolis force on the whole layer must balance the wind stress. A force can only balance the wind if it points against it, and Coriolis acts at right angles to the motion, so the <b>net water transport is 90° to the wind</b>, not along it.</p>
-        <p class="small">The 45° surface angle is an idealised result (constant eddy viscosity, deep ocean). Real surface currents are often 10–45° off the wind; the 90° net transport is the robust part.</p>
-        <p class="small">Why it matters: winds along a coast push surface water offshore and pull cold, nutrient-rich water up (coastal upwelling); converging Ekman transport piles water into the centre of ocean gyres.</p>
-      </section>
-      <section class="step"><h2><span class="n">5</span>Inspect · equations, units, assumptions</h2>
-        <p class="eq">M = τ / (ρ f) &nbsp;[m² s⁻¹ per metre width], f = 2Ω sin φ</p>
-        <p class="eq">|v(z)| = V₀ e^(−z/D), turning by z/D; D = √(2A_z/|f|)</p>
-        <details><summary>Parameters and where they come from</summary><ul class="small">
-          <li>τ = ρ_air C_D U² with ρ_air = 1.22 kg m⁻³, C_D = 1.3×10⁻³ (<b>assumption</b>: constant drag).</li>
-          <li>ρ = 1025 kg m⁻³, Ω = 7.29×10⁻⁵ s⁻¹.</li>
-          <li>A_z = ${K.AZ} m² s⁻¹ vertical eddy viscosity (<b>assumption</b>); it sets D and the spiral, but the net transport τ/(ρf) does not depend on it.</li>
-          <li>Excluded: |φ| &lt; ${K.MIN_LAT}° (f → 0), coasts, the sea floor, time-varying winds.</li>
-        </ul></details>
-        <details><summary>Validity and lecture anchor</summary>
-          <p class="small">Steady state, horizontally uniform wind, infinitely deep ocean. Useful for direction and scale of transport, not for a specific coast or day. Lecture anchor: 03 Ocean IV (momentum balance: wind stress + Coriolis + friction).</p>
-        </details>
-      </section>
-      <section class="step" id="o-speak-slot"></section>`;
+  function buildPlot(host) {
+    const tau = K.windStress(s.speed, s.dir);
+    const ys = PLOT_LATS.map((la) => (K.isValidLatitude(la) && s.speed > 0 ? Math.hypot(...Object.values(K.transport(tau, la))) : null));
+    const top = Math.max(1, Math.ceil(Math.max(...ys.filter((v) => v !== null), 0)));
+    host.innerHTML = `<figcaption><b>Net transport</b> vs latitude at this wind <span class="tag model">model</span></figcaption><div id="o-chart"></div>
+      <div class="keyline"><span><i></i>M = τ/(ρf), m² s⁻¹</span><span><i class="dot"></i>now</span><span>gap: |φ| &lt; ${K.MIN_LAT}°</span></div>`;
+    plot = lineChart(host.querySelector('#o-chart'), [{ x: PLOT_LATS, y: ys, cls: 'pub' }], { yTicks: [0, top], xTicks: [-60, -30, 0, 30, 60], yLabel: 'M (m² s⁻¹)', ariaLabel: `Ekman transport against latitude for a ${s.speed} metre per second wind; largest near the equator, undefined within ${K.MIN_LAT} degrees` });
+    dom.plotKey = `${s.speed}|${s.dir}`;
+    sync();
   }
 
   function drawFallback() {
@@ -275,8 +263,21 @@ export function createOceanScene(app) {
   return {
     id: 'ocean', num: 3, label: 'Wind & ocean', color: 'var(--sea)',
     modelMeta: [oceanMeta, arrowMeta],
-    hero: `<div class="kicker">Scene 3 · Wind-driven ocean <span class="tag model">idealised model</span></div><h1>Wind blows east. Which way does the water go?</h1><p>Wind drags the sea surface, but Earth is spinning underneath. Predict first, then watch the gold arrow.</p>`,
-    buildPanel, buildControls,
+    buildControls, buildPlot: (host) => { dom.plotHost = host; buildPlot(host); },
+    sources: () => `<ul class="small"><li>τ = ρ_air C_D U², ρ_air = 1.22 kg m⁻³, C_D = 1.3×10⁻³ (assumption: constant drag).</li><li>ρ = 1025 kg m⁻³, Ω = 7.29×10⁻⁵ s⁻¹, A_z = ${K.AZ} m² s⁻¹ (assumption; sets D, not the net transport).</li><li>Excluded: |φ| &lt; ${K.MIN_LAT}° (f → 0), coasts, the sea floor, time-varying winds.</li><li>Steady state, uniform wind, deep ocean: good for direction and scale, not a specific coast or day.</li></ul>`,
+    chainValues: () => {
+      const m = model();
+      const latTxt = `${Math.abs(s.lat)}°${s.lat > 0 ? 'N' : s.lat < 0 ? 'S' : ''}`;
+      if (!m.valid) return [`${m.tauMag.toFixed(3)} N m⁻²`, `≈ 0 at ${latTxt}`, 'undefined', 'undefined'];
+      return [`${m.tauMag.toFixed(3)} N m⁻²`, `${(m.f * 1e4).toFixed(2)}×10⁻⁴ s⁻¹`, s.speed ? `surface ${Math.abs(m.surfaceRel).toFixed(0)}° ${m.side}` : 'none', m.Mmag ? `${m.Mmag.toFixed(2)} m² s⁻¹ → ${compass(bearingOf(m.M))}` : '0'];
+    },
+    applyBeat(id) {
+      if (id === '_open') flyTo('oblique');
+      else if (id === 'wind') { set({ lat: 45, speed: 10, dir: 90 }, false); flyTo('oblique'); }
+      else if (id === 'spiral') { if (!K.isValidLatitude(s.lat) || !s.speed) set({ lat: 45, speed: 10 }, false); flyTo('side'); }
+      else if (id === 'transport') { if (!K.isValidLatitude(s.lat) || !s.speed) set({ lat: 45, speed: 10 }, false); flyTo('top'); }
+      else if (id === 'south') { set({ lat: -45, speed: Math.max(s.speed, 10) }, false); flyTo('top'); }
+    },
     activate() {
       if (app.webgl) {
         if (!three) build3D();
@@ -298,8 +299,7 @@ export function createOceanScene(app) {
       if (!three) return;
       const narrow = w < 700;
       three.camera.aspect = w / h; three.camera.fov = narrow ? 58 : 38;
-      three.camera.setViewOffset(w, h, narrow ? 0 : -w * 0.13, h * (narrow ? -0.04 : 0.07), w, h);
-      three.camera.updateProjectionMatrix();
+      app.frame(three.camera, w, h);
     },
     reset() {
       Object.assign(s, { lat: 45, speed: 10, dir: 90 });

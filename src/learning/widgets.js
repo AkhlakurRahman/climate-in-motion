@@ -7,8 +7,8 @@ export function renderPredict(slot, sceneId, app) {
   const p = LEARNING[sceneId]?.predict;
   if (!slot || !p) return;
   const prev = app.answers[sceneId];
-  slot.innerHTML = `<h2><span class="n">2</span>Predict first</h2>
-    <p id="${sceneId}-pq">${esc(p.question)}</p>
+  slot.innerHTML = `<p class="step-n">Predict first</p>
+    <p class="say" id="${sceneId}-pq">${esc(p.question)}</p>
     <div class="pill-row" role="group" aria-labelledby="${sceneId}-pq">
       ${p.options.map((o, i) => `<button type="button" class="choice" data-opt="${i}" aria-pressed="${prev?.index === i}">${esc(o.label)}</button>`).join('')}
     </div>
@@ -30,8 +30,7 @@ export function renderPredict(slot, sceneId, app) {
 export function renderSpeak(slot, sceneId, app) {
   const prompts = LEARNING[sceneId]?.speak;
   if (!slot || !prompts) return;
-  slot.innerHTML = `<h2><span class="n">6</span>Speak · oral-exam practice</h2>
-    <p class="small">Answer aloud before revealing. Then tick the ideas you actually said.</p>
+  slot.innerHTML = `<p class="small">Answer aloud before revealing. Then tick the ideas you actually said.</p>
     ${prompts.map((s, i) => `<div class="oral" data-i="${i}">
       <p><b>${s.seconds} s:</b> ${esc(s.prompt)}</p>
       <div class="row"><button type="button" class="btn" data-timer>Start ${s.seconds} s timer</button><span class="timer" data-left aria-live="off">${s.seconds}s</span>

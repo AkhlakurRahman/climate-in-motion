@@ -18,8 +18,14 @@ const ASR = E.absorbedSolar();
 const REFLECTED = E.meanInsolation() - ASR;
 
 export function createEnergyScene(app) {
-  const s = { co2: E.CO2_REF, aerosol: 0, T: 0, t: 0, since: 0, spread: 0, playing: true, history: [] };
+  const s = { co2: E.CO2_REF, aerosol: 0, T: 0, t: 0, since: 0, spread: 0, spreadGoal: null, rate: 1, playing: true, history: [] };
   let three = null, dom = {}, chart = null, chartClock = 0;
+  const CAMS = {
+    wide: { side: { pos: [-0.6, 2.4, 12.6], target: [-2.4, 0.75, 0] }, planet: { pos: [3.4, 1.4, 7.8], target: [0.9, 0.2, 0] }, wide: { pos: [-1.2, 4.0, 15.6], target: [-2.0, 0.2, 0] } },
+    narrow: { side: { pos: [3.2, 2.4, 7.6], target: [-2.2, 0.5, 0] }, planet: { pos: [2.2, 1.3, 5.0], target: [0, 0.4, 0] }, wide: { pos: [3.8, 3.4, 9.8], target: [-2.2, 0.4, 0] } },
+  };
+  let camKey = 'side';
+  const camPreset = (k) => CAMS[three?.narrow ? 'narrow' : 'wide'][k];
 
   const F = () => E.totalForcing({ co2: s.co2, aerosol: s.aerosol });
   const Teq = () => E.equilibriumWarming(F());
@@ -54,7 +60,7 @@ export function createEnergyScene(app) {
     const camera = new THREE.PerspectiveCamera(36, 1, 0.05, 200);
     camera.position.set(-0.6, 2.4, 12.6);
     const controls = new OrbitControls(camera, app.renderer.domElement);
-    controls.enableDamping = true; controls.enablePan = false; controls.minDistance = 4; controls.maxDistance = 16;
+    controls.enableDamping = true; controls.enablePan = false; controls.enableZoom = false; controls.minDistance = 4; controls.maxDistance = 16;
     controls.target.set(-2.4, 0.75, 0);
     controls.listenToKeyEvents?.(app.renderer.domElement);
     scene.add(createStarfield({ seed: 7 }));
@@ -108,9 +114,13 @@ export function createEnergyScene(app) {
 
   // Portrait screens look along the beam from behind the planet so the Sun recedes into depth.
   function placeCamera() {
-    if (three.narrow) { three.camera.position.set(3.2, 2.4, 7.6); three.controls.target.set(-2.2, 0.5, 0); }
-    else { three.camera.position.copy(three.home.pos); three.controls.target.copy(three.home.target); }
+    const p = camPreset(camKey);
+    three.camera.position.fromArray(p.pos); three.controls.target.fromArray(p.target);
     three.controls.update();
+  }
+  function flyTo(k) {
+    camKey = k;
+    if (three) app.fly(three.camera, three.controls, camPreset(k));
   }
 
   function update3D() {
@@ -179,7 +189,15 @@ export function createEnergyScene(app) {
     chart = lineChart(dom.chart, [
       { x: xs, y: h.map((p) => p.Teq), cls: 'pub' },
       { x: xs, y: h.map((p) => p.T), cls: 'pipe' },
-    ], { yTicks: [...new Set([lo, 0, top])], xTicks: [], yLabel: 'K · last 120 model years', ariaLabel: `Model warming ${fmt(s.T)} K now, equilibrium ${fmt(Teq())} K` });
+    ], { yTicks: [...new Set([lo, 0, top])], xTicks: [], yLabel: 'ΔT (K) · last 120 model years', ariaLabel: `Model warming ${fmt(s.T)} K now, equilibrium ${fmt(Teq())} K` });
+    chart.setMarker(s.t, s.T);
+  }
+
+  function buildPlot(host) {
+    host.innerHTML = `<figcaption><b>Warming now</b> vs equilibrium <span class="tag model">model</span></figcaption><div id="g-chart"></div>
+      <div class="keyline"><span><i></i>equilibrium −F/λ</span><span><i class="pipe"></i>warming now</span><span><i class="dot"></i>now</span></div>`;
+    dom.chart = host.querySelector('#g-chart');
+    drawChart();
   }
 
   function buildControls(bar) {
@@ -217,7 +235,7 @@ export function createEnergyScene(app) {
     dom.co2.addEventListener('change', () => setForcing({ co2: Number(dom.co2.value) }));
     dom.aer.addEventListener('input', () => setForcing({ aerosol: Number(dom.aer.value) }, false));
     dom.aer.addEventListener('change', () => setForcing({ aerosol: Number(dom.aer.value) }));
-    dom.spread.addEventListener('input', () => { s.spread = Number(dom.spread.value) / 100; sync(); });
+    dom.spread.addEventListener('input', () => { s.spreadGoal = null; s.spread = Number(dom.spread.value) / 100; sync(); });
     bar.querySelectorAll('[data-co2]').forEach((b) => b.addEventListener('click', () => setForcing({ co2: Number(b.dataset.co2) })));
     dom.play.addEventListener('click', () => togglePlay());
     sync();
@@ -226,49 +244,6 @@ export function createEnergyScene(app) {
   function togglePlay(force) {
     s.playing = force ?? !s.playing;
     if (dom.play) { dom.play.textContent = s.playing ? '❚❚' : '▶'; dom.play.setAttribute('aria-label', s.playing ? 'Pause model time' : 'Run model time'); }
-  }
-
-  function buildPanel(panel) {
-    panel.innerHTML = `
-      <section class="step"><h2><span class="n">1</span>Observe · why divide by four? <span class="tag model">model</span></h2>
-        <p>The Sun delivers <b>1360 W m⁻²</b> onto a surface facing it. Earth intercepts sunlight with its shadow disc (area π R²) but spreads it over a rotating sphere (area 4 π R²): <b>four times</b> larger.</p>
-        <p class="eq">1360 / 4 = 340 W m⁻² · (1 − 0.3) × 340 = 238 W m⁻² absorbed</p>
-        <p class="small">Drag “Sunlight: disc → sphere” and watch the same energy thin out to a quarter.</p>
-      </section>
-      <section class="step" id="g-predict-slot"></section>
-      <section class="step"><h2><span class="n">3</span>Explore</h2>
-        <ul>
-          <li>Press <b>Double 560</b>. The planet starts <b>gaining</b> energy: less heat escapes than sunlight is absorbed.</li>
-          <li>Watch “warming now” creep toward “equilibrium”. The ocean's heat capacity delays it.</li>
-          <li>Add aerosol cooling: it offsets part of the CO₂ forcing (opposite sign).</li>
-          <li>Go back to 280 ppm: the planet <b>loses</b> energy until it returns to balance.</li>
-        </ul>
-        <div id="g-chart"></div>
-        <div class="keyline"><span><i></i>equilibrium (where it is heading)</span><span><i class="pipe"></i>warming now (transient)</span></div>
-      </section>
-      <section class="step"><h2><span class="n">4</span>Explain</h2>
-        <p><b>Absorbed vs emitted.</b> In balance, the 238 W m⁻² of absorbed sunlight equals the heat radiated to space. More CO₂ makes the air more opaque to infrared, so heat escapes from a <b>higher, colder level</b> (the orange shell) and less leaves: a forcing F.</p>
-        <p><b>Delayed response.</b> The imbalance ΔR = F + λΔT heats the ocean. As the surface warms it radiates more (λ &lt; 0), ΔR shrinks, and the planet settles at ΔT = −F/λ. CO₂ does not “trap” heat for ever; it shifts the balance point.</p>
-        <p class="small">Equilibrium warming for doubled CO₂ in this toy model: ${fmt(E.equilibriumWarming(E.F2X))} K; e-folding time ≈ ${E.timescaleYears().toFixed(0)} years.</p>
-      </section>
-      <section class="step"><h2><span class="n">5</span>Inspect · equations, units, assumptions</h2>
-        <p class="eq">F_CO₂ = 5.35 · ln(C / 280 ppm) &nbsp;[W m⁻²]</p>
-        <p class="eq">C_eff · dΔT/dt = F + λ ΔT &nbsp;→ ΔT_eq = −F / λ</p>
-        <details><summary>Parameters and where they come from</summary><ul class="small">
-          <li>S₀ = 1360 W m⁻², α = 0.3 (lecture 01 Basics II.2).</li>
-          <li>5.35 W m⁻² (Myhre et al. 1998): doubling gives ${E.F2X.toFixed(2)} W m⁻².</li>
-          <li>λ = ${E.LAMBDA} W m⁻² K⁻¹: <b>assumption</b> chosen so equilibrium warming for doubled CO₂ ≈ 3 K (IPCC AR6 best estimate; likely range 2.5–4 K).</li>
-          <li>C_eff = ρ c_p h = 1025 kg m⁻³ × 3990 J kg⁻¹ K⁻¹ × 100 m = ${(E.HEAT_CAPACITY / 1e8).toFixed(2)}×10⁸ J m⁻² K⁻¹ (<b>assumption</b>: one 100 m ocean mixed layer).</li>
-          <li>Aerosol slider: <b>illustrative</b> cooling only (0 to −2 W m⁻²). AR6 assessed total aerosol effective forcing ≈ −1.1 W m⁻² (very uncertain); the model ignores where aerosols are and how long they stay.</li>
-        </ul></details>
-        <details><summary>Validity: what this model cannot do</summary>
-          <p class="small">One box, global mean only, constant feedbacks and no deep ocean. Real warming has a fast (years) and a slow (centuries) part, so true recovery after removing CO₂ is much slower and CO₂ itself is removed only slowly. Use it to explain signs and delays, not to forecast.</p>
-          <p class="small">Lecture anchors: 01 Basics II.2–II.4 (energy balance, forcing, feedback parameter); 08 Atmospheric energy budget.</p>
-        </details>
-      </section>
-      <section class="step" id="g-speak-slot"></section>`;
-    dom.chart = panel.querySelector('#g-chart');
-    drawChart();
   }
 
   function drawFallback() {
@@ -297,8 +272,18 @@ export function createEnergyScene(app) {
   return {
     id: 'energy', num: 2, label: 'Energy balance', color: 'var(--sun)',
     modelMeta: [sunMeta, planetMeta],
-    hero: `<div class="kicker">Scene 2 · Energy balance <span class="tag model">toy model</span></div><h1>Add CO₂. How fast does the planet respond?</h1><p>Sunlight in, heat out. Change the balance and follow the energy until it settles again.</p>`,
-    buildPanel, buildControls,
+    buildControls, buildPlot,
+    sources: () => `<ul class="small"><li>S₀ = 1360 W m⁻², α = 0.3 (01 Basics, slides 31–33).</li><li>5.35 W m⁻² per ln-unit of CO₂ (Myhre et al. 1998).</li><li>λ = ${E.LAMBDA} W m⁻² K⁻¹ and a 100 m mixed layer are labelled assumptions; the aerosol slider is illustrative.</li><li>Validity: one box, global mean, constant feedbacks, no deep ocean. It explains signs and delays; it is not a forecast.</li></ul>`,
+    chainValues: () => [`${s.co2} ppm`, `${fmt(F())} W m⁻²`, `${fmt(R())} W m⁻²`, `${fmt(s.T)} K`, `${olr().toFixed(1)} W m⁻²`],
+    applyBeat(id) {
+      s.rate = 1;
+      if (id === 'disc') { s.spreadGoal = 1; setForcing({ co2: E.CO2_REF, aerosol: 0 }, false); flyTo('side'); }
+      else if (id === '_open') { s.spreadGoal = 0; flyTo('side'); }
+      else if (id === 'double') { s.spreadGoal = 1; setForcing({ co2: 560, aerosol: 0 }, false); togglePlay(true); flyTo('planet'); }
+      else if (id === 'delay') { if (s.co2 === E.CO2_REF) setForcing({ co2: 560 }, false); togglePlay(true); flyTo('planet'); }
+      else if (id === 'balance') { if (s.co2 === E.CO2_REF) setForcing({ co2: 560 }, false); s.rate = 4; togglePlay(true); flyTo('wide'); }
+      else if (id === 'aerosol') { setForcing({ co2: Math.max(s.co2, 420), aerosol: -1 }, false); togglePlay(true); flyTo('wide'); }
+    },
     activate() {
       if (app.webgl) {
         if (!three) build3D();
@@ -310,8 +295,13 @@ export function createEnergyScene(app) {
     },
     deactivate() { if (three) { three.controls.enabled = false; three.labels.show(false); } },
     render(dt) {
+      if (s.spreadGoal !== null && s.spread !== s.spreadGoal) {
+        const k = app.reducedMotion ? 1 : Math.min(1, dt * 0.9);
+        s.spread = Math.abs(s.spreadGoal - s.spread) < 0.004 ? s.spreadGoal : s.spread + (s.spreadGoal - s.spread) * k;
+        sync();
+      }
       if (s.playing) {
-        advance(dt * SIM_YEARS_PER_SECOND);
+        advance(dt * SIM_YEARS_PER_SECOND * s.rate);
         chartClock += dt;
         if (chartClock > 0.25) { chartClock = 0; sync(); drawChart(); }
       }
@@ -327,12 +317,12 @@ export function createEnergyScene(app) {
       const narrow = w < 700;
       three.narrow = narrow;
       three.camera.aspect = w / h; three.camera.fov = narrow ? 52 : 36;
-      three.camera.setViewOffset(w, h, narrow ? 0 : -w * 0.04, h * (narrow ? -0.06 : 0.06), w, h);
-      three.camera.updateProjectionMatrix();
-      if (!three.userMoved) placeCamera();
+      app.frame(three.camera, w, h);
+      if (!three.userMoved && !app.flying()) placeCamera();
     },
     reset() {
-      Object.assign(s, { co2: E.CO2_REF, aerosol: 0, T: 0, t: 0, since: 0, spread: 0, history: [] });
+      Object.assign(s, { co2: E.CO2_REF, aerosol: 0, T: 0, t: 0, since: 0, spread: 0, spreadGoal: null, rate: 1, history: [] });
+      camKey = 'side';
       record(); togglePlay(true);
       if (three) { three.userMoved = false; placeCamera(); }
       sync(); drawChart();
@@ -363,7 +353,7 @@ export function createEnergyScene(app) {
     },
     debug: () => ({ co2: s.co2, aerosol: s.aerosol, F: F(), T: s.T, Teq: Teq(), R: R(), olr: olr(), t: s.t, since: s.since, spread: s.spread, playing: s.playing, morph: three?.skin.mesh.morphTargetInfluences[0] ?? null, photon0: three ? three.photons.geometry.attributes.position.array[0] : null }),
     api: {
-      set(o) { if (o.spread !== undefined) s.spread = o.spread; setForcing({ co2: o.co2 ?? s.co2, aerosol: o.aerosol ?? s.aerosol }, false); },
+      set(o) { if (o.spread !== undefined) { s.spreadGoal = null; s.spread = o.spread; } setForcing({ co2: o.co2 ?? s.co2, aerosol: o.aerosol ?? s.aerosol }, false); },
       advance(y) { advance(y); sync(); drawChart(); },
       pause() { togglePlay(false); },
     },

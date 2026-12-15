@@ -4,45 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Climate in Motion: an offline, beginner-friendly 3D explainer of observed warming, Earth's energy balance and wind-driven ocean transport.">
-<title>Climate in Motion · three balances you can explain</title>
+<meta name="description" content="Climate in Motion: an offline scroll story of Earth's climate system — observed warming, energy balance, wind-driven and density-driven ocean, sea ice, ice sheets and sea level.">
+<title>Climate in Motion · a scroll story of the climate system</title>
 <style>/*__CSS__*/</style>
 </head>
 <body>
-<a class="skip" href="#panel">Skip to explanation</a>
+<a class="skip" href="#story">Skip to the story</a>
 <header class="topbar">
-  <div class="brand">
-    <svg viewBox="0 0 40 40" aria-hidden="true" class="logo"><defs><linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#4aa8ff"/><stop offset="1" stop-color="#ff7a59"/></linearGradient></defs><circle cx="20" cy="20" r="13" fill="none" stroke="url(#lg)" stroke-width="3"/><path d="M5 24c6-5 12 5 18 0s8-6 12-3" fill="none" stroke="#3ad1c5" stroke-width="2.4" stroke-linecap="round"/><circle cx="31" cy="9" r="3.2" fill="#ffc857"/></svg>
-    <div><strong>Climate in Motion</strong><span>Three balances you can explain without equations</span></div>
-  </div>
-  <nav class="tabs" aria-label="Scenes" role="tablist" id="tabs"></nav>
+  <a class="brand" href="#top" aria-label="Climate in Motion, back to the start">
+    <svg viewBox="0 0 40 40" aria-hidden="true" class="logo"><circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="2.2" opacity=".85"/><path d="M5 24c6-5 12 5 18 0s8-6 12-3" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <span>Climate in Motion</span>
+  </a>
+  <nav class="tabs" aria-label="Chapters" id="tabs"></nav>
   <div class="tools" role="toolbar" aria-label="Display options">
-    <button type="button" id="btn-text" aria-pressed="false" title="Text and table view (T)"><span aria-hidden="true">☰</span> Text view</button>
-    <button type="button" id="btn-motion" aria-pressed="false" title="Reduce motion (M)"><span aria-hidden="true">◐</span> Reduce motion</button>
-    <button type="button" id="btn-reset" title="Reset this scene (R)"><span aria-hidden="true">↺</span> Reset</button>
+    <button type="button" id="btn-text" aria-pressed="false" title="Text and table view (T)"><span aria-hidden="true">☰</span><span class="lbl">Text view</span></button>
+    <button type="button" id="btn-motion" aria-pressed="false" title="Reduce motion (M)"><span aria-hidden="true">◐</span><span class="lbl">Reduce motion</span></button>
+    <button type="button" id="btn-reset" title="Reset this chapter (R)"><span aria-hidden="true">↺</span><span class="lbl">Reset</span></button>
     <button type="button" id="btn-help" title="Keyboard help (?)" aria-haspopup="dialog"><span aria-hidden="true">?</span><span class="sr-only">Help</span></button>
   </div>
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
 </header>
-<main class="layout">
-  <section class="stage" id="stage" aria-label="Interactive scene">
-    <div class="stage-3d" id="stage-3d"></div>
-    <div class="stage-2d" id="stage-2d" hidden></div>
-    <div class="stage-text" id="stage-text" hidden tabindex="-1"></div>
-    <div class="hero" id="hero"></div>
-    <div class="controlbar" id="controlbar"></div>
-    <div class="notice" id="notice" role="status" hidden></div>
+<section class="stage" id="stage" aria-label="Interactive scene">
+  <div class="stage-3d" id="stage-3d"></div>
+  <div class="stage-2d" id="stage-2d" hidden></div>
+  <div class="stage-text" id="stage-text" hidden tabindex="-1"></div>
+  <ol class="chain" id="chain" aria-label="Cause and effect"></ol>
+  <figure class="plot" id="plot" aria-label="Live plot"></figure>
+  <div class="controlbar" id="controlbar"></div>
+  <div class="notice" id="notice" role="status" hidden></div>
+</section>
+<main class="story" id="story" tabindex="-1" aria-label="Story">
+  <section class="intro" id="top">
+    <p class="kicker">An interactive scroll story · runs offline</p>
+    <h1>Climate in Motion</h1>
+    <p class="lede">How sunlight, wind, salt and ice move heat around the planet, one scroll at a time.</p>
+    <p class="hint" aria-hidden="true">Scroll ↓</p>
   </section>
-  <aside class="panel" id="panel" tabindex="-1" aria-label="Explanation"></aside>
+  <div id="chapters"></div>
+  <footer class="foot" id="foot"></footer>
 </main>
 <div class="sr-only" aria-live="polite" id="live"></div>
 <dialog id="help" aria-labelledby="help-title">
   <h2 id="help-title">How to use this</h2>
   <ul class="keys">
-    <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> switch scene</li>
-    <li><kbd>←</kbd> <kbd>→</kbd> previous / next year (scene 1) or step a slider</li>
-    <li><kbd>Space</kbd> play / pause</li>
-    <li><kbd>R</kbd> reset scene · <kbd>T</kbd> text view · <kbd>M</kbd> reduce motion</li>
-    <li>Drag (or use arrow keys on the 3D view) to turn it; scroll or pinch to zoom.</li>
+    <li>Scroll (or <kbd>J</kbd> / <kbd>K</kbd>) to step through the story; each step moves the scene.</li>
+    <li><kbd>1</kbd>–<kbd>9</kbd> jump to a chapter</li>
+    <li><kbd>←</kbd> <kbd>→</kbd> step the chapter's main control · <kbd>Space</kbd> play / pause</li>
+    <li><kbd>R</kbd> reset chapter · <kbd>T</kbd> text view · <kbd>M</kbd> reduce motion</li>
+    <li>Drag the 3D view to turn it; scroll the view with the wheel only over the story.</li>
   </ul>
   <p>Everything runs offline in this one file. Measured data and toy models are labelled differently: <span class="tag data">measured</span> <span class="tag model">model</span>.</p>
   <form method="dialog"><button type="submit" class="primary">Close</button></form>

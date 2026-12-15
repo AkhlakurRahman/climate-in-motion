@@ -5,13 +5,14 @@ import { existsSync, mkdirSync, writeFileSync, readFileSync, statSync } from 'no
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { gateM7 } from './gates/m7.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const DIST = path.join(root, 'dist/index.html');
 const SHOTS = path.join(root, 'qa/screenshots');
 mkdirSync(SHOTS, { recursive: true });
 const URL_ = pathToFileURL(DIST).href;
-const gates = process.argv.slice(2).length ? process.argv.slice(2) : ['M2', 'M3', 'M4', 'M5'];
+const gates = process.argv.slice(2).length ? process.argv.slice(2) : ['M2', 'M3', 'M4', 'M5', 'M7'];
 
 const CHROME = process.env.CIM_CHROME || path.join(os.homedir(), '.cache/ms-playwright/chromium-1255/chrome-linux64/chrome');
 const SHORT_TMP = path.join(os.homedir(), '.cache/cimpw');
@@ -67,7 +68,7 @@ async function gateM2() {
   check(G, 'default year is latest complete year (2025)', d.year === 2025, d.year);
   check(G, 'globe mesh built', d.hasGlobe);
   const fp2025 = d.fingerprint;
-  await page.locator('#panel').focus();
+  await page.locator('#story').focus();
   await page.keyboard.press('ArrowLeft');
   d = await dbg(page, 'earth');
   check(G, 'ArrowLeft moves to previous snapshot (2024)', d.year === 2024, d.year);
@@ -141,10 +142,10 @@ async function gateM2() {
 async function gateM3() {
   const G = 'M3';
   const { ctx, page, external, errors } = await open();
-  await page.locator('#panel').focus();
+  await page.locator('#story').focus();
   await page.keyboard.press('2');
   check(G, 'key 2 opens energy scene', (await page.evaluate(() => window.__CIM.scene())) === 'energy');
-  check(G, 'tab marked selected', (await page.locator('#tab-energy').getAttribute('aria-selected')) === 'true');
+  check(G, 'chapter nav marks energy as current', (await page.locator('#tab-energy').getAttribute('aria-current')) === 'true');
   await page.evaluate(() => window.__CIM.api('energy').pause());
   let d = await dbg(page, 'energy');
   check(G, 'zero: 280 ppm, no aerosol → F = 0, ΔR = 0, ΔT = 0', d.F === 0 && d.R === 0 && d.T === 0 && d.Teq === 0, JSON.stringify(d));
@@ -192,13 +193,13 @@ async function gateM3() {
   await page.locator('#g-co2').fill('420');
   d = await dbg(page, 'energy');
   check(G, 'aerosol offsets part of CO₂ forcing', Math.abs(d.F - (5.35 * Math.log(420 / 280) - 1)) < 1e-9, d.F);
-  const panel = await page.locator('#panel').textContent();
+  const panel = await page.locator('#story').textContent();
   check(G, 'assumptions and units shown', /λ = −1\.25|λ = -1\.25/.test(panel) && /W m⁻²/.test(panel) && /assumption/.test(panel) && /illustrative/.test(panel) && /5\.35/.test(panel) && /100 m/.test(panel));
   check(G, 'model/illustrative tags visible', (await page.locator('.controlbar .tag.model').isVisible()) && (await page.locator('.controlbar .tag.illus').isVisible()));
   await page.keyboard.press('r');
   d = await dbg(page, 'energy');
   check(G, 'reset returns to balanced 280 ppm', d.co2 === 280 && d.aerosol === 0 && d.T === 0);
-  await page.locator('#panel').focus();
+  await page.locator('#story').focus();
   await page.getByRole('button', { name: 'Double 560' }).click();
   await page.waitForTimeout(2500); // model time runs live
   d = await dbg(page, 'energy');
@@ -236,7 +237,7 @@ async function gateM3() {
 async function gateM4() {
   const G = 'M4';
   const { ctx, page, external, errors } = await open();
-  await page.locator('#panel').focus();
+  await page.locator('#story').focus();
   await page.keyboard.press('3');
   check(G, 'key 3 opens ocean scene', (await page.evaluate(() => window.__CIM.scene())) === 'ocean');
   let d = await dbg(page, 'ocean');
@@ -275,7 +276,7 @@ async function gateM4() {
   await page.locator('#o-lat').fill('5');
   d = await dbg(page, 'ocean');
   check(G, 'boundary |φ| = 5° is valid', d.valid);
-  const panel = await page.locator('#panel').textContent();
+  const panel = await page.locator('#story').textContent();
   check(G, 'assumptions shown (A_z, C_D, idealised 45°, exclusions)', /A_z = 0\.05/.test(panel) && /C_D/.test(panel) && /idealised/.test(panel) && /Excluded/.test(panel) && /m² s⁻¹/.test(panel));
   await page.keyboard.press('r');
   d = await dbg(page, 'ocean');
@@ -301,52 +302,51 @@ async function gateM4() {
   await mo.ctx.close();
 }
 
-// ------------------------------------------------------------------ M5 · integration
+// ------------------------------------------------------------------ M5 · integration (learning layer, a11y, bundle) — story layout since M7
 async function gateM5() {
   const G = 'M5';
-  // laptop pass through all scenes with learning features
   const { ctx, page, external, errors } = await open({ viewport: { width: 1366, height: 768 } });
   const warnings = [];
   page.on('console', (m) => { if (m.type() === 'warning') warnings.push(m.text()); });
   for (const [key, id] of [['1', 'earth'], ['2', 'energy'], ['3', 'ocean']]) {
-    await page.locator('#panel').focus();
+    await page.locator('#story').focus();
     await page.keyboard.press(key);
     check(G, `laptop: scene ${id} active`, (await page.evaluate(() => window.__CIM.scene())) === id);
-    const h1 = await page.locator('#hero h1').textContent();
-    check(G, `${id}: headline asks instead of giving away the prediction`, h1.trim().endsWith('?'), h1);
+    const h2 = await page.locator(`#ch-${id}-title`).textContent();
+    check(G, `${id}: chapter headline asks instead of giving away the prediction`, h2.trim().endsWith('?'), h2);
     const ov = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     check(G, `laptop ${id}: no horizontal overflow`, ov <= 0, ov);
-    const choices = page.locator(`#panel [data-opt]`);
-    check(G, `${id}: prediction offered before explanation`, (await choices.count()) >= 3);
-    const opts = await page.evaluate((sid) => { const b = [...document.querySelectorAll('#panel [data-opt]')]; return b.map((x) => x.textContent); }, id);
+    const choices = page.locator(`#ch-${id} [data-opt]`);
+    check(G, `${id}: prediction offered (≥ 3 options)`, (await choices.count()) >= 3);
+    const answerBeat = { earth: 'arctic', energy: 'delay', ocean: 'transport' }[id];
+    const order = await page.evaluate(([sid, ab]) => { const bs = [...document.querySelectorAll(`.beat[data-scene="${sid}"]`)].map((b) => b.dataset.beat); return { p: bs.indexOf('_predict'), a: bs.indexOf(ab) }; }, [id, answerBeat]);
+    check(G, `${id}: prediction comes before the beat that gives the answer (${answerBeat})`, order.p > 0 && order.p < order.a, JSON.stringify(order));
     await choices.nth(0).click();
-    const fb1 = await page.locator('#panel .feedback').textContent();
+    const fb1 = await page.locator(`#ch-${id} .feedback`).textContent();
     check(G, `${id}: feedback appears after predicting`, fb1.length > 20, fb1.slice(0, 60));
-    const reveal = page.locator('#panel [data-reveal]').first();
+    await page.evaluate((sid) => window.__CIM.goBeat(sid, '_free'), id);
+    await page.locator(`#ch-${id} .d-exam > summary`).click();
+    const reveal = page.locator(`#ch-${id} [data-reveal]`).first();
     await reveal.click();
     check(G, `${id}: oral prompt model answer revealable (aria-expanded)`, (await reveal.getAttribute('aria-expanded')) === 'true' && await page.locator(`#${id}-ans-0`).isVisible());
-    const timerBtn = page.locator('#panel [data-timer]').first();
+    const timerBtn = page.locator(`#ch-${id} [data-timer]`).first();
     await timerBtn.click();
     await page.waitForTimeout(1300);
-    const left = await page.locator('#panel [data-left]').first().textContent();
+    const left = await page.locator(`#ch-${id} [data-left]`).first().textContent();
     check(G, `${id}: oral timer counts down`, /^(2[0-9])s$/.test(left), left);
     await timerBtn.click();
-    check(G, `${id}: model descriptions of 3D assets present`, (await page.locator('#panel .foot li').count()) >= 1);
-    await page.locator('#panel').evaluate((el) => { el.scrollTop = 0; });
-    await page.waitForTimeout(300);
+    await page.evaluate((sid) => window.__CIM.goBeat(sid, '_predict'), id);
+    await page.waitForTimeout(400);
     await shot(page, `m5-laptop-${id}.png`);
-    check(G, `${id}: options = ${opts.length}`, opts.length >= 3);
   }
-  // prediction persists across scene switches
+  check(G, 'model descriptions of 3D assets present', (await page.locator('#foot li').count()) >= 3);
   await page.keyboard.press('1');
-  check(G, 'prediction answer persists after switching scenes', (await page.locator('#panel [data-opt][aria-pressed="true"]').count()) === 1);
-  // correct answer path
+  check(G, 'prediction answer persists after switching chapters', (await page.locator('#ch-earth [data-opt][aria-pressed="true"]').count()) === 1);
   await page.keyboard.press('3');
   await page.getByRole('button', { name: /South, 90°/ }).click();
-  check(G, 'correct prediction gets positive feedback', await page.locator('#panel .feedback.good').isVisible());
-  // reset buttons
+  check(G, 'correct prediction gets positive feedback', await page.locator('#ch-ocean .feedback.good').isVisible());
   await page.keyboard.press('1');
-  await page.locator('#panel').focus();
+  await page.locator('#story').focus();
   await page.keyboard.press('Home');
   await page.locator('#btn-reset').click();
   check(G, 'reset (earth) returns to 2025', (await dbg(page, 'earth')).year === 2025);
@@ -354,7 +354,6 @@ async function gateM5() {
   await page.getByRole('button', { name: '45°S' }).click();
   await page.locator('#btn-reset').click();
   check(G, 'reset (ocean) returns to 45°N', (await dbg(page, 'ocean')).lat === 45);
-  // keyboard
   await page.keyboard.press('?');
   check(G, 'keyboard: ? opens help dialog', await page.locator('#help').isVisible());
   await page.keyboard.press('Escape');
@@ -362,31 +361,32 @@ async function gateM5() {
   await page.keyboard.press('2');
   await page.locator('body').evaluate(() => document.activeElement.blur());
   let reached = false, ring = 'none';
-  for (let i = 0; i < 40 && !reached; i++) {
+  for (let i = 0; i < 120 && !reached; i++) {
     await page.keyboard.press('Tab');
-    const id = await page.evaluate(() => document.activeElement?.id);
-    if (id === 'g-co2') { reached = true; ring = await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle); }
+    const fid = await page.evaluate(() => document.activeElement?.id);
+    if (fid === 'g-co2') { reached = true; ring = await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle); }
   }
   check(G, 'keyboard: Tab reaches the CO₂ slider', reached);
   check(G, 'keyboard: focus ring visible', ring !== 'none', ring);
+  const co2Before = (await dbg(page, 'energy')).co2;
   await page.keyboard.press('ArrowRight');
-  check(G, 'keyboard: arrow on slider changes CO₂', (await dbg(page, 'energy')).co2 === 290);
-  await page.locator('#panel').focus();
+  check(G, 'keyboard: arrow on slider changes CO₂', (await dbg(page, 'energy')).co2 === co2Before + 10, co2Before);
+  await page.locator('#story').focus();
   await page.keyboard.press('m');
   check(G, 'M toggles reduced motion', await page.evaluate(() => window.__CIM.reduced() && document.body.classList.contains('reduced')));
   await page.keyboard.press('m');
-  // accessibility audit
   const audit = await page.evaluate(() => {
     const issues = [];
     document.querySelectorAll('button').forEach((b) => { const n = (b.getAttribute('aria-label') || b.textContent || '').trim(); if (!n && b.offsetParent) issues.push('button without name: ' + b.outerHTML.slice(0, 60)); });
-    document.querySelectorAll('input').forEach((i) => { const ok = i.labels?.length || i.getAttribute('aria-label') || i.getAttribute('aria-labelledby'); if (!ok) issues.push('input without label: ' + i.id); });
+    document.querySelectorAll('input').forEach((i) => { const ok = i.labels?.length || i.getAttribute('aria-label') || i.getAttribute('aria-labelledby') || i.closest('label'); if (!ok) issues.push('input without label: ' + i.id); });
     if (!document.documentElement.lang) issues.push('no lang');
     const c = document.querySelector('#stage-3d canvas'); if (c && !c.getAttribute('aria-label')) issues.push('canvas without aria-label');
     if (!document.querySelector('[aria-live]')) issues.push('no live region');
     if (document.querySelectorAll('h1').length !== 1) issues.push('h1 count ' + document.querySelectorAll('h1').length);
+    const ids = [...document.querySelectorAll('[id]')].map((e) => e.id); const dup = ids.filter((x, i) => ids.indexOf(x) !== i); if (dup.length) issues.push('duplicate ids ' + dup.slice(0, 5).join(','));
     return issues;
   });
-  check(G, 'a11y audit: names, labels, lang, canvas label, live region, single h1', audit.length === 0, audit.join('; '));
+  check(G, 'a11y audit: names, labels, lang, canvas label, live region, single h1, unique ids', audit.length === 0, audit.join('; '));
   const f0 = await page.evaluate(() => window.__CIM.frames());
   await page.waitForTimeout(2000);
   const fps = ((await page.evaluate(() => window.__CIM.frames())) - f0) / 2;
@@ -396,7 +396,6 @@ async function gateM5() {
   check(G, `console warnings recorded (${warnings.length})`, true, warnings.slice(0, 3).join(' | '));
   await ctx.close();
 
-  // reduced motion via OS preference
   const rm = await open({ reducedMotion: 'reduce' });
   check(G, 'reduced motion: OS preference honoured', await rm.page.evaluate(() => window.__CIM.reduced()));
   await rm.page.waitForTimeout(300);
@@ -411,35 +410,31 @@ async function gateM5() {
   check(G, 'reduced motion: sea-surface waves frozen', w1 === w2, `${w1} ${w2}`);
   check(G, 'reduced motion: no errors', rm.errors.length === 0, rm.errors.join(' | '));
   await rm.ctx.close();
-  // and normal motion really moves (control for the frozen checks)
   const nm = await open({ hash: '#energy' });
   const q1 = (await dbg(nm.page, 'energy')).photon0; await nm.page.waitForTimeout(500); const q2 = (await dbg(nm.page, 'energy')).photon0;
   check(G, 'control: photons move when motion allowed', q1 !== q2, `${q1} ${q2}`);
   await nm.ctx.close();
 
-  // no WebGL across all scenes
   const nw = await open({ noWebGL: true });
   for (const k of ['1', '2', '3']) {
     await nw.page.keyboard.press(k);
     await nw.page.waitForTimeout(300);
-    check(G, `no-WebGL: scene ${k} shows 2D fallback`, await nw.page.locator('#stage-2d > *').first().isVisible());
+    check(G, `no-WebGL: chapter ${k} shows 2D fallback`, await nw.page.locator('#stage-2d > *').first().isVisible());
   }
-  check(G, 'no-WebGL: zero errors across scenes', nw.errors.length === 0, nw.errors.join(' | '));
+  check(G, 'no-WebGL: zero errors across chapters', nw.errors.length === 0, nw.errors.join(' | '));
   await nw.ctx.close();
 
-  // mobile across scenes
   const mo = await open({ viewport: { width: 390, height: 844 }, isMobile: true });
-  for (const [k, id] of [['1', 'earth'], ['2', 'energy'], ['3', 'ocean']]) {
-    await mo.page.evaluate((x) => window.__CIM.activate(x), id);
+  for (const id of ['earth', 'energy', 'ocean']) {
+    await mo.page.evaluate((x) => window.__CIM.goBeat(x, '_predict'), id);
     await mo.page.waitForTimeout(500);
     const ov = await mo.page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     check(G, `mobile ${id}: no horizontal overflow`, ov <= 0, ov);
-    await mo.page.screenshot({ path: path.join(SHOTS, `m5-mobile-${id}.png`), fullPage: true });
+    await mo.page.screenshot({ path: path.join(SHOTS, `m5-mobile-${id}.png`) });
   }
   check(G, 'mobile: zero errors', mo.errors.length === 0, mo.errors.join(' | '));
   await mo.ctx.close();
 
-  // bundle checks
   const html = readFileSync(DIST, 'utf8');
   const size = statSync(DIST).size;
   check(G, `bundle: single file ${(size / 1024 / 1024).toFixed(2)} MB ≤ 3 MB`, size <= 3 * 1024 * 1024, size);
@@ -448,13 +443,14 @@ async function gateM5() {
   check(G, 'bundle: Three.js embedded', /REVISION="187"|"187"/.test(html) || html.includes('three.module'), '');
 }
 
-const GATES = { M2: gateM2, M3: gateM3, M4: gateM4, M5: gateM5 };
+const H = { open, check, dbg, shot, SHOTS, DIST, root };
+const GATES = { M2: gateM2, M3: gateM3, M4: gateM4, M5: gateM5, M7: () => gateM7(H) };
 for (const g of gates) {
   if (!GATES[g]) { console.log(`skip ${g} (not implemented yet)`); continue; }
   try { await GATES[g](); } catch (e) { check(g, 'gate ran without exception', false, e.stack || e.message); }
 }
 await browser.close();
 const out = { when: new Date().toISOString(), dist_bytes: existsSync(DIST) ? statSync(DIST).size : null, chromium: CHROME, gates, passed: results.filter((r) => r.ok).length, failed, results };
-writeFileSync(path.join(root, `qa/e2e-${gates.join('-')}.json`), JSON.stringify(out, null, 1));
+writeFileSync(path.join(root, process.env.CIM_E2E_OUT || `qa/e2e-${gates.join('-')}.json`), JSON.stringify(out, null, 1));
 console.log(`\n${out.passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

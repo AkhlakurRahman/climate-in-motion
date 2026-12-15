@@ -1,9 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { LEARNING, M6_TARGETS, gradePrediction } from '../../src/learning/content.js';
+import { CHAPTERS } from '../../src/story/chapters.js';
 
-test('every scene has one prediction with exactly one correct option and feedback for each option', () => {
-  for (const id of ['earth', 'energy', 'ocean']) {
+const IDS = CHAPTERS.map((c) => c.id);
+
+test('every chapter has one prediction with exactly one correct option and feedback for each option', () => {
+  for (const id of IDS) {
     const p = LEARNING[id].predict;
     assert.ok(p.question.length > 20, id);
     assert.ok(p.options.length >= 3, id);
@@ -21,8 +24,8 @@ test('gradePrediction returns correctness and the option feedback', () => {
   assert.throws(() => gradePrediction('ocean', 99));
 });
 
-test('each scene has a 30-second and a 90-second oral prompt with model answer and key terms', () => {
-  for (const id of ['earth', 'energy', 'ocean']) {
+test('each chapter has a 30-second and a 90-second oral prompt with model answer and key terms', () => {
+  for (const id of IDS) {
     const secs = LEARNING[id].speak.map((s) => s.seconds).sort((a, b) => a - b);
     assert.deepEqual(secs, [30, 90], id);
     for (const s of LEARNING[id].speak) {

@@ -1,0 +1,175 @@
+PASS [M2] page boots with WebGL
+PASS [M2] render loop advances
+PASS [M2] default year is latest complete year (2025) — 2025
+PASS [M2] globe mesh built
+PASS [M2] ArrowLeft moves to previous snapshot (2024) — 2024
+PASS [M2] texture changes with year — 2f5f97cb -> d2bb2b0f
+PASS [M2] slider to 0 selects 1880 and sets aria-valuetext — 1880: global −0.20 kelvin
+PASS [M2] year box shows 1880
+PASS [M2] legend shows scale, baseline and no-data key — 
+          
+          −4−20+2≥+4 K
+          vs 1951–1980 average no data
+        
+PASS [M2] measured-data tag visible
+PASS [M2] projection: centre click on Leipzig view reads 51°N 12°E — 51°N 12°E: +2.22 K
+PASS [M2] projection: probe value equals data cell value — 51°N 12°E: +2.22 K vs +2.22
+PASS [M2] Leipzig 2025 value matches Node decode of payload — 2.22 vs 2.2200000286102295
+PASS [M2] text view lists every snapshot — 19
+PASS [M2] text view has plain-language description and NASA column
+PASS [M2] no external network requests
+PASS [M2] no console errors
+PASS [M2] no-WebGL: app reports fallback
+PASS [M2] no-WebGL: 2D map shown with notice
+PASS [M2] no-WebGL: year control still works
+PASS [M2] no-WebGL: no errors
+PASS [M2] mobile: no horizontal overflow
+PASS [M2] mobile: slider visible
+PASS [M2] mobile: no errors
+PASS [M3] key 2 opens energy scene
+PASS [M3] chapter nav marks energy as current
+PASS [M3] zero: 280 ppm, no aerosol → F = 0, ΔR = 0, ΔT = 0 — {"co2":280,"aerosol":0,"F":0,"T":0,"Teq":0,"R":0,"olr":237.99999999999997,"t":1.732800000000003,"since":1.732800000000003,"spread":0,"playing":false,"morph":0,"photon0":-3.7452259063720703}
+PASS [M3] zero: outgoing = absorbed 238 W m⁻² — 237.99999999999997
+PASS [M3] geometry: disc 1360 → sphere 340 W m⁻² (4:1) — 0 % · 1360 W m⁻² | 100 % · 340 W m⁻²
+PASS [M3] geometry: 3D skin morph reaches sphere — 1
+PASS [M3] doubling: F = 5.35 ln 2 = 3.71 W m⁻² — 3.708337415995707
+PASS [M3] doubling: imbalance positive at t=0 (planet gains energy)
+PASS [M3] transient: after one τ, ΔT ≈ 63 % of equilibrium and below it — 1.875 / 2.967
+PASS [M3] equilibrium: ΔR → 0 and ΔT → −F/λ ≈ 2.97 K — R=5.715511619541758e-9 T=2.966669928224156
+PASS [M3] restoration: back to 280 → planet loses energy (ΔR < 0) — -3.7083374102801954
+PASS [M3] restoration: ΔT returns to 0 — 1.2429096748235121e-8
+PASS [M3] sign: less CO₂ than 280 → negative forcing and cooling — -1.8001264659234888
+PASS [M3] sign: aerosol −1 W m⁻² alone → F = −1, cooling — -1
+PASS [M3] aerosol offsets part of CO₂ forcing — 1.1692383283786794
+PASS [M3] assumptions and units shown
+PASS [M3] model/illustrative tags visible
+PASS [M3] reset returns to balanced 280 ppm
+PASS [M3] live model time advances when playing — 13.600000000000005
+PASS [M3] text view gives table with units
+PASS [M3] no external requests
+PASS [M3] no console errors
+PASS [M3] no-WebGL: SVG diagram with live numbers — Diagram: Sun on the left sends sunlight to Earth's disc; Earth absorbs 238, reflects 102 and emits 236.4 W per square metre; net gain 1.65.
+PASS [M3] no-WebGL: no errors
+PASS [M3] mobile: no horizontal overflow
+PASS [M3] mobile: no errors
+PASS [M4] key 3 opens ocean scene
+PASS [M4] default 45°N, wind toward E: net transport 90° right — -90
+PASS [M4] surface current 45° right (idealised) — -45.00000000000001
+PASS [M4] transport magnitude = τ/(ρ f) — 1.5004160599618022
+PASS [M4] readout says 90° right → S
+PASS [M4] depth decay: speed(30 m) = speed(0)·exp(−30/D) — 0.3816 vs 0.3816
+PASS [M4] depth decay: speeds monotonically decrease
+PASS [M4] 3D current arrows shrink with depth — 1.25,0.91,0.66,0.48,0.35,0.25,0.18,0.13,0.10,0.07,0.05,0.04,0.03,0.02,0.01
+PASS [M4] arrows rotate with depth (right-turning in NH) — -63.4 → -137.0
+PASS [M4] hemisphere reversal: 45°S transport 90° left, same magnitude — 90.00000000000001
+PASS [M4] hemisphere reversal: surface current 45° left
+PASS [M4] wind toward N at 45°N → transport toward E — {"x":1.5004160599618022,"y":0}
+PASS [M4] zero stress: no transport, no currents, no arrows
+PASS [M4] equator excluded: transport undefined and flagged
+PASS [M4] equator: warning label visible in 3D
+PASS [M4] boundary |φ| = 5° is valid
+PASS [M4] assumptions shown (A_z, C_D, idealised 45°, exclusions)
+PASS [M4] reset to 45°N, 10 m/s, east
+PASS [M4] text view lists 15 depth levels
+PASS [M4] no external requests
+PASS [M4] no console errors
+PASS [M4] no-WebGL: top-view SVG with transport direction — Top view: wind toward E; currents turn right with depth and the net transport points S, 1.50 square metres per second.
+PASS [M4] no-WebGL: no errors
+PASS [M4] mobile: no horizontal overflow
+PASS [M4] mobile: no errors
+PASS [M5] laptop: scene earth active
+PASS [M5] earth: chapter headline asks instead of giving away the prediction — The planet has warmed. Has it warmed evenly?
+PASS [M5] laptop earth: no horizontal overflow
+PASS [M5] earth: prediction offered (≥ 3 options)
+PASS [M5] earth: prediction comes before the beat that gives the answer (arctic) — {"p":2,"a":4}
+PASS [M5] earth: feedback appears after predicting — Good prediction. Yes. In the measured data the Arctic warms 
+PASS [M5] earth: oral prompt model answer revealable (aria-expanded)
+PASS [M5] earth: oral timer counts down — 29s
+PASS [M5] laptop: scene energy active
+PASS [M5] energy: chapter headline asks instead of giving away the prediction — Add CO₂. How fast does the planet respond?
+PASS [M5] laptop energy: no horizontal overflow
+PASS [M5] energy: prediction offered (≥ 3 options)
+PASS [M5] energy: prediction comes before the beat that gives the answer (delay) — {"p":3,"a":4}
+PASS [M5] energy: feedback appears after predicting — Interesting guess. The ocean has to be heated first. Watch t
+PASS [M5] energy: oral prompt model answer revealable (aria-expanded)
+PASS [M5] energy: oral timer counts down — 29s
+PASS [M5] laptop: scene ocean active
+PASS [M5] ocean: chapter headline asks instead of giving away the prediction — Wind blows east. Which way does the water go?
+PASS [M5] laptop ocean: no horizontal overflow
+PASS [M5] ocean: prediction offered (≥ 3 options)
+PASS [M5] ocean: prediction comes before the beat that gives the answer (transport) — {"p":2,"a":4}
+PASS [M5] ocean: feedback appears after predicting — Interesting guess. Only the very top layer starts off near t
+PASS [M5] ocean: oral prompt model answer revealable (aria-expanded)
+PASS [M5] ocean: oral timer counts down — 29s
+PASS [M5] model descriptions of 3D assets present
+PASS [M5] prediction answer persists after switching chapters
+PASS [M5] correct prediction gets positive feedback
+PASS [M5] reset (earth) returns to 2025
+PASS [M5] reset (ocean) returns to 45°N
+PASS [M5] keyboard: ? opens help dialog
+PASS [M5] keyboard: Escape closes help
+PASS [M5] keyboard: Tab reaches the CO₂ slider
+PASS [M5] keyboard: focus ring visible — solid
+PASS [M5] keyboard: arrow on slider changes CO₂ — 280
+PASS [M5] M toggles reduced motion
+PASS [M5] a11y audit: names, labels, lang, canvas label, live region, single h1, unique ids
+PASS [M5] render rate (SwiftShader software GL) 7 fps ≥ 5 — 7
+PASS [M5] offline: zero network requests during full session
+PASS [M5] console: zero errors during full session
+PASS [M5] console warnings recorded (0)
+PASS [M5] reduced motion: OS preference honoured
+PASS [M5] reduced motion: globe auto-rotation off
+PASS [M5] reduced motion: photon animation frozen — -4.133087158203125 -4.133087158203125
+PASS [M5] reduced motion: sea-surface waves frozen — 9.975769070631952e-17 9.975769070631952e-17
+PASS [M5] reduced motion: no errors
+PASS [M5] control: photons move when motion allowed — -3.8087332248687744 -3.309983253479004
+PASS [M5] no-WebGL: chapter 1 shows 2D fallback
+PASS [M5] no-WebGL: chapter 2 shows 2D fallback
+PASS [M5] no-WebGL: chapter 3 shows 2D fallback
+PASS [M5] no-WebGL: zero errors across chapters
+PASS [M5] mobile earth: no horizontal overflow
+PASS [M5] mobile energy: no horizontal overflow
+PASS [M5] mobile ocean: no horizontal overflow
+PASS [M5] mobile: zero errors
+PASS [M5] bundle: single file 1.52 MB ≤ 3 MB — 1588758
+PASS [M5] bundle: no external script/style/img/fetch references
+PASS [M5] bundle: CSP forbids network connections
+PASS [M5] bundle: Three.js embedded
+PASS [M7] one page h1 (title) and chapters in story order — {"h1":["Climate in Motion"],"chapters":["earth","energy","ocean"],"stagePos":"fixed"}
+PASS [M7] stage is pinned (fixed) while the story scrolls — fixed
+PASS [M7] mouse wheel over the 3D stage scrolls the story into later chapters — earth,energy,ocean
+PASS [M7] earth beats visited in order while scrolling — _open,anomaly,_predict,time,arctic,gaps,_free
+PASS [M7] every story beat shows one sentence — 16
+PASS [M7] one-sentence rule holds with the unit-tested counter
+PASS [M7] camera glides (eased, in-between frame) to the new beat — 0.67 / 2.53
+PASS [M7] arctic beat looks from high northern latitude — 1.45,3.38,-0.39
+PASS [M7] arctic beat focuses the "Arctic ΔT" chain node — {"values":["2025","+1.20 K","+2.91 K","×2.4"],"lit":[],"focus":2}
+PASS [M7] in-world label: Leipzig shows the live data value — Leipzig +2.22 K
+PASS [M7] beat spotlights exactly its control (year slider) — e-slider
+PASS [M7] chain: changing the year lights the downstream links — {"values":["1930","−0.14 K","+0.51 K","n/a"],"lit":[0,1,2],"focus":1}
+PASS [M7] live plot: current-state dot moves with the state — 350,41.81 → 142.9655172413793,110.66
+PASS [M7] chain: links go dark again when nothing changes
+PASS [M7] energy "double" beat sets 560 ppm and the model runs in time — {"co2":560,"playing":true}
+PASS [M7] chain: warming evolves, so ΔR→ΔT links stay lit while it changes — [2,3]
+PASS [M7] time indicator visible while the model runs
+PASS [M7] in-world label: net imbalance label tracks ΔR — gaining 0.47 W m⁻² vs 0.43
+PASS [M7] disc→sphere morph evolves continuously (no jump) — 0.99 → 0.99
+PASS [M7] Why? drawer opens with a short mechanism
+PASS [M7] Equation drawer shows maths and the lecture slide — EquationS₀/4 = 340 W m⁻²  ·  (1 − α) S₀/4 = 238 W m⁻², α = 0.3Lecture: 01 Basics, slides 31–33 (S₀/4, absorbed solar rad
+PASS [M7] every Equation drawer cites a lecture slide — 11
+PASS [M7] ocean transport beat looks down from above — 0.6,12.5,2.6
+PASS [M7] free-play beat unlocks every control (no spotlight dimming)
+PASS [M7] keyboard J/K step through beats
+PASS [M7] no external requests
+PASS [M7] no console errors
+PASS [M7] reduced motion: beat camera change is instant
+PASS [M7] reduced motion: card transitions disabled
+PASS [M7] reduced motion: no errors
+PASS [M7] no-WebGL: beats still switch chapters and drive state — ["560 ppm","+3.71 W m⁻²","+3.43 W m⁻²","+0.22 K","234.6 W m⁻²"]
+PASS [M7] no-WebGL: 2D diagram visible with notice
+PASS [M7] no-WebGL: no errors
+PASS [M7] mobile: active card sits fully below the pinned stage — {"stageBottom":554.390625,"cardTop":626.6875,"cardBottom":772,"h":844,"ov":0}
+PASS [M7] mobile: no horizontal overflow
+PASS [M7] mobile: no errors
+
+169 passed, 0 failed
