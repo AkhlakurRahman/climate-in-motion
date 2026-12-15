@@ -1,0 +1,11 @@
+✔ ice-sheet chapter follows sea ice; SLE cites 05 Cryosphere slide 13, thermosteric cites 04 slide 5 (1.609686ms)
+✔ ice-sheet numbers in the text come from the model: 1000 Gt ≈ 2.8 mm and the thermosteric remainder (0.446594ms)
+✔ ice-sheet prediction: grounded land ice raises the sea, floating ice barely (model ratio < 3 %) (0.431329ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 119.015439

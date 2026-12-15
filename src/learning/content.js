@@ -122,6 +122,24 @@ export const LEARNING = {
         keyTerms: ['air stress', 'ocean stress', 'Coriolis', 'free drift', 'right'] },
     ],
   },
+  icesheet: {
+    predict: {
+      question: 'The same mass of ice melts twice: once a floating ice shelf, once ice resting on land. Which raises the sea more?',
+      options: [
+        { label: 'Both the same: it is the same mass of water', feedback: 'Same mass, but the floating ice was already in the sea, pushing aside its own weight of water. Only the land ice adds new water.' },
+        { label: 'The floating shelf: it touches the ocean directly', feedback: 'Touching the ocean is not what counts. Floating ice already displaces its own weight of sea water, so its meltwater just fills that space.' },
+        { label: 'The ice on land; the floating shelf barely changes it', correct: true, feedback: 'Yes. Land ice adds water that was not in the ocean before; 1000 Gt raises the sea about 2.8 mm. The floating shelf adds only about 3 % of that, because fresh water is slightly lighter than sea water.' },
+      ],
+    },
+    speak: [
+      { seconds: 30, target: 'sea level equivalent', prompt: 'What is the sea-level equivalent of an ice mass, and how much does 1000 Gt raise the sea?',
+        answer: 'The sea-level equivalent is the height of a water layer you get when the meltwater of grounded ice is spread over the global ocean area: h equals the mass divided by the water density times the ocean area. The ocean covers about 70 percent of Earth, 3.6 times ten to the 14 square metres, so 1000 Gt, ten to the 15 kg, gives about 3 mm, more exactly 2.8 mm.',
+        keyTerms: ['mass', 'density', 'ocean area', '3 mm'] },
+      { seconds: 90, target: 'sea level rise', prompt: 'What are the three contributors to sea-level rise, and why does melting sea ice hardly count?',
+        answer: 'Since the 1990s the sea has risen about 3.2 mm per year. The contributors are inland ice sheets, Greenland about 0.4 and Antarctica about 0.3 mm per year; mountain glaciers about 0.6 mm per year; and thermosteric expansion, the remainder of about 1.9 mm per year, because warmer water expands with the expansion coefficient alpha. Sea ice and ice shelves float, so by Archimedes they already displace their own weight of sea water; when they melt, the meltwater fills that volume and the sea hardly rises, only by about 3 percent of the land-ice value because fresh water is lighter than salt water.',
+        keyTerms: ['ice sheets', 'glaciers', 'thermosteric', 'expands', 'float', 'Archimedes'] },
+    ],
+  },
 };
 
 export function gradePrediction(sceneId, optionIndex) {

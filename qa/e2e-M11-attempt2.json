@@ -1,0 +1,216 @@
+{
+ "when": "2026-12-15T10:47:56.525Z",
+ "dist_bytes": 1711823,
+ "chromium": "/home/rabby/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+ "gates": [
+  "M11"
+ ],
+ "passed": 32,
+ "failed": 2,
+ "results": [
+  {
+   "gate": "M11",
+   "name": "ice-sheet chapter exists as chapter 7",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "model time runs (year counter advances and is visible)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "balanced sheet (snowfall = melt + calving): no mass change, no sea-level change",
+   "ok": true,
+   "detail": "0 Gt, 0 mm"
+  },
+  {
+   "gate": "M11",
+   "name": "melt > snowfall − calving: sheet loses 250 Gt/yr × 10 yr and the sea rises by 2500 Gt × SLE",
+   "ok": true,
+   "detail": "-2500 Gt, 7.001915969674176 mm"
+  },
+  {
+   "gate": "M11",
+   "name": "snowfall > melt + calving: sheet gains mass and the sea falls",
+   "ok": true,
+   "detail": "3000 Gt, -8.402299163609012 mm"
+  },
+  {
+   "gate": "M11",
+   "name": "1000 Gt of land ice lost → sea level +2.80 mm (slide 13: Δh = Δm/(ρ_w A_o))",
+   "ok": true,
+   "detail": "2.8007663878696705"
+  },
+  {
+   "gate": "M11",
+   "name": "sea-level readout shows +2.80 mm",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "floating shelf melts completely in model time",
+   "ok": true,
+   "detail": "0 left of 1000"
+  },
+  {
+   "gate": "M11",
+   "name": "floating shelf melt adds only the fresh-vs-salt difference (< 3 % of the same mass on land)",
+   "ok": true,
+   "detail": "0.0736326119498355 vs 2.8007663878696705 mm"
+  },
+  {
+   "gate": "M11",
+   "name": "ocean heat uptake 10²² J/yr × 10 yr → thermosteric rise ε ΔH (04 slide 5)",
+   "ok": true,
+   "detail": "11.414319312747178 mm"
+  },
+  {
+   "gate": "M11",
+   "name": "total sea level = ice sheet + floating shelf + thermal expansion",
+   "ok": true,
+   "detail": "[15.689101506501519,4.201149581804506,0.0736326119498355,11.414319312747178]"
+  },
+  {
+   "gate": "M11",
+   "name": "3D sea-level gauge follows the computed total",
+   "ok": true,
+   "detail": "15.689101506501517 vs 15.689101506501519"
+  },
+  {
+   "gate": "M11",
+   "name": "in-world labels show live snowfall and sea level",
+   "ok": true,
+   "detail": "Snowfall +600 Gt/yr | Melt −450 Gt/yr | calving −300 Gt/yr | floating shelf melt +0.07 mm · same on land 2.80 mm | Sea level +15.7 mm | ocean heat 1.0×10²² J/yr | equilibrium line | ice mass change −1500 Gt"
+  },
+  {
+   "gate": "M11",
+   "name": "melt slider spotlighted at the melt beat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "sea-level plot dot moves as model time runs",
+   "ok": true,
+   "detail": "45.06 → 65.07228000000003"
+  },
+  {
+   "gate": "M11",
+   "name": "plot is about sea level",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "chain lights from melt when melt changes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "melt Equation cites 05 Cryosphere slide 13",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "shelf control spotlighted at the float beat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "budget beat shows the lecture budget: 3.2 mm/yr with a 1.9 mm/yr thermosteric remainder",
+   "ok": true,
+   "detail": "Snowfall +600 Gt/yr | Melt −300 Gt/yr | calving −300 Gt/yr | floating shelf melt +0.07 mm · same on land 2.80 mm | Sea level +9.0 mm | ocean heat 0.0×10²² J/yr | equilibrium line | ice mass change −3196 Gt Sea-level rise since the 1990s, mm/yr lecture\n        \n        Greenland 0.4 mm/yrAntarctica 0"
+  },
+  {
+   "gate": "M11",
+   "name": "expansion Equation cites 04 Ocean thermodynamics slide 5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "labels readable at beat \"balance\" (no overlap with plot, chain, story card, dock or each other)",
+   "ok": false,
+   "detail": "Melt −300 Gt/yr × equilibrium line"
+  },
+  {
+   "gate": "M11",
+   "name": "labels readable at beat \"melt\" (no overlap with plot, chain, story card, dock or each other)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "labels readable at beat \"float\" (no overlap with plot, chain, story card, dock or each other)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "labels readable at beat \"expand\" (no overlap with plot, chain, story card, dock or each other)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "labels readable at beat \"budget\" (no overlap with plot, chain, story card, dock or each other)",
+   "ok": false,
+   "detail": "Melt −300 Gt/yr × equilibrium line"
+  },
+  {
+   "gate": "M11",
+   "name": "text view reports mass balance, sea level and thermal expansion",
+   "ok": true,
+   "detail": "Chapter 7 in words and numbersToy model. Snow builds the ice sheet; melt and calving remove ice. Ice lost from land adds water to the ocean: 1000 Gt raise the sea about 2.8 mm. Floating ice is already"
+  },
+  {
+   "gate": "M11",
+   "name": "no external requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "no-WebGL: SVG ice sheet with live mass balance and sea level",
+   "ok": true,
+   "detail": "Ice sheet cross-section: snowfall 600 Gt per year, melt 373, calving 300, mass balance -73 Gt per year. Sea level +0.05 mm since the start (ice sheet 0.05, floating shelf 0.000, thermal expansion 0.00 mm)."
+  },
+  {
+   "gate": "M11",
+   "name": "no-WebGL: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "mobile: no horizontal overflow",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "mobile: controls do not overlap each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "mobile: no errors",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

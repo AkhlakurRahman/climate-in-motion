@@ -77,6 +77,30 @@ independent of step size and √t, thinner/colder grows faster, melt season, fre
 left mirror, ice moves with the current without wind, slide-7 balance residual < 10⁻⁹ N m⁻² and scales; browser:
 no growth in the UI, Stefan law via the UI, 3D thickness = h, labels, melt, hemisphere drift, plot dot, fallbacks, mobile.
 
+## Scene 7 · Ice sheet & sea level (toy model; lecture 05 Cryosphere slides 10, 13; 04 Ocean thermodynamics slide 5)
+Sea-level equivalent (05 slide 13): Δh = Δm/(ρ_w A_o), A_o = 0.7·4πR_E² = 3.57×10¹⁴ m², ρ_w = 1000 kg m⁻³ →
+1000 Gt = 10¹⁵ kg ≈ 2.80 mm (the slide rounds A_o to 3.6×10¹⁴ m² and the result to 3 mm).
+Mass balance: dM/dt = accumulation − melt − calving (Gt yr⁻¹); sea-level rate = −(dM/dt)·SLE. Grounded vs floating ice
+(slide 10, grounding line): floating ice already displaces its own mass of sea water (Archimedes), so melting it adds only
+m(1/ρ_fresh − 1/ρ_sea)/A_o ≈ 2.6 % of the grounded value (fresh-water dilution only).
+Thermosteric (04 slide 5): Δh = αΔH/(ρc_pA_o), ε = α/(ρc_pA_o) = 0.11×10⁻²⁴ m J⁻¹ with α = 1.67×10⁻⁴ K⁻¹,
+ρ = 1027 kg m⁻³, c_p = 3990 J kg⁻¹ K⁻¹ (same values as scenes 2 and 4; lecture ε ≈ 0.12×10⁻²⁴).
+Budget since the 1990s (04 slide 5): 3.2 mm yr⁻¹ = Greenland 0.4 + Antarctica 0.3 + glaciers 0.6 + thermosteric remainder 1.9.
+| Symbol | Value | Status |
+|---|---|---|
+| A_o, ρ_w | 3.57×10¹⁴ m², 1000 kg m⁻³ | slide 13 |
+| snowfall, melt, calving | 0–1000, 0–1000, 0–600 Gt yr⁻¹ (default 600/300/300, balanced) | illustrative, about Greenland-sized |
+| floating shelf | 1000 Gt, melts at 100 Gt per model year | illustrative |
+| ocean heat uptake | 0–3×10²² J yr⁻¹ | illustrative |
+| profile, equilibrium line, gauge range | drawn, not to scale; gauge range adapts | illustrative geometry |
+Checks: Greenland 0.4 mm yr⁻¹ ≈ 143 Gt yr⁻¹; 10²³ J of ocean heat ≈ 11 mm. Ice dynamics (flow law, grounding-line
+migration, marine ice-sheet instability), glacial isostatic adjustment and regional sea-level patterns are not modelled.
+Tests (`icesheet.test.mjs`, `icesheetContent.test.mjs`, e2e gate M11): slide-13 area and 1000 Gt ≈ 2.8 mm, signs
+(loss raises, gain lowers), mass-balance arithmetic, floating melt < 3 % and exactly 0 for equal densities, ε in
+0.10–0.14×10⁻²⁴ m J⁻¹, lecture budget sums; browser: balanced sheet → no change, 250 Gt yr⁻¹ loss × 10 yr, gain lowers
+the sea, +2.80 mm readout, shelf melt < 3 % of land, thermosteric via the UI, total = sum, 3D gauge = total, labels,
+spotlights, chain, plot dot, slide citations, lecture budget plot, text view, fallbacks, mobile.
+
 ## Learning layer
 `src/learning/content.js`: one prediction and a 30 s + 90 s oral prompt per scene; model answers are
 tested to contain their key terms; the five M6 teach-back targets (anomaly vs absolute, unequal warming,

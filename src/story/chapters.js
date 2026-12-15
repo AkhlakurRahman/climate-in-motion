@@ -2,6 +2,7 @@
 // Every Equation drawer cites the lecture slide it comes from (course PDFs, Univ. Leipzig, summer 2026).
 import * as E from '../science/energy.js';
 import * as K from '../science/ekman.js';
+import * as S from '../science/icesheet.js';
 
 const f2 = (x) => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(2);
 
@@ -174,6 +175,36 @@ export const CHAPTERS = [
         eq: { html: 'f = 2Ω sin φ < 0 in the south; R<sub>θ</sub> with θ → −θ → drift left of the wind', cite: '05 Cryosphere, slide 6 (rotation matrix R_θ, θ ~ 0–34°)' } },
     ],
     free: 'Your turn: set the air temperature, the wind and the hemisphere, and watch the floe grow and drift.',
+  },
+  {
+    id: 'icesheet', num: 7, label: 'Ice sheet & sea level', tag: 'model',
+    kicker: 'Chapter 7 · Ice sheet & sea level',
+    title: 'Which ice raises the sea, and by how much?',
+    chain: ['Snowfall', 'Melt + calving', 'Mass balance', 'Sea-level rate', 'Sea level'],
+    predictAfter: 'melt',
+    beats: [
+      { id: 'balance', cam: 'wide', spot: 'is-acc', light: 2,
+        text: 'Snow piles up on the high ice sheet; lower down it melts, and at the coast icebergs break off.',
+        why: 'Ice flows slowly downhill from where snow accumulates to where it melts or calves. If snowfall equals melt plus calving, the sheet keeps its size. Slider values are illustrative, about Greenland-sized.',
+        eq: { html: 'dM/dt = accumulation − melt − calving &nbsp;[Gt yr⁻¹] (illustrative values)', cite: '05 Cryosphere, slide 10 (inland ice flows to the grounding line); slide 1 (glacier mass balance)' } },
+      { id: 'melt', cam: 'coast', spot: 'is-melt', light: 4,
+        text: 'Melt more than it snows and the sheet shrinks, so the sea rises.',
+        why: `Spread over the whole ocean, the meltwater from 1000 Gt of land ice is only ${(1000 * S.mmPerGt()).toFixed(1)} mm deep. Greenland's 0.4 mm a year is therefore about ${Math.round(0.4 / S.mmPerGt())} Gt of ice lost each year.`,
+        eq: { html: `Δh = Δm / (ρ<sub>w</sub> A<sub>o</sub>), &nbsp;A<sub>o</sub> = 0.7 · 4π R<sub>E</sub>² = ${(S.A_O / 1e14).toFixed(2)}×10¹⁴ m² → 1000 Gt ≈ ${(1000 * S.mmPerGt()).toFixed(1)} mm`, cite: '05 Cryosphere, slide 13 (sea-level equivalent, 1000 Gt ≈ 3 mm)' } },
+      { id: 'float', cam: 'shelf', spot: 'is-shelf', light: 3,
+        text: 'Melt the floating ice shelf instead and the sea barely moves.',
+        why: `Floating ice already pushes aside its own weight of sea water, so its meltwater just fills that hole. Only fresh water being slightly lighter than salt water adds about ${(100 * (1 - S.RHO_W / S.RHO_SEA)).toFixed(1)} % of the land-ice rise. Sea ice counts the same way.`,
+        eq: { html: `floating: Δh = m (1/ρ<sub>fresh</sub> − 1/ρ<sub>sea</sub>)/A<sub>o</sub> ≈ ${(100 * (1 - S.RHO_W / S.RHO_SEA)).toFixed(1)} % of grounded m/(ρ<sub>w</sub>A<sub>o</sub>) (Archimedes)`, cite: '05 Cryosphere, slide 10 (grounding line: grounded vs floating ice)' } },
+      { id: 'expand', cam: 'ocean', spot: 'is-heat', light: 4,
+        text: 'Warm the ocean and its water expands, raising the sea with no ice at all.',
+        why: `Every 10²³ J of heat taken up by the ocean lifts the sea by about ${(S.thermostericRise(1e23) * 1000).toFixed(0)} mm here. The ocean has absorbed most of the extra energy of global warming.`,
+        eq: { html: `Δh<sub>w</sub> = α V ΔT / A = α ΔH / (ρ c<sub>p</sub> A<sub>o</sub>), &nbsp;ε = Δh/ΔH = ${(S.expansionEfficiency() * 1e24).toFixed(2)}×10⁻²⁴ m J⁻¹ (lecture ≈ 0.12×10⁻²⁴)`, cite: '04 Ocean thermodynamics, slide 5 (thermosteric sea-level rise, expansion efficiency)' } },
+      { id: 'budget', cam: 'wide', light: 4,
+        text: 'Since the 1990s the sea has risen 3.2 mm a year: warming water, glaciers and ice sheets share it.',
+        why: `Greenland 0.4 and Antarctica 0.3 mm a year, mountain glaciers 0.6; the remaining ${S.budget(S.LECTURE_BUDGET).thermosteric.toFixed(1)} mm is thermal expansion. The bar shows these lecture numbers; the sliders above are illustrative.`,
+        eq: { html: `3.2 = 0.4 (Greenland) + 0.3 (Antarctica) + 0.6 (glaciers) + ${S.budget(S.LECTURE_BUDGET).thermosteric.toFixed(1)} (thermosteric remainder) mm yr⁻¹`, cite: '04 Ocean thermodynamics, slide 5 (sea-level rise since the 1990s; Zanna et al. 2019, IPCC SROCC 2019)' } },
+    ],
+    free: 'Your turn: balance snowfall against melt and calving, melt the shelf, heat the ocean, and watch the sea-level bar.',
   },
 ];
 

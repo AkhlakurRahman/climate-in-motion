@@ -1,0 +1,36 @@
+PASS [M11] ice-sheet chapter exists as chapter 7
+PASS [M11] model time runs (year counter advances and is visible)
+PASS [M11] balanced sheet (snowfall = melt + calving): no mass change, no sea-level change — 0 Gt, 0 mm
+PASS [M11] melt > snowfall − calving: sheet loses 250 Gt/yr × 10 yr and the sea rises by 2500 Gt × SLE — -2500 Gt, 7.001915969674176 mm
+PASS [M11] snowfall > melt + calving: sheet gains mass and the sea falls — 3000 Gt, -8.402299163609012 mm
+PASS [M11] 1000 Gt of land ice lost → sea level +2.80 mm (slide 13: Δh = Δm/(ρ_w A_o)) — 2.8007663878696705
+PASS [M11] sea-level readout shows +2.80 mm
+PASS [M11] floating shelf melts completely in model time — 0 left of 1000
+PASS [M11] floating shelf melt adds only the fresh-vs-salt difference (< 3 % of the same mass on land) — 0.0736326119498355 vs 2.8007663878696705 mm
+PASS [M11] ocean heat uptake 10²² J/yr × 10 yr → thermosteric rise ε ΔH (04 slide 5) — 11.414319312747178 mm
+PASS [M11] total sea level = ice sheet + floating shelf + thermal expansion — [15.689101506501519,4.201149581804506,0.0736326119498355,11.414319312747178]
+PASS [M11] 3D sea-level gauge follows the computed total — 15.689101506501519 vs 15.689101506501519
+PASS [M11] in-world labels show live snowfall and sea level — Snowfall +600 Gt/yr | Melt −450 Gt/yr | calving −300 Gt/yr | floating shelf melt +0.07 mm · same on land 2.80 mm | Sea level +15.7 mm | ocean heat 1.0×10²² J/yr | equilibrium line | ice mass change −1
+PASS [M11] melt slider spotlighted at the melt beat
+PASS [M11] sea-level plot dot moves as model time runs — 41.9 → 60.06999999999999
+PASS [M11] plot is about sea level
+PASS [M11] chain lights from melt when melt changes
+PASS [M11] melt Equation cites 05 Cryosphere slide 13
+PASS [M11] shelf control spotlighted at the float beat
+PASS [M11] budget beat shows the lecture budget: 3.2 mm/yr with a 1.9 mm/yr thermosteric remainder — Snowfall +600 Gt/yr | Melt −300 Gt/yr | calving −300 Gt/yr | floating shelf melt +0.07 mm · same on land 2.51 mm | Sea level +8.5 mm | ocean heat 0.0×10²² J/yr | equilibrium line | ice mass change −30
+PASS [M11] expansion Equation cites 04 Ocean thermodynamics slide 5
+PASS [M11] labels readable at beat "balance" (no overlap with plot, chain, story card, dock or each other)
+PASS [M11] labels readable at beat "melt" (no overlap with plot, chain, story card, dock or each other)
+PASS [M11] labels readable at beat "float" (no overlap with plot, chain, story card, dock or each other)
+PASS [M11] labels readable at beat "expand" (no overlap with plot, chain, story card, dock or each other)
+PASS [M11] labels readable at beat "budget" (no overlap with plot, chain, story card, dock or each other)
+PASS [M11] text view reports mass balance, sea level and thermal expansion — Chapter 7 in words and numbersToy model. Snow builds the ice sheet; melt and calving remove ice. Ice lost from land adds water to the ocean: 1000 Gt raise the sea about 2.8 mm. Floating ice is already
+PASS [M11] no external requests
+PASS [M11] no console errors
+PASS [M11] no-WebGL: SVG ice sheet with live mass balance and sea level — Ice sheet cross-section: snowfall 600 Gt per year, melt 380, calving 300, mass balance -80 Gt per year. Sea level +0.06 mm since the start (ice sheet 0.06, floating shelf 0.000, thermal expansion 0.00
+PASS [M11] no-WebGL: no errors
+PASS [M11] mobile: no horizontal overflow
+PASS [M11] mobile: controls do not overlap each other
+PASS [M11] mobile: no errors
+
+34 passed, 0 failed

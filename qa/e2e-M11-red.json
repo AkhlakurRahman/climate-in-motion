@@ -1,0 +1,24 @@
+{
+ "when": "2026-12-15T10:41:57.856Z",
+ "dist_bytes": 1662553,
+ "chromium": "/home/rabby/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+ "gates": [
+  "M11"
+ ],
+ "passed": 0,
+ "failed": 2,
+ "results": [
+  {
+   "gate": "M11",
+   "name": "ice-sheet chapter exists as chapter 7",
+   "ok": false,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "gate ran without exception",
+   "ok": false,
+   "detail": "TypeError: Cannot read properties of undefined (reading 'year')\n    at file:///home/rabby/Personal%20Project/Studies/Meteorology/Summer%20Semester%2026/Dynamics%20of%20the%20Global%20Climate%20System/Climate%20in%20Motion/tests/e2e/gates/m11.mjs:29:104\n    at gateM11 (file:///home/rabby/Personal%20Project/Studies/Meteorology/Summer%20Semester%2026/Dynamics%20of%20the%20Global%20Climate%20System/Cl"
+  }
+ ]
+}
