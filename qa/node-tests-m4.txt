@@ -1,0 +1,56 @@
+
+> climate-in-motion@0.1.0 test
+> node --test "tests/node/*.test.mjs"
+
+✔ decodeFrame restores centi-kelvin values and NaN for missing (2.718493ms)
+✔ nearestYear snaps to available frame years (0.385097ms)
+✔ describeYear produces a plain-language summary with signed numbers and units (0.590813ms)
+✔ real payload: frames decode to 90x180, change between years and Leipzig is readable (12.360987ms)
+✔ zero anomaly is near-neutral (light) (1.574728ms)
+✔ positive anomalies are red-dominant, negative blue-dominant (0.241399ms)
+✔ lightness is monotonic away from zero (readable without hue) (2.774591ms)
+✔ values beyond the limit are clamped (1.674987ms)
+✔ missing data uses a distinct grey (0.268898ms)
+✔ legend stops span -LIMIT..LIMIT symmetrically (0.281162ms)
+✔ Coriolis parameter: f = 2Ω sin φ, positive north, negative south, zero at equator (3.349531ms)
+✔ wind stress: bulk formula, zero for calm, quadratic in speed, along the wind (0.394445ms)
+✔ net Ekman transport magnitude is τ/(ρ f) per metre width (units m² s⁻¹) (0.412519ms)
+✔ Northern Hemisphere: transport 90° to the right of the wind (0.293463ms)
+✔ hemisphere reversal: Southern Hemisphere transport is 90° to the left, same magnitude (0.45537ms)
+✔ zero stress gives zero transport and zero currents at every depth (0.365584ms)
+✔ equator excluded: theory invalid where |φ| < 5° (0.740614ms)
+✔ idealised surface current is 45° right of the wind (NH) and 45° left (SH) (0.288873ms)
+✔ depth decay: speed falls as exp(−z/D) and turns by z/D radians (0.515665ms)
+✔ decay depth D = sqrt(2 A_z / |f|) with the stated eddy viscosity (≈ 31 m at 45°) (0.337346ms)
+✔ integrating the spiral over depth reproduces the bulk transport (consistency) (16.375644ms)
+✔ bulk transport does not depend on the assumed eddy viscosity (4.937456ms)
+✔ profile helper returns levels with depth, speed and angle relative to the wind (0.562023ms)
+✔ geometry: sphere area is exactly 4x the intercepting disc (1.773083ms)
+✔ lecture values: S0/4 = 340, absorbed (1-α)S0/4 = 238, emission temperature ≈ 255 K (0.356874ms)
+✔ CO2 forcing: zero at the reference concentration (0.348857ms)
+✔ CO2 forcing: sign follows the concentration change (0.189563ms)
+✔ CO2 forcing: doubling gives 5.35 ln 2 = 3.71 W/m2 and is logarithmic (0.342552ms)
+✔ CO2 forcing rejects non-physical concentrations (0.404797ms)
+✔ aerosol forcing is illustrative cooling: never positive, adds to CO2 forcing (0.321993ms)
+✔ feedback parameter uses the lecture sign convention (λ < 0) and gives ECS ≈ 3 K (0.276721ms)
+✔ TOA imbalance ΔR = F + λΔT: zero at equilibrium, positive right after forcing (0.246511ms)
+✔ heat capacity and timescale have sensible units (100 m mixed layer → ~10 years) (1.162684ms)
+✔ transient warming lags equilibrium: 63 % after one τ, never overshoots (0.39144ms)
+✔ time stepping is exact: many small steps equal one big step (2.505619ms)
+✔ restoration: removing the forcing returns temperature to zero while energy is lost (1.139775ms)
+✔ zero forcing keeps the climate at rest (0.431978ms)
+✔ aerosol cooling offsets part of the CO2 warming (0.125274ms)
+✔ outgoing longwave balances absorbed sunlight at equilibrium (OLR = ASR − ΔR) (0.168862ms)
+✔ lonLatToUV maps 180W/90N to top-left and 180E/90S to bottom-right (uv.y = 1 at north) (1.967424ms)
+✔ lonLatToVector agrees with THREE.SphereGeometry vertices at the same UV (5.322136ms)
+✔ cardinal directions: north pole is +y, Greenwich/equator is +x, 90E is -z (0.224289ms)
+✔ vectorToLonLat inverts lonLatToVector (Leipzig) (0.297967ms)
+✔ cellIndex uses data layout row 0 = 89N, col 0 = 179W on a 2-degree grid (0.41815ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 272.533927

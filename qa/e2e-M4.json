@@ -1,0 +1,162 @@
+{
+ "when": "2026-12-15T02:57:47.887Z",
+ "dist_bytes": 1564310,
+ "chromium": "/home/rabby/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+ "gates": [
+  "M4"
+ ],
+ "passed": 25,
+ "failed": 0,
+ "results": [
+  {
+   "gate": "M4",
+   "name": "key 3 opens ocean scene",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "default 45°N, wind toward E: net transport 90° right",
+   "ok": true,
+   "detail": "-90"
+  },
+  {
+   "gate": "M4",
+   "name": "surface current 45° right (idealised)",
+   "ok": true,
+   "detail": "-45.00000000000001"
+  },
+  {
+   "gate": "M4",
+   "name": "transport magnitude = τ/(ρ f)",
+   "ok": true,
+   "detail": "1.5004160599618022"
+  },
+  {
+   "gate": "M4",
+   "name": "readout says 90° right → S",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "depth decay: speed(30 m) = speed(0)·exp(−30/D)",
+   "ok": true,
+   "detail": "0.3816 vs 0.3816"
+  },
+  {
+   "gate": "M4",
+   "name": "depth decay: speeds monotonically decrease",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "3D current arrows shrink with depth",
+   "ok": true,
+   "detail": "1.25,0.91,0.66,0.48,0.35,0.25,0.18,0.13,0.10,0.07,0.05,0.04,0.03,0.02,0.01"
+  },
+  {
+   "gate": "M4",
+   "name": "arrows rotate with depth (right-turning in NH)",
+   "ok": true,
+   "detail": "-63.4 → -137.0"
+  },
+  {
+   "gate": "M4",
+   "name": "hemisphere reversal: 45°S transport 90° left, same magnitude",
+   "ok": true,
+   "detail": "90.00000000000001"
+  },
+  {
+   "gate": "M4",
+   "name": "hemisphere reversal: surface current 45° left",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "wind toward N at 45°N → transport toward E",
+   "ok": true,
+   "detail": "{\"x\":1.5004160599618022,\"y\":0}"
+  },
+  {
+   "gate": "M4",
+   "name": "zero stress: no transport, no currents, no arrows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "equator excluded: transport undefined and flagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "equator: warning label visible in 3D",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "boundary |φ| = 5° is valid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "assumptions shown (A_z, C_D, idealised 45°, exclusions)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "reset to 45°N, 10 m/s, east",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "text view lists 15 depth levels",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "no external requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "no-WebGL: top-view SVG with transport direction",
+   "ok": true,
+   "detail": "Top view: wind toward E; currents turn right with depth and the net transport points S, 1.50 square metres per second."
+  },
+  {
+   "gate": "M4",
+   "name": "no-WebGL: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "mobile: no horizontal overflow",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "mobile: no errors",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

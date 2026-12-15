@@ -232,7 +232,76 @@ async function gateM3() {
   await mo.ctx.close();
 }
 
-const GATES = { M2: gateM2, M3: gateM3 };
+// ------------------------------------------------------------------ M4 · Ekman
+async function gateM4() {
+  const G = 'M4';
+  const { ctx, page, external, errors } = await open();
+  await page.locator('#panel').focus();
+  await page.keyboard.press('3');
+  check(G, 'key 3 opens ocean scene', (await page.evaluate(() => window.__CIM.scene())) === 'ocean');
+  let d = await dbg(page, 'ocean');
+  check(G, 'default 45°N, wind toward E: net transport 90° right', d.valid && Math.abs(d.transportRel + 90) < 1e-6, d.transportRel);
+  check(G, 'surface current 45° right (idealised)', Math.abs(d.surfaceRel + 45) < 1e-6, d.surfaceRel);
+  check(G, 'transport magnitude = τ/(ρ f)', Math.abs(d.Mmag - d.tau / (1025 * 2 * 7.2921e-5 * Math.sin(Math.PI / 4))) < 1e-9, d.Mmag);
+  check(G, 'readout says 90° right → S', /90° right → S/.test(await page.locator('#o-chips').textContent()));
+  const D = d.D, s0 = d.levels[0].speed, l3 = d.levels.find((l) => l.z === 30);
+  check(G, 'depth decay: speed(30 m) = speed(0)·exp(−30/D)', Math.abs(l3.speed / s0 - Math.exp(-30 / D)) < 1e-9, `${(l3.speed / s0).toFixed(4)} vs ${Math.exp(-30 / D).toFixed(4)}`);
+  check(G, 'depth decay: speeds monotonically decrease', d.levels.every((l, i) => i === 0 || l.speed < d.levels[i - 1].speed));
+  check(G, '3D current arrows shrink with depth', d.arrowLens.every((L, i) => i === 0 || L <= d.arrowLens[i - 1] + 1e-12) && d.arrowLens[0] > d.arrowLens.at(-1), d.arrowLens.map((x) => x.toFixed(2)).join(','));
+  check(G, 'arrows rotate with depth (right-turning in NH)', d.levels[5].rel < d.levels[1].rel, `${d.levels[1].rel.toFixed(1)} → ${d.levels[5].rel.toFixed(1)}`);
+  await page.waitForTimeout(400);
+  await shot(page, 'm4-45N.png');
+  const mN = d.Mmag;
+  await page.getByRole('button', { name: '45°S' }).click();
+  d = await dbg(page, 'ocean');
+  check(G, 'hemisphere reversal: 45°S transport 90° left, same magnitude', Math.abs(d.transportRel - 90) < 1e-6 && Math.abs(d.Mmag - mN) < 1e-12, d.transportRel);
+  check(G, 'hemisphere reversal: surface current 45° left', Math.abs(d.surfaceRel - 45) < 1e-6);
+  await page.waitForTimeout(300);
+  await shot(page, 'm4-45S.png');
+  await page.getByRole('button', { name: '45°N' }).click();
+  await page.locator('#o-dir').fill('0');
+  d = await dbg(page, 'ocean');
+  check(G, 'wind toward N at 45°N → transport toward E', Math.abs(d.M.y) < 1e-12 && d.M.x > 0, JSON.stringify(d.M));
+  await page.getByRole('button', { name: 'Calm' }).click();
+  d = await dbg(page, 'ocean');
+  check(G, 'zero stress: no transport, no currents, no arrows', d.Mmag === 0 && d.levels.every((l) => l.speed === 0) && d.arrowLens.every((x) => x === 0) && d.transportLen === 0);
+  await page.locator('#o-speed').fill('15');
+  await page.getByRole('button', { name: 'Equator' }).click();
+  d = await dbg(page, 'ocean');
+  check(G, 'equator excluded: transport undefined and flagged', !d.valid && d.Mmag === null && /undefined/.test(await page.locator('#o-chips').textContent()));
+  check(G, 'equator: warning label visible in 3D', await page.locator('.label3d', { hasText: 'Equator: f ≈ 0' }).isVisible());
+  await page.waitForTimeout(300);
+  await shot(page, 'm4-equator.png');
+  await page.locator('#o-lat').fill('5');
+  d = await dbg(page, 'ocean');
+  check(G, 'boundary |φ| = 5° is valid', d.valid);
+  const panel = await page.locator('#panel').textContent();
+  check(G, 'assumptions shown (A_z, C_D, idealised 45°, exclusions)', /A_z = 0\.05/.test(panel) && /C_D/.test(panel) && /idealised/.test(panel) && /Excluded/.test(panel) && /m² s⁻¹/.test(panel));
+  await page.keyboard.press('r');
+  d = await dbg(page, 'ocean');
+  check(G, 'reset to 45°N, 10 m/s, east', d.lat === 45 && d.speed === 10 && d.dir === 90);
+  await page.keyboard.press('t');
+  check(G, 'text view lists 15 depth levels', (await page.locator('#stage-text table.data tbody tr').count()) === 15);
+  await page.keyboard.press('t');
+  check(G, 'no external requests', external.length === 0, external.join(', '));
+  check(G, 'no console errors', errors.length === 0, errors.join(' | '));
+  await ctx.close();
+
+  const nw = await open({ noWebGL: true, hash: '#ocean' });
+  const lab = await nw.page.locator('#stage-2d svg').getAttribute('aria-label');
+  check(G, 'no-WebGL: top-view SVG with transport direction', /net transport points S/.test(lab), lab);
+  await shot(nw.page, 'm4-no-webgl.png');
+  check(G, 'no-WebGL: no errors', nw.errors.length === 0, nw.errors.join(' | '));
+  await nw.ctx.close();
+
+  const mo = await open({ viewport: { width: 390, height: 844 }, isMobile: true, hash: '#ocean' });
+  check(G, 'mobile: no horizontal overflow', (await mo.page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)) <= 0);
+  await shot(mo.page, 'm4-mobile.png');
+  check(G, 'mobile: no errors', mo.errors.length === 0, mo.errors.join(' | '));
+  await mo.ctx.close();
+}
+
+const GATES = { M2: gateM2, M3: gateM3, M4: gateM4 };
 for (const g of gates) {
   if (!GATES[g]) { console.log(`skip ${g} (not implemented yet)`); continue; }
   try { await GATES[g](); } catch (e) { check(g, 'gate ran without exception', false, e.stack || e.message); }
