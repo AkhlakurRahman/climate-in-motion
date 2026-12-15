@@ -1,0 +1,138 @@
+{
+ "when": "2026-12-15T13:58:25.340Z",
+ "dist_bytes": 1711830,
+ "chromium": "/home/rabby/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+ "gates": [
+  "M12"
+ ],
+ "passed": 14,
+ "failed": 7,
+ "results": [
+  {
+   "gate": "M12",
+   "name": "scenes registered in story order Earth → Energy → Ocean → Density → Stommel → Sea ice → Ice sheet",
+   "ok": true,
+   "detail": "[\"earth\",\"energy\",\"ocean\",\"density\",\"stommel\",\"seaice\",\"icesheet\"]"
+  },
+  {
+   "gate": "M12",
+   "name": "chapters appear in the scroll in the same order",
+   "ok": true,
+   "detail": "[\"earth\",\"energy\",\"ocean\",\"density\",\"stommel\",\"seaice\",\"icesheet\"]"
+  },
+  {
+   "gate": "M12",
+   "name": "tabs numbered 1–7 in story order",
+   "ok": true,
+   "detail": "[[\"earth\",\"1\"],[\"energy\",\"2\"],[\"ocean\",\"3\"],[\"density\",\"4\"],[\"stommel\",\"5\"],[\"seaice\",\"6\"],[\"icesheet\",\"7\"]]"
+  },
+  {
+   "gate": "M12",
+   "name": "key 1 opens earth and marks its tab current",
+   "ok": true,
+   "detail": "earth true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 2 opens energy and marks its tab current",
+   "ok": true,
+   "detail": "energy true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 3 opens ocean and marks its tab current",
+   "ok": true,
+   "detail": "ocean true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 4 opens density and marks its tab current",
+   "ok": true,
+   "detail": "density true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 5 opens stommel and marks its tab current",
+   "ok": true,
+   "detail": "stommel true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 6 opens seaice and marks its tab current",
+   "ok": true,
+   "detail": "seaice true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 7 opens icesheet and marks its tab current",
+   "ok": true,
+   "detail": "icesheet true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 8 (no chapter) leaves the current chapter",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no external requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL earth: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": false,
+   "detail": "#plot"
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL energy: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": false,
+   "detail": "#plot"
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL ocean: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": false,
+   "detail": "#plot"
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL density: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": false,
+   "detail": "#plot"
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL stommel: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": false,
+   "detail": "#plot"
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL seaice: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": false,
+   "detail": "#plot"
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL icesheet: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": false,
+   "detail": "#plot"
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL: no errors",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

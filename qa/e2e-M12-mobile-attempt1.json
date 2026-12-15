@@ -1,0 +1,444 @@
+{
+ "when": "2026-12-15T14:08:27.475Z",
+ "dist_bytes": 1713584,
+ "chromium": "/home/rabby/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+ "gates": [
+  "M12"
+ ],
+ "passed": 71,
+ "failed": 1,
+ "results": [
+  {
+   "gate": "M12",
+   "name": "scenes registered in story order Earth → Energy → Ocean → Density → Stommel → Sea ice → Ice sheet",
+   "ok": true,
+   "detail": "[\"earth\",\"energy\",\"ocean\",\"density\",\"stommel\",\"seaice\",\"icesheet\"]"
+  },
+  {
+   "gate": "M12",
+   "name": "chapters appear in the scroll in the same order",
+   "ok": true,
+   "detail": "[\"earth\",\"energy\",\"ocean\",\"density\",\"stommel\",\"seaice\",\"icesheet\"]"
+  },
+  {
+   "gate": "M12",
+   "name": "tabs numbered 1–7 in story order",
+   "ok": true,
+   "detail": "[[\"earth\",\"1\"],[\"energy\",\"2\"],[\"ocean\",\"3\"],[\"density\",\"4\"],[\"stommel\",\"5\"],[\"seaice\",\"6\"],[\"icesheet\",\"7\"]]"
+  },
+  {
+   "gate": "M12",
+   "name": "key 1 opens earth and marks its tab current",
+   "ok": true,
+   "detail": "earth true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 2 opens energy and marks its tab current",
+   "ok": true,
+   "detail": "energy true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 3 opens ocean and marks its tab current",
+   "ok": true,
+   "detail": "ocean true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 4 opens density and marks its tab current",
+   "ok": true,
+   "detail": "density true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 5 opens stommel and marks its tab current",
+   "ok": true,
+   "detail": "stommel true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 6 opens seaice and marks its tab current",
+   "ok": true,
+   "detail": "seaice true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 7 opens icesheet and marks its tab current",
+   "ok": true,
+   "detail": "icesheet true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 8 (no chapter) leaves the current chapter",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no external requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "top bar at 1440 px: tabs and tool buttons on one line, no overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "top bar at 1280 px: tabs and tool buttons on one line, no overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "top bar at 1024 px: tabs and tool buttons on one line, no overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone: every tab has a chapter name, not just a number",
+   "ok": true,
+   "detail": "[\"1 Observed warming\",\"2 Energy balance\",\"3 Wind & ocean\",\"4 Seawater density\",\"5 Overturning\",\"6 Sea ice\",\"7 Ice sheet & sea level\"]"
+  },
+  {
+   "gate": "M12",
+   "name": "phone: every tool button has a spoken name (aria-label or visible text)",
+   "ok": true,
+   "detail": "[\"Text view\",\"Reduce motion\",\"Reset chapter\",\"?\\nHelp\"]"
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL earth: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL earth: 2D figure not covered by plot, chain, dock or notice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL energy: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL energy: 2D figure not covered by plot, chain, dock or notice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL ocean: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL ocean: 2D figure not covered by plot, chain, dock or notice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL density: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL density: 2D figure not covered by plot, chain, dock or notice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL stommel: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL stommel: 2D figure not covered by plot, chain, dock or notice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL seaice: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL seaice: 2D figure not covered by plot, chain, dock or notice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL icesheet: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL icesheet: 2D figure not covered by plot, chain, dock or notice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone earth: every chain node fully on screen, text inside its node",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone earth: control dock shows all controls without inner scrolling",
+   "ok": true,
+   "detail": "{\"sh\":184,\"ch\":184}"
+  },
+  {
+   "gate": "M12",
+   "name": "phone earth/anomaly: spotlighted control #e-slider visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone earth/time: spotlighted control #e-play visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone energy: every chain node fully on screen, text inside its node",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone energy: control dock shows all controls without inner scrolling",
+   "ok": true,
+   "detail": "{\"sh\":191,\"ch\":191}"
+  },
+  {
+   "gate": "M12",
+   "name": "phone energy/disc: spotlighted control #g-spread visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone energy/double: spotlighted control #g-co2 visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone energy/delay: spotlighted control #g-play visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone energy/aerosol: spotlighted control #g-aer visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone ocean: every chain node fully on screen, text inside its node",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone ocean: control dock shows all controls without inner scrolling",
+   "ok": true,
+   "detail": "{\"sh\":191,\"ch\":191}"
+  },
+  {
+   "gate": "M12",
+   "name": "phone ocean/wind: spotlighted control #o-speed visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone ocean/south: spotlighted control #o-lat visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone density: every chain node fully on screen, text inside its node",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone density: control dock shows all controls without inner scrolling",
+   "ok": true,
+   "detail": "{\"sh\":208,\"ch\":208}"
+  },
+  {
+   "gate": "M12",
+   "name": "phone density/parcel: spotlighted control #d-T visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone density/cool: spotlighted control #d-T visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone density/salt: spotlighted control #d-S visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone density/pressure: spotlighted control #d-z visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone stommel: every chain node fully on screen, text inside its node",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone stommel: control dock shows all controls without inner scrolling",
+   "ok": true,
+   "detail": "{\"sh\":191,\"ch\":191}"
+  },
+  {
+   "gate": "M12",
+   "name": "phone stommel/thermal: spotlighted control #st-dT visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone stommel/fresh: spotlighted control #st-H visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone stommel/tip: spotlighted control #st-H visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone seaice: every chain node fully on screen, text inside its node",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone seaice: control dock shows all controls without inner scrolling",
+   "ok": true,
+   "detail": "{\"sh\":209,\"ch\":209}"
+  },
+  {
+   "gate": "M12",
+   "name": "phone seaice/freeze: spotlighted control #si-Ta visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone seaice/melt: spotlighted control #si-Ta visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone seaice/drift: spotlighted control #si-wind visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone seaice/south: spotlighted control #si-hemi visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone icesheet: every chain node fully on screen, text inside its node",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone icesheet: control dock shows all controls without inner scrolling",
+   "ok": false,
+   "detail": "{\"sh\":241,\"ch\":230}"
+  },
+  {
+   "gate": "M12",
+   "name": "phone icesheet/balance: spotlighted control #is-acc visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone icesheet/melt: spotlighted control #is-melt visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone icesheet/float: spotlighted control #is-shelf visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone icesheet/expand: spotlighted control #is-heat visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone ice sheet (wide view): ice divide (summit) on screen, not cropped",
+   "ok": true,
+   "detail": "{\"x\":76.9904714926349,\"y\":192.25756478252345,\"onStage\":true}"
+  },
+  {
+   "gate": "M12",
+   "name": "phone: no errors",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

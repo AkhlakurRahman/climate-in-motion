@@ -1,0 +1,2517 @@
+{
+ "when": "2026-12-15T14:30:47.109Z",
+ "dist_bytes": 1714768,
+ "chromium": "/home/rabby/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+ "gates": [
+  "M2",
+  "M3",
+  "M4",
+  "M5",
+  "M7",
+  "M8",
+  "M9",
+  "M10",
+  "M11",
+  "M12"
+ ],
+ "passed": 416,
+ "failed": 0,
+ "results": [
+  {
+   "gate": "M2",
+   "name": "page boots with WebGL",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "render loop advances",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "default year is latest complete year (2025)",
+   "ok": true,
+   "detail": "2025"
+  },
+  {
+   "gate": "M2",
+   "name": "globe mesh built",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "ArrowLeft moves to previous snapshot (2024)",
+   "ok": true,
+   "detail": "2024"
+  },
+  {
+   "gate": "M2",
+   "name": "texture changes with year",
+   "ok": true,
+   "detail": "2f5f97cb -> d2bb2b0f"
+  },
+  {
+   "gate": "M2",
+   "name": "slider to 0 selects 1880 and sets aria-valuetext",
+   "ok": true,
+   "detail": "1880: global −0.20 kelvin"
+  },
+  {
+   "gate": "M2",
+   "name": "year box shows 1880",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "legend shows scale, baseline and no-data key",
+   "ok": true,
+   "detail": "\n          \n          −4−20+2≥+4 K\n          vs 1951–1980 average no data\n        "
+  },
+  {
+   "gate": "M2",
+   "name": "measured-data tag visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "projection: centre click on Leipzig view reads 51°N 12°E",
+   "ok": true,
+   "detail": "51°N 12°E: +2.22 K"
+  },
+  {
+   "gate": "M2",
+   "name": "projection: probe value equals data cell value",
+   "ok": true,
+   "detail": "51°N 12°E: +2.22 K vs +2.22"
+  },
+  {
+   "gate": "M2",
+   "name": "Leipzig 2025 value matches Node decode of payload",
+   "ok": true,
+   "detail": "2.22 vs 2.2200000286102295"
+  },
+  {
+   "gate": "M2",
+   "name": "text view lists every snapshot",
+   "ok": true,
+   "detail": "19"
+  },
+  {
+   "gate": "M2",
+   "name": "text view has plain-language description and NASA column",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "no external network requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "no-WebGL: app reports fallback",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "no-WebGL: 2D map shown with notice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "no-WebGL: year control still works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "no-WebGL: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "mobile: no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M2",
+   "name": "mobile: slider visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M2",
+   "name": "mobile: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "key 2 opens energy scene",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "chapter nav marks energy as current",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "zero: 280 ppm, no aerosol → F = 0, ΔR = 0, ΔT = 0",
+   "ok": true,
+   "detail": "{\"co2\":280,\"aerosol\":0,\"F\":0,\"T\":0,\"Teq\":0,\"R\":0,\"olr\":237.99999999999997,\"t\":1.7336000000000023,\"since\":1.7336000000000023,\"spread\":0,\"playing\":false,\"morph\":0,\"photon0\":-3.7728233337402344}"
+  },
+  {
+   "gate": "M3",
+   "name": "zero: outgoing = absorbed 238 W m⁻²",
+   "ok": true,
+   "detail": "237.99999999999997"
+  },
+  {
+   "gate": "M3",
+   "name": "geometry: disc 1360 → sphere 340 W m⁻² (4:1)",
+   "ok": true,
+   "detail": "0 % · 1360 W m⁻² | 100 % · 340 W m⁻²"
+  },
+  {
+   "gate": "M3",
+   "name": "geometry: 3D skin morph reaches sphere",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "gate": "M3",
+   "name": "doubling: F = 5.35 ln 2 = 3.71 W m⁻²",
+   "ok": true,
+   "detail": "3.708337415995707"
+  },
+  {
+   "gate": "M3",
+   "name": "doubling: imbalance positive at t=0 (planet gains energy)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "transient: after one τ, ΔT ≈ 63 % of equilibrium and below it",
+   "ok": true,
+   "detail": "1.875 / 2.967"
+  },
+  {
+   "gate": "M3",
+   "name": "equilibrium: ΔR → 0 and ΔT → −F/λ ≈ 2.97 K",
+   "ok": true,
+   "detail": "R=5.715511619541758e-9 T=2.966669928224156"
+  },
+  {
+   "gate": "M3",
+   "name": "restoration: back to 280 → planet loses energy (ΔR < 0)",
+   "ok": true,
+   "detail": "-3.7083374102801954"
+  },
+  {
+   "gate": "M3",
+   "name": "restoration: ΔT returns to 0",
+   "ok": true,
+   "detail": "1.2429096748235121e-8"
+  },
+  {
+   "gate": "M3",
+   "name": "sign: less CO₂ than 280 → negative forcing and cooling",
+   "ok": true,
+   "detail": "-1.8001264659234888"
+  },
+  {
+   "gate": "M3",
+   "name": "sign: aerosol −1 W m⁻² alone → F = −1, cooling",
+   "ok": true,
+   "detail": "-1"
+  },
+  {
+   "gate": "M3",
+   "name": "aerosol offsets part of CO₂ forcing",
+   "ok": true,
+   "detail": "1.1692383283786794"
+  },
+  {
+   "gate": "M3",
+   "name": "assumptions and units shown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "model/illustrative tags visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "reset returns to balanced 280 ppm",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "live model time advances when playing",
+   "ok": true,
+   "detail": "16.000000000000007"
+  },
+  {
+   "gate": "M3",
+   "name": "text view gives table with units",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "no external requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "no-WebGL: SVG diagram with live numbers",
+   "ok": true,
+   "detail": "Diagram: Sun on the left sends sunlight to Earth's disc; Earth absorbs 238, reflects 102 and emits 236.3 W per square metre; net gain 1.69."
+  },
+  {
+   "gate": "M3",
+   "name": "no-WebGL: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "mobile: no horizontal overflow",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M3",
+   "name": "mobile: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "key 3 opens ocean scene",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "default 45°N, wind toward E: net transport 90° right",
+   "ok": true,
+   "detail": "-90"
+  },
+  {
+   "gate": "M4",
+   "name": "surface current 45° right (idealised)",
+   "ok": true,
+   "detail": "-45.00000000000001"
+  },
+  {
+   "gate": "M4",
+   "name": "transport magnitude = τ/(ρ f)",
+   "ok": true,
+   "detail": "1.5004160599618022"
+  },
+  {
+   "gate": "M4",
+   "name": "readout says 90° right → S",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "depth decay: speed(30 m) = speed(0)·exp(−30/D)",
+   "ok": true,
+   "detail": "0.3816 vs 0.3816"
+  },
+  {
+   "gate": "M4",
+   "name": "depth decay: speeds monotonically decrease",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "3D current arrows shrink with depth",
+   "ok": true,
+   "detail": "1.25,0.91,0.66,0.48,0.35,0.25,0.18,0.13,0.10,0.07,0.05,0.04,0.03,0.02,0.01"
+  },
+  {
+   "gate": "M4",
+   "name": "arrows rotate with depth (right-turning in NH)",
+   "ok": true,
+   "detail": "-63.4 → -137.0"
+  },
+  {
+   "gate": "M4",
+   "name": "hemisphere reversal: 45°S transport 90° left, same magnitude",
+   "ok": true,
+   "detail": "90.00000000000001"
+  },
+  {
+   "gate": "M4",
+   "name": "hemisphere reversal: surface current 45° left",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "wind toward N at 45°N → transport toward E",
+   "ok": true,
+   "detail": "{\"x\":1.5004160599618022,\"y\":0}"
+  },
+  {
+   "gate": "M4",
+   "name": "zero stress: no transport, no currents, no arrows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "equator excluded: transport undefined and flagged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "equator: warning label visible in 3D",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "boundary |φ| = 5° is valid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "assumptions shown (A_z, C_D, idealised 45°, exclusions)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "reset to 45°N, 10 m/s, east",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "text view lists 15 depth levels",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "no external requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "no-WebGL: top-view SVG with transport direction",
+   "ok": true,
+   "detail": "Top view: wind toward E; currents turn right with depth and the net transport points S, 1.50 square metres per second."
+  },
+  {
+   "gate": "M4",
+   "name": "no-WebGL: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "mobile: no horizontal overflow",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M4",
+   "name": "mobile: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "laptop: scene earth active",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "earth: chapter headline asks instead of giving away the prediction",
+   "ok": true,
+   "detail": "The planet has warmed. Has it warmed evenly?"
+  },
+  {
+   "gate": "M5",
+   "name": "laptop earth: no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M5",
+   "name": "earth: prediction offered (≥ 3 options)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "earth: prediction comes before the beat that gives the answer (arctic)",
+   "ok": true,
+   "detail": "{\"p\":2,\"a\":4}"
+  },
+  {
+   "gate": "M5",
+   "name": "earth: feedback appears after predicting",
+   "ok": true,
+   "detail": "Good prediction. Yes. In the measured data the Arctic warms "
+  },
+  {
+   "gate": "M5",
+   "name": "earth: oral prompt model answer revealable (aria-expanded)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "earth: oral timer counts down",
+   "ok": true,
+   "detail": "29s"
+  },
+  {
+   "gate": "M5",
+   "name": "laptop: scene energy active",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "energy: chapter headline asks instead of giving away the prediction",
+   "ok": true,
+   "detail": "Add CO₂. How fast does the planet respond?"
+  },
+  {
+   "gate": "M5",
+   "name": "laptop energy: no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M5",
+   "name": "energy: prediction offered (≥ 3 options)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "energy: prediction comes before the beat that gives the answer (delay)",
+   "ok": true,
+   "detail": "{\"p\":3,\"a\":4}"
+  },
+  {
+   "gate": "M5",
+   "name": "energy: feedback appears after predicting",
+   "ok": true,
+   "detail": "Interesting guess. The ocean has to be heated first. Watch t"
+  },
+  {
+   "gate": "M5",
+   "name": "energy: oral prompt model answer revealable (aria-expanded)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "energy: oral timer counts down",
+   "ok": true,
+   "detail": "29s"
+  },
+  {
+   "gate": "M5",
+   "name": "laptop: scene ocean active",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "ocean: chapter headline asks instead of giving away the prediction",
+   "ok": true,
+   "detail": "Wind blows east. Which way does the water go?"
+  },
+  {
+   "gate": "M5",
+   "name": "laptop ocean: no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M5",
+   "name": "ocean: prediction offered (≥ 3 options)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "ocean: prediction comes before the beat that gives the answer (transport)",
+   "ok": true,
+   "detail": "{\"p\":2,\"a\":4}"
+  },
+  {
+   "gate": "M5",
+   "name": "ocean: feedback appears after predicting",
+   "ok": true,
+   "detail": "Interesting guess. Only the very top layer starts off near t"
+  },
+  {
+   "gate": "M5",
+   "name": "ocean: oral prompt model answer revealable (aria-expanded)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "ocean: oral timer counts down",
+   "ok": true,
+   "detail": "29s"
+  },
+  {
+   "gate": "M5",
+   "name": "model descriptions of 3D assets present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "prediction answer persists after switching chapters",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "correct prediction gets positive feedback",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "reset (earth) returns to 2025",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "reset (ocean) returns to 45°N",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "keyboard: ? opens help dialog",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "keyboard: Escape closes help",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "keyboard: Tab reaches the CO₂ slider",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "keyboard: focus ring visible",
+   "ok": true,
+   "detail": "solid"
+  },
+  {
+   "gate": "M5",
+   "name": "keyboard: arrow on slider changes CO₂",
+   "ok": true,
+   "detail": "280"
+  },
+  {
+   "gate": "M5",
+   "name": "M toggles reduced motion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "a11y audit: names, labels, lang, canvas label, live region, single h1, unique ids",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "render rate (SwiftShader software GL) 9 fps ≥ 5",
+   "ok": true,
+   "detail": "9"
+  },
+  {
+   "gate": "M5",
+   "name": "offline: zero network requests during full session",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "console: zero errors during full session",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "console warnings recorded (0)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "reduced motion: OS preference honoured",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "reduced motion: globe auto-rotation off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "reduced motion: photon animation frozen",
+   "ok": true,
+   "detail": "-4.133087158203125 -4.133087158203125"
+  },
+  {
+   "gate": "M5",
+   "name": "reduced motion: sea-surface waves frozen",
+   "ok": true,
+   "detail": "9.975769070631952e-17 9.975769070631952e-17"
+  },
+  {
+   "gate": "M5",
+   "name": "reduced motion: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "control: photons move when motion allowed",
+   "ok": true,
+   "detail": "-3.5643458366394043 -3.2318458557128906"
+  },
+  {
+   "gate": "M5",
+   "name": "no-WebGL: chapter 1 shows 2D fallback",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "no-WebGL: chapter 2 shows 2D fallback",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "no-WebGL: chapter 3 shows 2D fallback",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "no-WebGL: zero errors across chapters",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "mobile earth: no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M5",
+   "name": "mobile energy: no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M5",
+   "name": "mobile ocean: no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M5",
+   "name": "mobile: zero errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "bundle: single file 1.64 MB ≤ 3 MB",
+   "ok": true,
+   "detail": "1714768"
+  },
+  {
+   "gate": "M5",
+   "name": "bundle: no external script/style/img/fetch references",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "bundle: CSP forbids network connections",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M5",
+   "name": "bundle: Three.js embedded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "one page h1 (title) and chapters in story order",
+   "ok": true,
+   "detail": "{\"h1\":[\"Climate in Motion\"],\"chapters\":[\"earth\",\"energy\",\"ocean\",\"density\",\"stommel\",\"seaice\",\"icesheet\"],\"stagePos\":\"fixed\"}"
+  },
+  {
+   "gate": "M7",
+   "name": "stage is pinned (fixed) while the story scrolls",
+   "ok": true,
+   "detail": "fixed"
+  },
+  {
+   "gate": "M7",
+   "name": "mouse wheel over the 3D stage scrolls the story into later chapters",
+   "ok": true,
+   "detail": "earth,energy,ocean"
+  },
+  {
+   "gate": "M7",
+   "name": "earth beats visited in order while scrolling",
+   "ok": true,
+   "detail": "_open,anomaly,_predict,time,arctic,gaps,_free"
+  },
+  {
+   "gate": "M7",
+   "name": "every story beat shows one sentence",
+   "ok": true,
+   "detail": "40"
+  },
+  {
+   "gate": "M7",
+   "name": "one-sentence rule holds with the unit-tested counter",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "camera glides (eased, in-between frame) to the new beat",
+   "ok": true,
+   "detail": "0.93 / 2.27"
+  },
+  {
+   "gate": "M7",
+   "name": "arctic beat looks from high northern latitude",
+   "ok": true,
+   "detail": "1.45,3.38,-0.39"
+  },
+  {
+   "gate": "M7",
+   "name": "arctic beat focuses the \"Arctic ΔT\" chain node",
+   "ok": true,
+   "detail": "{\"values\":[\"2025\",\"+1.20 K\",\"+2.91 K\",\"×2.4\"],\"lit\":[],\"focus\":2}"
+  },
+  {
+   "gate": "M7",
+   "name": "in-world label: Leipzig shows the live data value",
+   "ok": true,
+   "detail": "Leipzig +2.22 K"
+  },
+  {
+   "gate": "M7",
+   "name": "beat spotlights exactly its control (year slider)",
+   "ok": true,
+   "detail": "e-slider"
+  },
+  {
+   "gate": "M7",
+   "name": "chain: changing the year lights the downstream links",
+   "ok": true,
+   "detail": "{\"values\":[\"1930\",\"−0.14 K\",\"+0.51 K\",\"n/a\"],\"lit\":[0,1,2],\"focus\":1}"
+  },
+  {
+   "gate": "M7",
+   "name": "live plot: current-state dot moves with the state",
+   "ok": true,
+   "detail": "350,41.81 → 142.9655172413793,110.66"
+  },
+  {
+   "gate": "M7",
+   "name": "chain: links go dark again when nothing changes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "energy \"double\" beat sets 560 ppm and the model runs in time",
+   "ok": true,
+   "detail": "{\"co2\":560,\"playing\":true}"
+  },
+  {
+   "gate": "M7",
+   "name": "chain: warming evolves, so ΔR→ΔT links stay lit while it changes",
+   "ok": true,
+   "detail": "[2,3]"
+  },
+  {
+   "gate": "M7",
+   "name": "time indicator visible while the model runs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "in-world label: net imbalance label tracks ΔR",
+   "ok": true,
+   "detail": "gaining 0.46 W m⁻² vs 0.43"
+  },
+  {
+   "gate": "M7",
+   "name": "disc→sphere morph evolves continuously (no jump)",
+   "ok": true,
+   "detail": "0.99 → 0.99"
+  },
+  {
+   "gate": "M7",
+   "name": "Why? drawer opens with a short mechanism",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "Equation drawer shows maths and the lecture slide",
+   "ok": true,
+   "detail": "EquationS₀/4 = 340 W m⁻²  ·  (1 − α) S₀/4 = 238 W m⁻², α = 0.3Lecture: 01 Basics, slides 31–33 (S₀/4, absorbed solar rad"
+  },
+  {
+   "gate": "M7",
+   "name": "every Equation drawer cites a lecture slide",
+   "ok": true,
+   "detail": "30"
+  },
+  {
+   "gate": "M7",
+   "name": "ocean transport beat looks down from above",
+   "ok": true,
+   "detail": "0.6,12.5,2.6"
+  },
+  {
+   "gate": "M7",
+   "name": "free-play beat unlocks every control (no spotlight dimming)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "keyboard J/K step through beats",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "no external requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "reduced motion: beat camera change is instant",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "reduced motion: card transitions disabled",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "reduced motion: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "no-WebGL: beats still switch chapters and drive state",
+   "ok": true,
+   "detail": "[\"560 ppm\",\"+3.71 W m⁻²\",\"+3.71 W m⁻²\",\"+0.00 K\",\"234.3 W m⁻²\"]"
+  },
+  {
+   "gate": "M7",
+   "name": "no-WebGL: 2D diagram visible with notice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "no-WebGL: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M7",
+   "name": "mobile: active card sits fully below the pinned stage",
+   "ok": true,
+   "detail": "{\"stageBottom\":554.390625,\"cardTop\":626.6875,\"cardBottom\":772,\"h\":844,\"ov\":0}"
+  },
+  {
+   "gate": "M7",
+   "name": "mobile: no horizontal overflow",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M7",
+   "name": "mobile: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "density chapter exists as chapter 4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "surface parcel with surface water properties is neutral at the surface",
+   "ok": true,
+   "detail": "{\"T\":18,\"S\":35.2,\"z\":0,\"rho\":1025.78814,\"rhoWater\":1025.78814,\"drho\":0,\"neutral\":0,\"state\":\"at rest\",\"w\":0,\"camKey\":\"column\",\"parcelY\":2.8,\"labelOK\":true}"
+  },
+  {
+   "gate": "M8",
+   "name": "sign: warmer → lighter (∂ρ/∂T < 0)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "sign: saltier → denser (∂ρ/∂S > 0)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "sign: deeper → denser in situ (∂ρ/∂p > 0)",
+   "ok": true,
+   "detail": "1036.0845707282201 vs 1031.54228536411"
+  },
+  {
+   "gate": "M8",
+   "name": "pressure cancels: UI Δρ equals σ_parcel − σ_water(z) (no pressure term)",
+   "ok": true,
+   "detail": "-1.138508161245909 vs -1.138508161245909 at z 2000"
+  },
+  {
+   "gate": "M8",
+   "name": "range: ρ(-2 °C, 40, 3000 m) = 1046.7 inside 1000–1050",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "range: ρ(30 °C, 30, 0 m) = 1019.6 inside 1000–1050",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "range: ρ(-2 °C, 30, 3000 m) = 1038.7 inside 1000–1050",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "range: ρ(30 °C, 40, 0 m) = 1027.6 inside 1000–1050",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "cooled parcel sinks continuously (several intermediate depths, monotonic)",
+   "ok": true,
+   "detail": "25 → 104 → 167 → 262 → 346 → 408"
+  },
+  {
+   "gate": "M8",
+   "name": "parcel comes to rest at its neutral depth (≈ 2350 m for 4 °C)",
+   "ok": true,
+   "detail": "2260.1 / 2260.6"
+  },
+  {
+   "gate": "M8",
+   "name": "Δρ ≈ 0 at the neutral depth",
+   "ok": true,
+   "detail": "0.00007919498943920189"
+  },
+  {
+   "gate": "M8",
+   "name": "3D parcel sits at its model depth",
+   "ok": true,
+   "detail": "-1.4188488317867867"
+  },
+  {
+   "gate": "M8",
+   "name": "in-world label shows the live neutral depth",
+   "ok": true,
+   "detail": "neutral depth 2261 m"
+  },
+  {
+   "gate": "M8",
+   "name": "in-world parcel label shows its live density",
+   "ok": true,
+   "detail": "ρ 1038.46 · 4.0 °C · 35.2 g/kg"
+  },
+  {
+   "gate": "M8",
+   "name": "a parcel below its neutral depth rises",
+   "ok": true,
+   "detail": "rising 2920.9529241550044"
+  },
+  {
+   "gate": "M8",
+   "name": "cool beat lowers T continuously (in-between value, no jump)",
+   "ok": true,
+   "detail": "17.1 → 13.950900000000008"
+  },
+  {
+   "gate": "M8",
+   "name": "chain lights while the parcel changes",
+   "ok": true,
+   "detail": "{\"values\":[\"14.0 °C · 35.2 · 93 m\",\"1026.91 kg m⁻³\",\"+0.41 kg m⁻³\",\"sinking\",\"252 m\"],\"lit\":[0,1,2,3],\"focus\":0}"
+  },
+  {
+   "gate": "M8",
+   "name": "cool beat spotlights the temperature slider",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "profile plot dot follows the sinking parcel",
+   "ok": true,
+   "detail": "53.84138212269105 → 64.32471545602439"
+  },
+  {
+   "gate": "M8",
+   "name": "pressure beat equation cites 03 Ocean slide 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "depth slider spotlighted on the pressure beat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "text view lists densities and neutral depth with units",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "no external requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "no-WebGL: SVG column with live parcel depth and neutral depth",
+   "ok": true,
+   "detail": "Side view of the water column: parcel at 178 metres, density 1027.83 kilograms per cubic metre, sinking; neutral depth 518 metres."
+  },
+  {
+   "gate": "M8",
+   "name": "no-WebGL: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "mobile: no horizontal overflow",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M8",
+   "name": "mobile: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "Stommel chapter exists as chapter 5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "starts in the present-day thermal mode (q > 0, sinking in the polar box)",
+   "ok": true,
+   "detail": "{\"q\":15.969120851222472,\"sink\":\"polar\"}"
+  },
+  {
+   "gate": "M9",
+   "name": "model time runs (time indicator advances)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "integrated state matches the analytic thermal steady state (x and q)",
+   "ok": true,
+   "detail": "x 0.11270 vs 0.11270"
+  },
+  {
+   "gate": "M9",
+   "name": "beyond the tipping point the overturning reverses (q < 0, sinking in the tropics)",
+   "ok": true,
+   "detail": "-4.348544805671808"
+  },
+  {
+   "gate": "M9",
+   "name": "hysteresis: back at E = 0.1 the loop stays reversed, on the analytic saline branch",
+   "ok": true,
+   "detail": "x 1.09161 vs 1.09161"
+  },
+  {
+   "gate": "M9",
+   "name": "hysteresis: only below zero fresh water does the thermal loop recover (q > 0)",
+   "ok": true,
+   "detail": "18.856350211118226"
+  },
+  {
+   "gate": "M9",
+   "name": "salt conserved through the whole loop (S₁ + S₂ constant)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M9",
+   "name": "temperature only: q > 0, particles move poleward at the surface",
+   "ok": true,
+   "detail": "17.997465145754116 2.9103035702361097 → 3.4469235702361103"
+  },
+  {
+   "gate": "M9",
+   "name": "salt only: the loop runs backwards (q < 0) and the particles reverse",
+   "ok": true,
+   "detail": "-5.690361406718322 6.200305488770541 → 6.023252083387541"
+  },
+  {
+   "gate": "M9",
+   "name": "in-world q label shows the live reversed flow",
+   "ok": true,
+   "detail": "q −5.7 Sv ← reversed"
+  },
+  {
+   "gate": "M9",
+   "name": "fresh-water beat ramps H continuously toward its goal",
+   "ok": true,
+   "detail": "0.245 → 0.337 (goal 0.440)"
+  },
+  {
+   "gate": "M9",
+   "name": "chain lights downstream of the fresh-water node",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "fresh-water slider spotlighted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "bifurcation plot shows the bistable band and the dashed unstable branch",
+   "ok": true,
+   "detail": "{\"band\":true,\"dashed\":true,\"cx\":\"188.800808152817\"}"
+  },
+  {
+   "gate": "M9",
+   "name": "plot dot moves as the fresh water ramps",
+   "ok": true,
+   "detail": "188.800808152817 → 213.96869322871086"
+  },
+  {
+   "gate": "M9",
+   "name": "tipping Equation cites 03 Ocean slide 7",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "labels readable at beat \"boxes\" (no overlap with plot, chain or story card)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "labels readable at beat \"thermal\" (no overlap with plot, chain or story card)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "labels readable at beat \"saline\" (no overlap with plot, chain or story card)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "labels readable at beat \"fresh\" (no overlap with plot, chain or story card)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "labels readable at beat \"tip\" (no overlap with plot, chain or story card)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "text view reports q, salt total and forcing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "no external requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "no-WebGL: SVG boxes with live temperatures, salinities and q",
+   "ok": true,
+   "detail": "Two boxes: tropics 25.0 degrees, salinity 35.24; polar sea 5.0 degrees, salinity 34.76. Overturning 16.0 sverdrup, poleward at the surface, sinking in the polar box."
+  },
+  {
+   "gate": "M9",
+   "name": "no-WebGL: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "mobile: no horizontal overflow",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M9",
+   "name": "mobile: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M10",
+   "name": "sea-ice chapter exists as chapter 6",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M10",
+   "name": "model time runs (day counter advances and is visible)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M10",
+   "name": "no growth when T_a = -1.8 °C ≥ T_f (h stays 0.8 m)",
+   "ok": true,
+   "detail": "0.8"
+  },
+  {
+   "gate": "M10",
+   "name": "no growth when T_a = -1 °C ≥ T_f (h stays 0.8 m)",
+   "ok": true,
+   "detail": "0.8"
+  },
+  {
+   "gate": "M10",
+   "name": "no growth when T_a = 0 °C ≥ T_f (h stays 0.8 m)",
+   "ok": true,
+   "detail": "0.8"
+  },
+  {
+   "gate": "M10",
+   "name": "integrated thickness follows Stefan’s law h² − h₀² ∝ freezing-degree days",
+   "ok": true,
+   "detail": "1.4365 vs 1.4365 m"
+  },
+  {
+   "gate": "M10",
+   "name": "freezing-degree days shown equal (T_f − T_a) × days",
+   "ok": true,
+   "detail": "1820"
+  },
+  {
+   "gate": "M10",
+   "name": "thinner ice grows faster (0.5 m grows 4× faster than 2 m)",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "gate": "M10",
+   "name": "colder air grows ice faster",
+   "ok": true,
+   "detail": "1.8414642906117972e-7 vs 5.354612476247069e-8"
+  },
+  {
+   "gate": "M10",
+   "name": "3D floe thickness follows h",
+   "ok": true,
+   "detail": "1.6 vs 1.6"
+  },
+  {
+   "gate": "M10",
+   "name": "in-world thickness label shows the live value",
+   "ok": true,
+   "detail": "Ice 1.60 m thick"
+  },
+  {
+   "gate": "M10",
+   "name": "melt season: above 0 °C the ice thins (1.5 m − 3 K × 10 d × melt factor)",
+   "ok": true,
+   "detail": "1.2"
+  },
+  {
+   "gate": "M10",
+   "name": "Northern Hemisphere: drift deflected to the right of the wind",
+   "ok": true,
+   "detail": "-31.0334330664158"
+  },
+  {
+   "gate": "M10",
+   "name": "drift speed is ≈ 1–3 % of the wind speed",
+   "ok": true,
+   "detail": "0.160821703829344"
+  },
+  {
+   "gate": "M10",
+   "name": "in-world drift label shows “right of wind” with the live angle",
+   "ok": true,
+   "detail": "Air -5.0 °C | drift 0.16 m/s · 31° right of wind vs -31.193513885005395"
+  },
+  {
+   "gate": "M10",
+   "name": "wind control spotlighted at the drift beat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M10",
+   "name": "Southern Hemisphere: same wind, drift deflected to the left by the mirror angle",
+   "ok": true,
+   "detail": "31.246672984540965 vs −(-31.246672984540965)"
+  },
+  {
+   "gate": "M10",
+   "name": "air-temperature slider spotlighted at the freeze beat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M10",
+   "name": "growth plot dot moves as model time runs",
+   "ok": true,
+   "detail": "53.66152000000028 → 40.32000000000009"
+  },
+  {
+   "gate": "M10",
+   "name": "growth plot shows the √t (Stefan) curve",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M10",
+   "name": "chain lights from air temperature when T_a changes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M10",
+   "name": "growth Equation cites 05 Cryosphere slide 3",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M10",
+   "name": "labels readable at beat \"freeze\" (no overlap with plot, chain, story card or dock)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M10",
+   "name": "labels readable at beat \"thick\" (no overlap with plot, chain, story card or dock)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M10",
+   "name": "labels readable at beat \"melt\" (no overlap with plot, chain, story card or dock)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M10",
+   "name": "labels readable at beat \"drift\" (no overlap with plot, chain, story card or dock)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M10",
+   "name": "labels readable at beat \"south\" (no overlap with plot, chain, story card or dock)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M10",
+   "name": "text view reports thickness, growth rate and drift angle",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M10",
+   "name": "no external requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M10",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M10",
+   "name": "no-WebGL: SVG floe with live thickness and drift angle",
+   "ok": true,
+   "detail": "Sea ice floe 0.35 m thick in -10.0 degree air, growing 1.31 cm per day. Wind 10 m/s; the ice drifts 0.17 m/s, 23 degrees right of the wind (Northern Hemisphere)."
+  },
+  {
+   "gate": "M10",
+   "name": "no-WebGL: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M10",
+   "name": "mobile: no horizontal overflow",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M10",
+   "name": "mobile: controls do not overlap each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M10",
+   "name": "mobile: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "ice-sheet chapter exists as chapter 7",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "model time runs (year counter advances and is visible)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "balanced sheet (snowfall = melt + calving): no mass change, no sea-level change",
+   "ok": true,
+   "detail": "0 Gt, 0 mm"
+  },
+  {
+   "gate": "M11",
+   "name": "melt > snowfall − calving: sheet loses 250 Gt/yr × 10 yr and the sea rises by 2500 Gt × SLE",
+   "ok": true,
+   "detail": "-2500 Gt, 7.001915969674176 mm"
+  },
+  {
+   "gate": "M11",
+   "name": "snowfall > melt + calving: sheet gains mass and the sea falls",
+   "ok": true,
+   "detail": "3000 Gt, -8.402299163609012 mm"
+  },
+  {
+   "gate": "M11",
+   "name": "1000 Gt of land ice lost → sea level +2.80 mm (slide 13: Δh = Δm/(ρ_w A_o))",
+   "ok": true,
+   "detail": "2.8007663878696705"
+  },
+  {
+   "gate": "M11",
+   "name": "sea-level readout shows +2.80 mm",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "floating shelf melts completely in model time",
+   "ok": true,
+   "detail": "0 left of 1000"
+  },
+  {
+   "gate": "M11",
+   "name": "floating shelf melt adds only the fresh-vs-salt difference (< 3 % of the same mass on land)",
+   "ok": true,
+   "detail": "0.0736326119498355 vs 2.8007663878696705 mm"
+  },
+  {
+   "gate": "M11",
+   "name": "ocean heat uptake 10²² J/yr × 10 yr → thermosteric rise ε ΔH (04 slide 5)",
+   "ok": true,
+   "detail": "11.414319312747178 mm"
+  },
+  {
+   "gate": "M11",
+   "name": "total sea level = ice sheet + floating shelf + thermal expansion",
+   "ok": true,
+   "detail": "[15.689101506501519,4.201149581804506,0.0736326119498355,11.414319312747178]"
+  },
+  {
+   "gate": "M11",
+   "name": "3D sea-level gauge follows the computed total",
+   "ok": true,
+   "detail": "15.689101506501519 vs 15.689101506501519"
+  },
+  {
+   "gate": "M11",
+   "name": "in-world labels show live snowfall and sea level",
+   "ok": true,
+   "detail": "Snowfall +600 Gt/yr | Melt −450 Gt/yr | calving −300 Gt/yr | floating shelf melt +0.07 mm · same on land 2.80 mm | Sea level +15.7 mm | ocean heat 1.0×10²² J/yr | equilibrium line | ice mass change −1500 Gt"
+  },
+  {
+   "gate": "M11",
+   "name": "melt slider spotlighted at the melt beat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "sea-level plot dot moves as model time runs",
+   "ok": true,
+   "detail": "45.06 → 64.80842000000003"
+  },
+  {
+   "gate": "M11",
+   "name": "plot is about sea level",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "chain lights from melt when melt changes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "melt Equation cites 05 Cryosphere slide 13",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "shelf control spotlighted at the float beat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "budget beat shows the lecture budget: 3.2 mm/yr with a 1.9 mm/yr thermosteric remainder",
+   "ok": true,
+   "detail": "Snowfall +600 Gt/yr | Melt −300 Gt/yr | calving −300 Gt/yr | floating shelf melt +0.07 mm · same on land 2.80 mm | Sea level +8.6 mm | ocean heat 0.0×10²² J/yr | equilibrium line | ice mass change −3031 Gt Sea-level rise since the 1990s, mm/yr lecture\n        \n        Greenland 0.4 mm/yrAntarctica 0"
+  },
+  {
+   "gate": "M11",
+   "name": "expansion Equation cites 04 Ocean thermodynamics slide 5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "labels readable at beat \"balance\" (no overlap with plot, chain, story card, dock or each other)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "labels readable at beat \"melt\" (no overlap with plot, chain, story card, dock or each other)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "labels readable at beat \"float\" (no overlap with plot, chain, story card, dock or each other)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "labels readable at beat \"expand\" (no overlap with plot, chain, story card, dock or each other)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "labels readable at beat \"budget\" (no overlap with plot, chain, story card, dock or each other)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "text view reports mass balance, sea level and thermal expansion",
+   "ok": true,
+   "detail": "Chapter 7 in words and numbersToy model. Snow builds the ice sheet; melt and calving remove ice. Ice lost from land adds water to the ocean: 1000 Gt raise the sea about 2.8 mm. Floating ice is already"
+  },
+  {
+   "gate": "M11",
+   "name": "no external requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "no-WebGL: SVG ice sheet with live mass balance and sea level",
+   "ok": true,
+   "detail": "Ice sheet cross-section: snowfall 600 Gt per year, melt 413, calving 300, mass balance -113 Gt per year. Sea level +0.12 mm since the start (ice sheet 0.12, floating shelf 0.000, thermal expansion 0.00 mm)."
+  },
+  {
+   "gate": "M11",
+   "name": "no-WebGL: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "mobile: no horizontal overflow",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "mobile: controls do not overlap each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M11",
+   "name": "mobile: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "scenes registered in story order Earth → Energy → Ocean → Density → Stommel → Sea ice → Ice sheet",
+   "ok": true,
+   "detail": "[\"earth\",\"energy\",\"ocean\",\"density\",\"stommel\",\"seaice\",\"icesheet\"]"
+  },
+  {
+   "gate": "M12",
+   "name": "chapters appear in the scroll in the same order",
+   "ok": true,
+   "detail": "[\"earth\",\"energy\",\"ocean\",\"density\",\"stommel\",\"seaice\",\"icesheet\"]"
+  },
+  {
+   "gate": "M12",
+   "name": "tabs numbered 1–7 in story order",
+   "ok": true,
+   "detail": "[[\"earth\",\"1\"],[\"energy\",\"2\"],[\"ocean\",\"3\"],[\"density\",\"4\"],[\"stommel\",\"5\"],[\"seaice\",\"6\"],[\"icesheet\",\"7\"]]"
+  },
+  {
+   "gate": "M12",
+   "name": "key 1 opens earth and marks its tab current",
+   "ok": true,
+   "detail": "earth true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 2 opens energy and marks its tab current",
+   "ok": true,
+   "detail": "energy true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 3 opens ocean and marks its tab current",
+   "ok": true,
+   "detail": "ocean true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 4 opens density and marks its tab current",
+   "ok": true,
+   "detail": "density true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 5 opens stommel and marks its tab current",
+   "ok": true,
+   "detail": "stommel true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 6 opens seaice and marks its tab current",
+   "ok": true,
+   "detail": "seaice true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 7 opens icesheet and marks its tab current",
+   "ok": true,
+   "detail": "icesheet true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 8 (no chapter) leaves the current chapter",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no external requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "top bar at 1440 px: tabs and tool buttons on one line, no overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "top bar at 1280 px: tabs and tool buttons on one line, no overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "top bar at 1024 px: tabs and tool buttons on one line, no overlap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone: every tab has a chapter name, not just a number",
+   "ok": true,
+   "detail": "[\"1 Observed warming\",\"2 Energy balance\",\"3 Wind & ocean\",\"4 Seawater density\",\"5 Overturning\",\"6 Sea ice\",\"7 Ice sheet & sea level\"]"
+  },
+  {
+   "gate": "M12",
+   "name": "phone: every tool button has a spoken name (aria-label or visible text)",
+   "ok": true,
+   "detail": "[\"Text view\",\"Reduce motion\",\"Reset chapter\",\"?\\nHelp\"]"
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL earth: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL earth: 2D figure not covered by plot, chain, dock or notice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL energy: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL energy: 2D figure not covered by plot, chain, dock or notice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL ocean: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL ocean: 2D figure not covered by plot, chain, dock or notice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL density: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL density: 2D figure not covered by plot, chain, dock or notice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL stommel: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL stommel: 2D figure not covered by plot, chain, dock or notice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL seaice: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL seaice: 2D figure not covered by plot, chain, dock or notice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL icesheet: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL icesheet: 2D figure not covered by plot, chain, dock or notice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone earth: every chain node fully on screen, text inside its node",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone earth: control dock shows all controls without inner scrolling",
+   "ok": true,
+   "detail": "{\"sh\":184,\"ch\":184}"
+  },
+  {
+   "gate": "M12",
+   "name": "phone earth: dock controls do not overlap or stick out",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone earth/_open: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone earth/anomaly: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone earth/time: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone earth/arctic: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone earth/gaps: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone earth/anomaly: spotlighted control #e-slider visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone earth/time: spotlighted control #e-play visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone energy: every chain node fully on screen, text inside its node",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone energy: control dock shows all controls without inner scrolling",
+   "ok": true,
+   "detail": "{\"sh\":210,\"ch\":210}"
+  },
+  {
+   "gate": "M12",
+   "name": "phone energy: dock controls do not overlap or stick out",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone energy/_open: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone energy/disc: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone energy/double: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone energy/delay: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone energy/balance: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone energy/aerosol: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone energy/disc: spotlighted control #g-spread visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone energy/double: spotlighted control #g-co2 visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone energy/delay: spotlighted control #g-play visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone energy/aerosol: spotlighted control #g-aer visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone ocean: every chain node fully on screen, text inside its node",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone ocean: control dock shows all controls without inner scrolling",
+   "ok": true,
+   "detail": "{\"sh\":206,\"ch\":206}"
+  },
+  {
+   "gate": "M12",
+   "name": "phone ocean: dock controls do not overlap or stick out",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone ocean/_open: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone ocean/wind: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone ocean/spiral: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone ocean/transport: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone ocean/south: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone ocean/wind: spotlighted control #o-speed visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone ocean/south: spotlighted control #o-lat visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone density: every chain node fully on screen, text inside its node",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone density: control dock shows all controls without inner scrolling",
+   "ok": true,
+   "detail": "{\"sh\":227,\"ch\":227}"
+  },
+  {
+   "gate": "M12",
+   "name": "phone density: dock controls do not overlap or stick out",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone density/_open: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone density/parcel: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone density/cool: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone density/salt: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone density/pressure: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone density/neutral: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone density/parcel: spotlighted control #d-T visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone density/cool: spotlighted control #d-T visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone density/salt: spotlighted control #d-S visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone density/pressure: spotlighted control #d-z visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone stommel: every chain node fully on screen, text inside its node",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone stommel: control dock shows all controls without inner scrolling",
+   "ok": true,
+   "detail": "{\"sh\":191,\"ch\":191}"
+  },
+  {
+   "gate": "M12",
+   "name": "phone stommel: dock controls do not overlap or stick out",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone stommel/_open: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone stommel/boxes: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone stommel/thermal: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone stommel/saline: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone stommel/fresh: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone stommel/tip: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone stommel/thermal: spotlighted control #st-dT visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone stommel/fresh: spotlighted control #st-H visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone stommel/tip: spotlighted control #st-H visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone seaice: every chain node fully on screen, text inside its node",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone seaice: control dock shows all controls without inner scrolling",
+   "ok": true,
+   "detail": "{\"sh\":193,\"ch\":193}"
+  },
+  {
+   "gate": "M12",
+   "name": "phone seaice: dock controls do not overlap or stick out",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone seaice/_open: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone seaice/freeze: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone seaice/thick: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone seaice/melt: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone seaice/drift: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone seaice/south: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone seaice/freeze: spotlighted control #si-Ta visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone seaice/melt: spotlighted control #si-Ta visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone seaice/drift: spotlighted control #si-wind visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone seaice/south: spotlighted control #si-hemi visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone icesheet: every chain node fully on screen, text inside its node",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone icesheet: control dock shows all controls without inner scrolling",
+   "ok": true,
+   "detail": "{\"sh\":188,\"ch\":188}"
+  },
+  {
+   "gate": "M12",
+   "name": "phone icesheet: dock controls do not overlap or stick out",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone icesheet/_open: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone icesheet/balance: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone icesheet/melt: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone icesheet/float: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone icesheet/expand: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone icesheet/budget: in-world labels clear of chain, dock and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "phone icesheet/balance: spotlighted control #is-acc visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone icesheet/melt: spotlighted control #is-melt visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone icesheet/float: spotlighted control #is-shelf visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone icesheet/expand: spotlighted control #is-heat visible inside the dock",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "gate": "M12",
+   "name": "phone ice sheet (wide view): ice divide (summit) on screen, not cropped",
+   "ok": true,
+   "detail": "{\"x\":76.9904714926349,\"y\":213.58568978252347,\"onStage\":true}"
+  },
+  {
+   "gate": "M12",
+   "name": "phone: no errors",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

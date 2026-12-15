@@ -1,0 +1,204 @@
+{
+ "when": "2026-12-15T14:00:00.185Z",
+ "dist_bytes": 1711935,
+ "chromium": "/home/rabby/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+ "gates": [
+  "M12"
+ ],
+ "passed": 21,
+ "failed": 11,
+ "results": [
+  {
+   "gate": "M12",
+   "name": "scenes registered in story order Earth → Energy → Ocean → Density → Stommel → Sea ice → Ice sheet",
+   "ok": true,
+   "detail": "[\"earth\",\"energy\",\"ocean\",\"density\",\"stommel\",\"seaice\",\"icesheet\"]"
+  },
+  {
+   "gate": "M12",
+   "name": "chapters appear in the scroll in the same order",
+   "ok": true,
+   "detail": "[\"earth\",\"energy\",\"ocean\",\"density\",\"stommel\",\"seaice\",\"icesheet\"]"
+  },
+  {
+   "gate": "M12",
+   "name": "tabs numbered 1–7 in story order",
+   "ok": true,
+   "detail": "[[\"earth\",\"1\"],[\"energy\",\"2\"],[\"ocean\",\"3\"],[\"density\",\"4\"],[\"stommel\",\"5\"],[\"seaice\",\"6\"],[\"icesheet\",\"7\"]]"
+  },
+  {
+   "gate": "M12",
+   "name": "key 1 opens earth and marks its tab current",
+   "ok": true,
+   "detail": "earth true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 2 opens energy and marks its tab current",
+   "ok": true,
+   "detail": "energy true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 3 opens ocean and marks its tab current",
+   "ok": true,
+   "detail": "ocean true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 4 opens density and marks its tab current",
+   "ok": true,
+   "detail": "density true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 5 opens stommel and marks its tab current",
+   "ok": true,
+   "detail": "stommel true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 6 opens seaice and marks its tab current",
+   "ok": true,
+   "detail": "seaice true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 7 opens icesheet and marks its tab current",
+   "ok": true,
+   "detail": "icesheet true"
+  },
+  {
+   "gate": "M12",
+   "name": "key 8 (no chapter) leaves the current chapter",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no external requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "top bar at 1440 px: tabs and tool buttons on one line, no overlap",
+   "ok": false,
+   "detail": "btn-text wraps (53 px); btn-motion wraps (53 px); btn-reset wraps (53 px); btn-help wraps (53 px)"
+  },
+  {
+   "gate": "M12",
+   "name": "top bar at 1280 px: tabs and tool buttons on one line, no overlap",
+   "ok": false,
+   "detail": "btn-text wraps (53 px); btn-motion wraps (53 px); btn-reset wraps (53 px); btn-help wraps (53 px); 7Ice sheet & × ☰Text view; 7Ice sheet & × ◐Reduce moti"
+  },
+  {
+   "gate": "M12",
+   "name": "top bar at 1024 px: tabs and tool buttons on one line, no overlap",
+   "ok": false,
+   "detail": "tab-icesheet off-screen; btn-text wraps (53 px); btn-motion wraps (53 px); btn-reset wraps (53 px); btn-help wraps (53 px); 5Overturning × ☰Text view; 5Overturning × ◐Reduce moti; 6Sea ice × ◐Reduce moti; 6Sea ice × ↺Reset; 7Ice sheet & × ↺Reset; 7Ice sheet & × ?Help"
+  },
+  {
+   "gate": "M12",
+   "name": "phone: every tab has a chapter name, not just a number",
+   "ok": false,
+   "detail": "[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\"]"
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL earth: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL earth: 2D figure not covered by plot, chain, dock or notice",
+   "ok": false,
+   "detail": "#plot"
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL energy: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL energy: 2D figure not covered by plot, chain, dock or notice",
+   "ok": false,
+   "detail": "#plot"
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL ocean: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL ocean: 2D figure not covered by plot, chain, dock or notice",
+   "ok": false,
+   "detail": "#plot"
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL density: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL density: 2D figure not covered by plot, chain, dock or notice",
+   "ok": false,
+   "detail": "#plot"
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL stommel: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL stommel: 2D figure not covered by plot, chain, dock or notice",
+   "ok": false,
+   "detail": "#plot"
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL seaice: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL seaice: 2D figure not covered by plot, chain, dock or notice",
+   "ok": false,
+   "detail": "#plot"
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL icesheet: fallback notice visible and clear of plot, chain, dock, card",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL icesheet: 2D figure not covered by plot, chain, dock or notice",
+   "ok": false,
+   "detail": "#plot"
+  },
+  {
+   "gate": "M12",
+   "name": "no-WebGL: no errors",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

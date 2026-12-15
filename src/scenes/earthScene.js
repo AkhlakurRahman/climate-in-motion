@@ -8,6 +8,7 @@ import { legendGradient, LIMIT } from '../science/colormap.js';
 import { lonLatToVector, vectorToLonLat } from '../science/projection.js';
 import { drawAnomalyMap, canvasFingerprint } from '../render/mapCanvas.js';
 import { lineChart } from '../render/chart.js';
+import { placeLabels } from '../render/labels.js';
 
 const LEIPZIG = { lon: 12.37, lat: 51.34 };
 const ARCTIC_PIN = { lon: 20, lat: 82 };
@@ -247,15 +248,16 @@ export function createEarthScene(app) {
       const sp = wp.clone().project(three.camera);
       const el = app.renderer.domElement;
       three.label.style.display = facing ? '' : 'none';
-      three.label.style.left = `${(sp.x * 0.5 + 0.5) * el.clientWidth}px`;
-      three.label.style.top = `${(-sp.y * 0.5 + 0.5) * el.clientHeight}px`;
       const ap = lonLatToVector(ARCTIC_PIN.lon, ARCTIC_PIN.lat, 1.0);
       const aw = three.earth.group.localToWorld(new THREE.Vector3(ap.x, ap.y, ap.z));
       const aFacing = aw.clone().normalize().dot(three.camera.position.clone().sub(aw).normalize()) > 0.15;
       const as = aw.clone().project(three.camera);
       three.arcticLabel.style.display = aFacing ? '' : 'none';
-      three.arcticLabel.style.left = `${(as.x * 0.5 + 0.5) * el.clientWidth}px`;
-      three.arcticLabel.style.top = `${(-as.y * 0.5 + 0.5) * el.clientHeight}px`;
+      const W = el.clientWidth, H = el.clientHeight;
+      placeLabels(app.stage3d, [
+        { el: three.label, x: (sp.x * 0.5 + 0.5) * W, y: (-sp.y * 0.5 + 0.5) * H },
+        { el: three.arcticLabel, x: (as.x * 0.5 + 0.5) * W, y: (-as.y * 0.5 + 0.5) * H },
+      ], W);
     },
     resize(w, h) {
       if (!three) return;

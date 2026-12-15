@@ -81,7 +81,8 @@ function boot() {
       const left = wide ? Math.min(460, w * 0.36) : 0;
       const bar = $('controlbar').getBoundingClientRect(), st = $('stage').getBoundingClientRect();
       const bottom = bar.height ? Math.max(0, st.bottom - bar.top) : 0;
-      const top = wide ? 64 : 40;
+      const ch = $('chain').getBoundingClientRect();
+      const top = wide ? 64 : Math.max(40, ch.height ? ch.bottom - st.top + 6 : 40);
       camera.setViewOffset(w, h, -left / 2, (bottom - top) / 2, w, h);
       camera.updateProjectionMatrix();
     },
@@ -127,7 +128,7 @@ function boot() {
   const beats = [...document.querySelectorAll('.beat')];
 
   const tabs = $('tabs');
-  tabs.innerHTML = chapters.map((c) => `<button type="button" class="tab" id="tab-${c.id}" data-id="${c.id}" aria-current="false" style="--tabc:${sceneOf(c.id).color}"><span class="num">${c.num}</span><span class="lbl">${c.label}</span></button>`).join('');
+  tabs.innerHTML = chapters.map((c) => `<button type="button" class="tab" id="tab-${c.id}" data-id="${c.id}" aria-current="false" aria-label="${c.num} ${c.label}" title="${c.label} (${c.num})" style="--tabc:${sceneOf(c.id).color}"><span class="num">${c.num}</span><span class="lbl">${c.label}</span></button>`).join('');
   tabs.addEventListener('click', (e) => { const b = e.target.closest('.tab'); if (b) jumpTo(b.dataset.id); });
 
   // ---------------------------------------------------------------- chain
@@ -181,8 +182,8 @@ function boot() {
     if (!app.webgl) { next.fallback2D(stage2d); setNotice('3D graphics (WebGL) are not available in this browser, so a flat 2D view is shown. All numbers and controls still work.'); }
     next.activate();
     if (app.textView) app.refreshText();
+    pollChain(performance.now()); // fill chain values first: on phones its wrapped height sets the camera framing
     resize();
-    pollChain(performance.now());
     app.announce(`Chapter ${chapterOf(next.id).num}: ${chapterOf(next.id).label}`);
   }
 
@@ -195,7 +196,12 @@ function boot() {
     bar.querySelectorAll('.spot').forEach((e) => e.classList.remove('spot'));
     if (beatDef?.spot) {
       const el = bar.querySelector(`#${beatDef.spot}`);
-      (el?.closest('.slider') || el)?.classList.add('spot');
+      const box = el?.closest('.slider') || el;
+      box?.classList.add('spot');
+      if (box && bar.scrollHeight > bar.clientHeight) { // keep the spotlighted control inside a scrolling dock (no scrollIntoView: it would move the page)
+        const r = box.getBoundingClientRect(), q = bar.getBoundingClientRect();
+        if (r.top < q.top || r.bottom > q.bottom) bar.scrollTop += r.top - q.top - 6;
+      }
     }
   }
   function setBeat(el) {

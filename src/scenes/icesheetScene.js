@@ -382,7 +382,8 @@ export function createIceSheetScene(app) {
         <table class="data"><caption>Current state</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Value</th><th scope="col" style="text-align:left">Unit / note</th></tr></thead><tbody>${rows}</tbody></table>`;
     },
     debug: () => ({ acc: s.acc, melt: s.melt, calving: s.calving, heat: s.heat, year: s.year, massGt: s.massGt, balance: balance(), shelfGt: SHELF_GT, shelfLeft: s.shelfLeft, shelfMeltedGt: s.shelfMeltedGt, heatJ: s.heatJ, slIce: slIce(), slShelf: slShelf(), slThermo: slThermo(), total: total(), rate: rate(), mode: s.mode, playing: s.playing,
-      gaugeMm: three ? (three.fill.rotation.x ? -1 : 1) * (three.fill.scale.y <= 1e-4 ? 0 : three.fill.scale.y) / three.units : null }),
+      gaugeMm: three ? (three.fill.rotation.x ? -1 : 1) * (three.fill.scale.y <= 1e-4 ? 0 : three.fill.scale.y) / three.units : null,
+      divideScreen: three ? (() => { const v = new THREE.Vector3(XD, surf(XD), 0).project(three.camera), r = app.renderer.domElement.getBoundingClientRect(); const x = r.left + (v.x + 1) / 2 * r.width, y = r.top + (1 - v.y) / 2 * r.height; return { x, y, onStage: y >= r.top && y <= r.bottom }; })() : null }),
     api: {
       set(o) {
         if (o.reset) resetState();

@@ -28,15 +28,15 @@ button, input, select, summary { font: inherit; color: inherit; }
   background: rgba(4,6,10,.97); border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; font-family: var(--serif); font-size: 18px; letter-spacing: .01em; white-space: nowrap; }
 .brand .logo { width: 26px; height: 26px; color: var(--ink); }
-.tabs { display: flex; gap: 2px; margin: 0 auto; overflow-x: auto; scrollbar-width: none; }
-.tab { border: 0; background: transparent; padding: 6px 10px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 7px; color: var(--faint); font-size: 13px; white-space: nowrap; }
+.tabs { display: flex; gap: 2px; margin: 0 auto; min-width: 0; flex: 0 1 auto; overflow-x: auto; scrollbar-width: none; }
+.tab { border: 0; background: transparent; padding: 6px 10px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 7px; color: var(--faint); font-size: 13px; white-space: nowrap; flex: none; }
 .tab .num { font-family: var(--mono); font-size: 11px; }
 .tab:hover { color: var(--ink); }
 .tab[aria-current="true"] { color: var(--ink); }
 .tab[aria-current="true"] .num { color: var(--tabc, var(--accent)); }
 .tab[aria-current="true"] .lbl { box-shadow: inset 0 -2px 0 var(--tabc, var(--accent)); }
-.tools { display: flex; gap: 4px; }
-.tools button, .btn { border: 1px solid var(--line); background: transparent; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 12.5px; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; min-height: 32px; }
+.tools { display: flex; gap: 4px; flex: none; }
+.tools button, .btn { border: 1px solid var(--line); background: transparent; padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 12.5px; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; min-height: 32px; white-space: nowrap; }
 .tools button:hover, .btn:hover { color: var(--ink); border-color: rgba(239,233,223,.3); }
 .tools button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: transparent; }
 .primary { background: var(--accent); color: #0b0b0b; border: 0; padding: 9px 16px; border-radius: 9px; font-weight: 650; cursor: pointer; }
@@ -53,7 +53,12 @@ button, input, select, summary { font: inherit; color: inherit; }
 .stage-2d { display: grid; place-items: center; padding: 90px 24px 190px calc(var(--col) + 40px); }
 .stage-2d canvas, .stage-2d svg { max-width: 100%; max-height: 100%; border-radius: 12px; }
 .stage-text { z-index: 5; overflow: auto; padding: 24px 28px 200px calc(var(--col) + 40px); background: rgba(4,6,10,.97); }
-.notice { position: absolute; z-index: 6; top: 78px; right: 18px; max-width: 320px; background: var(--card2); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; font-size: 13px; color: var(--muted); }
+.notice { position: absolute; z-index: 6; top: 78px; left: calc(var(--col) + 40px); right: 318px; max-width: 420px; background: var(--card2); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; font-size: 13px; color: var(--muted); }
+body.no-webgl .stage-2d { padding: 150px 318px 190px calc(var(--col) + 40px); }
+
+/* ---------- medium widths: keep the top bar on one line */
+@media (max-width: 1500px) and (min-width: 900px) { .tools button .lbl { display: none; } }
+@media (max-width: 1240px) and (min-width: 900px) { .tab:not([aria-current="true"]) .lbl { display: none; } .brand span { display: none; } }
 
 /* in-world labels */
 .label3d { position: absolute; z-index: 2; pointer-events: none; font: 600 12px/1.25 var(--sans); color: var(--ink); background: rgba(4,6,10,.72); border: 1px solid var(--line); padding: 3px 8px; border-radius: 6px; transform: translate(-50%, -140%); white-space: nowrap; }
@@ -208,16 +213,30 @@ kbd { font-family: var(--mono); font-size: 12px; background: rgba(239,233,223,.1
   .tools button { padding: 6px 9px; }
   .stage { inset: var(--top) 0 auto 0; height: var(--stageh); border-bottom: 1px solid var(--line); z-index: 3; }
   .stage::after { background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,.5)); }
-  .stage-2d { padding: 46px 8px 140px; }
+  .stage-2d, body.no-webgl .stage-2d { padding: 46px 8px 140px; }
   .stage-text { padding: 16px 14px 40px; }
-  .chain { left: 8px; right: 8px; top: 6px; overflow-x: auto; scrollbar-width: none; }
-  .chain .node { padding: 3px 7px; }
-  .chain .node .k { font-size: 9.5px; }
-  .chain .node .v { font-size: 11.5px; }
+  .chain { left: 8px; right: 8px; top: 6px; flex-wrap: wrap; row-gap: 4px; }
+  .chain .node { padding: 2px 6px; flex: none; }
+  .chain .node .k { font-size: 9px; letter-spacing: .03em; }
+  .chain .node .v { font-size: 11px; }
+  .chain .link { flex: 0 0 10px; min-width: 10px; max-width: 10px; }
   .plot { display: none; }
-  .controlbar { left: 6px; right: 6px; bottom: 6px; padding: 8px 10px; max-height: 42%; overflow-y: auto; gap: 6px; }
+  .controlbar { left: 6px; right: 6px; bottom: 6px; padding: 6px 9px; max-height: 46%; overflow-y: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
+  .controlbar .row { display: contents; }
+  .controlbar .readouts, .controlbar .legend { flex: 1 1 100%; }
+  .controlbar .ticks { display: none; }
+  .controlbar .readouts { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .controlbar .chip { flex: none; padding: 2px 7px; }
+  .controlbar .pill-row { margin: 0; }
+  .controlbar .choice { min-height: 30px; padding: 4px 10px; }
+  .play { width: 34px; height: 34px; font-size: 13px; }
+  .yearbox { min-width: 60px; }
+  .yearbox .y { font-size: 20px; }
+  .slider label { min-height: 18px; font-size: 11.5px; }
+  input[type=range] { height: 22px; }
   .controlbar.guided .slider:not(.spot), .controlbar.guided .legend, .controlbar.guided .readouts { opacity: 1; }
-  .slider { min-width: 150px; }
+  .slider { min-width: 150px; grid-template-columns: minmax(0, 1fr); }
+  .slider label b { white-space: normal; overflow-wrap: anywhere; text-align: right; }
   .legend { min-width: 0; flex: 1 1 100%; }
   .label3d.small { display: none !important; }
   .notice { top: auto; bottom: 46%; left: 8px; right: 8px; max-width: none; }
