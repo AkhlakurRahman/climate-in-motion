@@ -1,11 +1,11 @@
 {
- "when": "2026-12-15T14:24:20.893Z",
- "dist_bytes": 1714768,
+ "when": "2026-12-15T14:38:11.518Z",
+ "dist_bytes": 1715644,
  "chromium": "/home/rabby/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
  "gates": [
   "M12"
  ],
- "passed": 119,
+ "passed": 143,
  "failed": 0,
  "results": [
   {
@@ -719,6 +719,150 @@
   {
    "gate": "M12",
    "name": "phone: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "landing: intro lists all 7 chapters in story order with their names",
+   "ok": true,
+   "detail": "[[\"#ch-earth\",\"01Observed warming\"],[\"#ch-energy\",\"02Energy balance\"],[\"#ch-ocean\",\"03Wind & ocean\"],[\"#ch-density\",\"04Seawater density\"],[\"#ch-stommel\",\"05Overturning\"],[\"#ch-seaice\",\"06Sea ice\"],[\"#ch-icesheet\",\"07Ice sheet & sea level\"]]"
+  },
+  {
+   "gate": "M12",
+   "name": "landing: intro (h1 + lede) visible on load, no chapter card yet",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "landing: clicking chapter 5 in the index opens the Stommel chapter",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "a11y earth: dock controls named/labelled, canvas described, ids unique",
+   "ok": true,
+   "detail": "A rotating sphere coloured by measured s"
+  },
+  {
+   "gate": "M12",
+   "name": "frame rate earth (SwiftShader software GL) 10.0 fps ≥ 5",
+   "ok": true,
+   "detail": "10"
+  },
+  {
+   "gate": "M12",
+   "name": "a11y energy: dock controls named/labelled, canvas described, ids unique",
+   "ok": true,
+   "detail": "A glowing yellow sphere on the left; it "
+  },
+  {
+   "gate": "M12",
+   "name": "frame rate energy (SwiftShader software GL) 8.0 fps ≥ 5",
+   "ok": true,
+   "detail": "8"
+  },
+  {
+   "gate": "M12",
+   "name": "a11y ocean: dock controls named/labelled, canvas described, ids unique",
+   "ok": true,
+   "detail": "A transparent block of sea water seen fr"
+  },
+  {
+   "gate": "M12",
+   "name": "frame rate ocean (SwiftShader software GL) 18.0 fps ≥ 5",
+   "ok": true,
+   "detail": "18"
+  },
+  {
+   "gate": "M12",
+   "name": "a11y density: dock controls named/labelled, canvas described, ids unique",
+   "ok": true,
+   "detail": "A tall translucent block of ocean, light"
+  },
+  {
+   "gate": "M12",
+   "name": "frame rate density (SwiftShader software GL) 26.7 fps ≥ 5",
+   "ok": true,
+   "detail": "26.666666666666668"
+  },
+  {
+   "gate": "M12",
+   "name": "a11y stommel: dock controls named/labelled, canvas described, ids unique",
+   "ok": true,
+   "detail": "Two glass basins, the warm tropics on th"
+  },
+  {
+   "gate": "M12",
+   "name": "frame rate stommel (SwiftShader software GL) 18.0 fps ≥ 5",
+   "ok": true,
+   "detail": "18"
+  },
+  {
+   "gate": "M12",
+   "name": "a11y seaice: dock controls named/labelled, canvas described, ids unique",
+   "ok": true,
+   "detail": "A white slab of sea ice floating in dark"
+  },
+  {
+   "gate": "M12",
+   "name": "frame rate seaice (SwiftShader software GL) 10.7 fps ≥ 5",
+   "ok": true,
+   "detail": "10.666666666666666"
+  },
+  {
+   "gate": "M12",
+   "name": "a11y icesheet: dock controls named/labelled, canvas described, ids unique",
+   "ok": true,
+   "detail": "A cut-away ice sheet resting on bedrock "
+  },
+  {
+   "gate": "M12",
+   "name": "frame rate icesheet (SwiftShader software GL) 15.3 fps ≥ 5",
+   "ok": true,
+   "detail": "15.333333333333334"
+  },
+  {
+   "gate": "M12",
+   "name": "landing session: no external requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "landing session: no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "reduced motion density/cool: camera jumps instead of gliding",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "reduced motion stommel/thermal: camera jumps instead of gliding",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "reduced motion seaice/drift: camera jumps instead of gliding",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "reduced motion icesheet/melt: camera jumps instead of gliding",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "reduced motion: no errors",
    "ok": true,
    "detail": ""
   }

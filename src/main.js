@@ -14,7 +14,7 @@ import { renderPredict, renderSpeak } from './learning/widgets.js';
 import { CHAPTERS } from './story/chapters.js';
 import { pickActive, createTween, changedFrom, litLinks } from './story/engine.js';
 
-export const VERSION = '0.2.0-dev';
+export const VERSION = '0.2.0';
 const FLY_SECONDS = 1.6;
 
 function hasWebGL() {
@@ -130,6 +130,8 @@ function boot() {
   const tabs = $('tabs');
   tabs.innerHTML = chapters.map((c) => `<button type="button" class="tab" id="tab-${c.id}" data-id="${c.id}" aria-current="false" aria-label="${c.num} ${c.label}" title="${c.label} (${c.num})" style="--tabc:${sceneOf(c.id).color}"><span class="num">${c.num}</span><span class="lbl">${c.label}</span></button>`).join('');
   tabs.addEventListener('click', (e) => { const b = e.target.closest('.tab'); if (b) jumpTo(b.dataset.id); });
+  $('toc').innerHTML = chapters.map((c) => `<li style="--tabc:${sceneOf(c.id).color}"><a href="#ch-${c.id}" data-id="${c.id}"><span class="num">${String(c.num).padStart(2, '0')}</span>${c.label}</a></li>`).join('');
+  $('toc').addEventListener('click', (e) => { const a = e.target.closest('a[data-id]'); if (a) { e.preventDefault(); jumpTo(a.dataset.id); } });
 
   // ---------------------------------------------------------------- chain
   const chainEl = $('chain');

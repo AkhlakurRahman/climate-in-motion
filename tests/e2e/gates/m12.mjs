@@ -59,6 +59,9 @@ export async function gateM12({ open, check, shot }) {
   check(G, 'phone: every tab has a chapter name, not just a number', names.length === 7 && names.every((n) => /[A-Za-z]{3}/.test(n)), JSON.stringify(names));
   const tools = await ph.page.evaluate(() => [...document.querySelectorAll('.topbar .tools button')].map((t) => (t.getAttribute('aria-label') || t.innerText).trim()));
   check(G, 'phone: every tool button has a spoken name (aria-label or visible text)', tools.length === 4 && tools.every((n) => /[A-Za-z]{3}/.test(n)), JSON.stringify(tools));
+  await ph.page.evaluate(() => window.scrollTo(0, 0));
+  await ph.page.waitForTimeout(200);
+  await ph.page.screenshot({ path: 'qa/screenshots/m12-landing-mobile.png', fullPage: false });
   await ph.ctx.close();
 
   // ---- 2. no-WebGL notice must not cover the plot, chain, dock or story card (desktop, every chapter)
@@ -164,6 +167,45 @@ export async function gateM12({ open, check, shot }) {
   await shot(mo.page, 'm12-mobile-icesheet.png');
   check(G, 'phone: no errors', mo.errors.length === 0, mo.errors.join(' | '));
   await mo.ctx.close();
+
+  // ---- 4. landing, per-chapter a11y, frame rate, reduced motion
+  const L = await open({ viewport: { width: 1366, height: 768 } });
+  const toc = await L.page.evaluate(() => [...document.querySelectorAll('#top nav.toc a')].map((a) => [a.getAttribute('href'), a.textContent.trim()]));
+  check(G, 'landing: intro lists all 7 chapters in story order with their names', toc.length === 7 && toc.every(([h], i) => h === `#ch-${['earth', 'energy', 'ocean', 'density', 'stommel', 'seaice', 'icesheet'][i]}`) && toc.every(([, t]) => /[A-Za-z]{3}/.test(t)), JSON.stringify(toc));
+  check(G, 'landing: intro (h1 + lede) visible on load, no chapter card yet', await L.page.locator('#top h1').isVisible() && await L.page.locator('#top .lede').isVisible());
+  await shot(L.page, 'm12-landing.png');
+  if (toc.length === 7) {
+    await L.page.locator('#top nav.toc a').nth(4).click();
+    await L.page.waitForTimeout(300);
+    check(G, 'landing: clicking chapter 5 in the index opens the Stommel chapter', (await L.page.evaluate(() => window.__CIM.scene())) === 'stommel');
+  } else check(G, 'landing: clicking chapter 5 in the index opens the Stommel chapter', false, 'no index');
+  for (const id of ORDER) {
+    await L.page.evaluate((x) => window.__CIM.goBeat(x, '_open'), id);
+    await L.page.waitForTimeout(500);
+    const audit = await L.page.evaluate(() => {
+      const issues = [];
+      document.querySelectorAll('#controlbar button').forEach((b) => { if (!(b.getAttribute('aria-label') || b.textContent).trim()) issues.push('unnamed button'); });
+      document.querySelectorAll('#controlbar input').forEach((i) => { if (!(i.labels?.length || i.getAttribute('aria-label') || i.getAttribute('aria-labelledby'))) issues.push('unlabelled input ' + i.id); });
+      const c = document.querySelector('#stage-3d canvas'); if (!c || (c.getAttribute('aria-label') || '').length < 20) issues.push('canvas description missing');
+      const ids = [...document.querySelectorAll('[id]')].map((e) => e.id); const dup = ids.filter((x, i) => ids.indexOf(x) !== i); if (dup.length) issues.push('duplicate ids ' + dup.slice(0, 4).join(','));
+      return { issues, canvas: c?.getAttribute('aria-label')?.slice(0, 40) };
+    });
+    check(G, `a11y ${id}: dock controls named/labelled, canvas described, ids unique`, audit.issues.length === 0, audit.issues.join('; ') || audit.canvas);
+    const f0 = await L.page.evaluate(() => window.__CIM.frames());
+    await L.page.waitForTimeout(1500);
+    const fps = ((await L.page.evaluate(() => window.__CIM.frames())) - f0) / 1.5;
+    check(G, `frame rate ${id} (SwiftShader software GL) ${fps.toFixed(1)} fps ≥ 5`, fps >= 5, fps);
+  }
+  check(G, 'landing session: no external requests', L.external.length === 0, L.external.join(', '));
+  check(G, 'landing session: no console errors', L.errors.length === 0, L.errors.join(' | '));
+  await L.ctx.close();
+  const rm = await open({ reducedMotion: 'reduce' });
+  for (const [id, beat] of [['density', 'cool'], ['stommel', 'thermal'], ['seaice', 'drift'], ['icesheet', 'melt']]) {
+    await rm.page.evaluate(([x, y]) => window.__CIM.goBeat(x, y), [id, beat]);
+    check(G, `reduced motion ${id}/${beat}: camera jumps instead of gliding`, !(await rm.page.evaluate(() => window.__CIM.flying())));
+  }
+  check(G, 'reduced motion: no errors', rm.errors.length === 0, rm.errors.join(' | '));
+  await rm.ctx.close();
 }
 
 export { overlaps };

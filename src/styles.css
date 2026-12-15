@@ -135,6 +135,10 @@ input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 
 .intro h1 { font: 400 clamp(44px, 5.4vw, 76px)/1 var(--serif); letter-spacing: -.02em; margin: 6px 0 14px; }
 .intro .lede { font: 400 21px/1.4 var(--serif); color: var(--muted); max-width: 26ch; margin: 0; }
 .intro .hint { margin-top: 36px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.toc ol { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px; max-width: 30rem; border-top: 1px solid var(--line); padding-top: 14px; }
+.toc a { display: flex; gap: 10px; align-items: baseline; padding: 5px 0; min-height: 32px; color: var(--muted); text-decoration: none; font-size: 14px; }
+.toc a:hover, .toc a:focus-visible { color: var(--ink); }
+.toc .num { font: 600 11px var(--mono); color: var(--tabc, var(--accent)); }
 .kicker { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .chapter { --acc: var(--accent); }
 .chapter .kicker { color: var(--acc); }

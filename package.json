@@ -1,9 +1,9 @@
 {
   "name": "climate-in-motion",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Offline three-scene teaching demo: observed warming (GISTEMP), radiative balance, Ekman transport.",
+  "description": "Offline scroll story of the climate system in seven chapters: observed warming (GISTEMP), energy balance, Ekman transport, seawater density, Stommel two-box overturning, sea ice growth and drift, ice sheets and sea level.",
   "license": "MIT",
   "scripts": {
     "test": "node --test \"tests/node/*.test.mjs\"",

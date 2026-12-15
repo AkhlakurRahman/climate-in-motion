@@ -1,6 +1,6 @@
 {
- "when": "2026-12-15T14:30:47.109Z",
- "dist_bytes": 1714768,
+ "when": "2026-12-15T14:45:39.557Z",
+ "dist_bytes": 1715640,
  "chromium": "/home/rabby/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
  "gates": [
   "M2",
@@ -14,7 +14,7 @@
   "M11",
   "M12"
  ],
- "passed": 416,
+ "passed": 440,
  "failed": 0,
  "results": [
   {
@@ -177,7 +177,7 @@
    "gate": "M3",
    "name": "zero: 280 ppm, no aerosol → F = 0, ΔR = 0, ΔT = 0",
    "ok": true,
-   "detail": "{\"co2\":280,\"aerosol\":0,\"F\":0,\"T\":0,\"Teq\":0,\"R\":0,\"olr\":237.99999999999997,\"t\":1.7336000000000023,\"since\":1.7336000000000023,\"spread\":0,\"playing\":false,\"morph\":0,\"photon0\":-3.7728233337402344}"
+   "detail": "{\"co2\":280,\"aerosol\":0,\"F\":0,\"T\":0,\"Teq\":0,\"R\":0,\"olr\":237.99999999999997,\"t\":1.732800000000003,\"since\":1.732800000000003,\"spread\":0,\"playing\":false,\"morph\":0,\"photon0\":-3.772989511489868}"
   },
   {
    "gate": "M3",
@@ -273,7 +273,7 @@
    "gate": "M3",
    "name": "live model time advances when playing",
    "ok": true,
-   "detail": "16.000000000000007"
+   "detail": "16.6664"
   },
   {
    "gate": "M3",
@@ -297,7 +297,7 @@
    "gate": "M3",
    "name": "no-WebGL: SVG diagram with live numbers",
    "ok": true,
-   "detail": "Diagram: Sun on the left sends sunlight to Earth's disc; Earth absorbs 238, reflects 102 and emits 236.3 W per square metre; net gain 1.69."
+   "detail": "Diagram: Sun on the left sends sunlight to Earth's disc; Earth absorbs 238, reflects 102 and emits 236.5 W per square metre; net gain 1.49."
   },
   {
    "gate": "M3",
@@ -685,9 +685,9 @@
   },
   {
    "gate": "M5",
-   "name": "render rate (SwiftShader software GL) 9 fps ≥ 5",
+   "name": "render rate (SwiftShader software GL) 10 fps ≥ 5",
    "ok": true,
-   "detail": "9"
+   "detail": "9.5"
   },
   {
    "gate": "M5",
@@ -741,7 +741,7 @@
    "gate": "M5",
    "name": "control: photons move when motion allowed",
    "ok": true,
-   "detail": "-3.5643458366394043 -3.2318458557128906"
+   "detail": "-3.2306323051452637 -2.4271459579467773"
   },
   {
    "gate": "M5",
@@ -795,7 +795,7 @@
    "gate": "M5",
    "name": "bundle: single file 1.64 MB ≤ 3 MB",
    "ok": true,
-   "detail": "1714768"
+   "detail": "1715640"
   },
   {
    "gate": "M5",
@@ -855,7 +855,7 @@
    "gate": "M7",
    "name": "camera glides (eased, in-between frame) to the new beat",
    "ok": true,
-   "detail": "0.93 / 2.27"
+   "detail": "0.57 / 2.63"
   },
   {
    "gate": "M7",
@@ -921,13 +921,13 @@
    "gate": "M7",
    "name": "in-world label: net imbalance label tracks ΔR",
    "ok": true,
-   "detail": "gaining 0.46 W m⁻² vs 0.43"
+   "detail": "gaining 0.45 W m⁻² vs 0.42"
   },
   {
    "gate": "M7",
    "name": "disc→sphere morph evolves continuously (no jump)",
    "ok": true,
-   "detail": "0.99 → 0.99"
+   "detail": "1.00 → 1.00"
   },
   {
    "gate": "M7",
@@ -1017,7 +1017,7 @@
    "gate": "M7",
    "name": "mobile: active card sits fully below the pinned stage",
    "ok": true,
-   "detail": "{\"stageBottom\":554.390625,\"cardTop\":626.6875,\"cardBottom\":772,\"h\":844,\"ov\":0}"
+   "detail": "{\"stageBottom\":554.390625,\"cardTop\":626.0625,\"cardBottom\":771.375,\"h\":844,\"ov\":0}"
   },
   {
    "gate": "M7",
@@ -1095,7 +1095,7 @@
    "gate": "M8",
    "name": "cooled parcel sinks continuously (several intermediate depths, monotonic)",
    "ok": true,
-   "detail": "25 → 104 → 167 → 262 → 346 → 408"
+   "detail": "25 → 100 → 167 → 242 → 325 → 433"
   },
   {
    "gate": "M8",
@@ -1107,13 +1107,13 @@
    "gate": "M8",
    "name": "Δρ ≈ 0 at the neutral depth",
    "ok": true,
-   "detail": "0.00007919498943920189"
+   "detail": "0.00008022518159123138"
   },
   {
    "gate": "M8",
    "name": "3D parcel sits at its model depth",
    "ok": true,
-   "detail": "-1.4188488317867867"
+   "detail": "-1.4188369213818577"
   },
   {
    "gate": "M8",
@@ -1131,19 +1131,19 @@
    "gate": "M8",
    "name": "a parcel below its neutral depth rises",
    "ok": true,
-   "detail": "rising 2920.9529241550044"
+   "detail": "rising 2921.88095315542"
   },
   {
    "gate": "M8",
    "name": "cool beat lowers T continuously (in-between value, no jump)",
    "ok": true,
-   "detail": "17.1 → 13.950900000000008"
+   "detail": "17.1 → 13.799700000000005"
   },
   {
    "gate": "M8",
    "name": "chain lights while the parcel changes",
    "ok": true,
-   "detail": "{\"values\":[\"14.0 °C · 35.2 · 93 m\",\"1026.91 kg m⁻³\",\"+0.41 kg m⁻³\",\"sinking\",\"252 m\"],\"lit\":[0,1,2,3],\"focus\":0}"
+   "detail": "{\"values\":[\"13.8 °C · 35.2 · 98 m\",\"1026.95 kg m⁻³\",\"+0.43 kg m⁻³\",\"sinking\",\"263 m\"],\"lit\":[0,1,2,3],\"focus\":0}"
   },
   {
    "gate": "M8",
@@ -1155,7 +1155,7 @@
    "gate": "M8",
    "name": "profile plot dot follows the sinking parcel",
    "ok": true,
-   "detail": "53.84138212269105 → 64.32471545602439"
+   "detail": "54.269202804187444 → 64.34060280418748"
   },
   {
    "gate": "M8",
@@ -1191,7 +1191,7 @@
    "gate": "M8",
    "name": "no-WebGL: SVG column with live parcel depth and neutral depth",
    "ok": true,
-   "detail": "Side view of the water column: parcel at 178 metres, density 1027.83 kilograms per cubic metre, sinking; neutral depth 518 metres."
+   "detail": "Side view of the water column: parcel at 207 metres, density 1028.14 kilograms per cubic metre, sinking; neutral depth 631 metres."
   },
   {
    "gate": "M8",
@@ -1263,13 +1263,13 @@
    "gate": "M9",
    "name": "temperature only: q > 0, particles move poleward at the surface",
    "ok": true,
-   "detail": "17.997465145754116 2.9103035702361097 → 3.4469235702361103"
+   "detail": "17.997465145754116 3.028289098630039 → 3.5882890986300393"
   },
   {
    "gate": "M9",
    "name": "salt only: the loop runs backwards (q < 0) and the particles reverse",
    "ok": true,
-   "detail": "-5.690361406718322 6.200305488770541 → 6.023252083387541"
+   "detail": "-5.6902933039420756 6.178326325935018 → 6.001275402681486"
   },
   {
    "gate": "M9",
@@ -1281,7 +1281,7 @@
    "gate": "M9",
    "name": "fresh-water beat ramps H continuously toward its goal",
    "ok": true,
-   "detail": "0.245 → 0.337 (goal 0.440)"
+   "detail": "0.220 → 0.320 (goal 0.440)"
   },
   {
    "gate": "M9",
@@ -1299,13 +1299,13 @@
    "gate": "M9",
    "name": "bifurcation plot shows the bistable band and the dashed unstable branch",
    "ok": true,
-   "detail": "{\"band\":true,\"dashed\":true,\"cx\":\"188.800808152817\"}"
+   "detail": "{\"band\":true,\"dashed\":true,\"cx\":\"184.74750046050926\"}"
   },
   {
    "gate": "M9",
    "name": "plot dot moves as the fresh water ramps",
    "ok": true,
-   "detail": "188.800808152817 → 213.96869322871086"
+   "detail": "184.74750046050926 → 213.96869322871086"
   },
   {
    "gate": "M9",
@@ -1473,7 +1473,7 @@
    "gate": "M10",
    "name": "in-world drift label shows “right of wind” with the live angle",
    "ok": true,
-   "detail": "Air -5.0 °C | drift 0.16 m/s · 31° right of wind vs -31.193513885005395"
+   "detail": "Air -5.0 °C | drift 0.16 m/s · 31° right of wind vs -31.194101886667077"
   },
   {
    "gate": "M10",
@@ -1485,7 +1485,7 @@
    "gate": "M10",
    "name": "Southern Hemisphere: same wind, drift deflected to the left by the mirror angle",
    "ok": true,
-   "detail": "31.246672984540965 vs −(-31.246672984540965)"
+   "detail": "31.229569100904026 vs −(-31.229569100904026)"
   },
   {
    "gate": "M10",
@@ -1497,7 +1497,7 @@
    "gate": "M10",
    "name": "growth plot dot moves as model time runs",
    "ok": true,
-   "detail": "53.66152000000028 → 40.32000000000009"
+   "detail": "53.31076000000024 → 40.32000000000009"
   },
   {
    "gate": "M10",
@@ -1569,7 +1569,7 @@
    "gate": "M10",
    "name": "no-WebGL: SVG floe with live thickness and drift angle",
    "ok": true,
-   "detail": "Sea ice floe 0.35 m thick in -10.0 degree air, growing 1.31 cm per day. Wind 10 m/s; the ice drifts 0.17 m/s, 23 degrees right of the wind (Northern Hemisphere)."
+   "detail": "Sea ice floe 0.37 m thick in -5.0 degree air, growing 0.48 cm per day. Wind 10 m/s; the ice drifts 0.17 m/s, 23 degrees right of the wind (Northern Hemisphere)."
   },
   {
    "gate": "M10",
@@ -1683,7 +1683,7 @@
    "gate": "M11",
    "name": "sea-level plot dot moves as model time runs",
    "ok": true,
-   "detail": "45.06 → 64.80842000000003"
+   "detail": "46.37455999999999 → 66.38842"
   },
   {
    "gate": "M11",
@@ -1713,7 +1713,7 @@
    "gate": "M11",
    "name": "budget beat shows the lecture budget: 3.2 mm/yr with a 1.9 mm/yr thermosteric remainder",
    "ok": true,
-   "detail": "Snowfall +600 Gt/yr | Melt −300 Gt/yr | calving −300 Gt/yr | floating shelf melt +0.07 mm · same on land 2.80 mm | Sea level +8.6 mm | ocean heat 0.0×10²² J/yr | equilibrium line | ice mass change −3031 Gt Sea-level rise since the 1990s, mm/yr lecture\n        \n        Greenland 0.4 mm/yrAntarctica 0"
+   "detail": "Snowfall +600 Gt/yr | Melt −300 Gt/yr | calving −300 Gt/yr | floating shelf melt +0.07 mm · same on land 2.65 mm | Sea level +8.9 mm | ocean heat 0.0×10²² J/yr | equilibrium line | ice mass change −3169 Gt Sea-level rise since the 1990s, mm/yr lecture\n        \n        Greenland 0.4 mm/yrAntarctica 0"
   },
   {
    "gate": "M11",
@@ -1773,7 +1773,7 @@
    "gate": "M11",
    "name": "no-WebGL: SVG ice sheet with live mass balance and sea level",
    "ok": true,
-   "detail": "Ice sheet cross-section: snowfall 600 Gt per year, melt 413, calving 300, mass balance -113 Gt per year. Sea level +0.12 mm since the start (ice sheet 0.12, floating shelf 0.000, thermal expansion 0.00 mm)."
+   "detail": "Ice sheet cross-section: snowfall 600 Gt per year, melt 420, calving 300, mass balance -120 Gt per year. Sea level +0.13 mm since the start (ice sheet 0.13, floating shelf 0.000, thermal expansion 0.00 mm)."
   },
   {
    "gate": "M11",
@@ -2510,6 +2510,150 @@
   {
    "gate": "M12",
    "name": "phone: no errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "landing: intro lists all 7 chapters in story order with their names",
+   "ok": true,
+   "detail": "[[\"#ch-earth\",\"01Observed warming\"],[\"#ch-energy\",\"02Energy balance\"],[\"#ch-ocean\",\"03Wind & ocean\"],[\"#ch-density\",\"04Seawater density\"],[\"#ch-stommel\",\"05Overturning\"],[\"#ch-seaice\",\"06Sea ice\"],[\"#ch-icesheet\",\"07Ice sheet & sea level\"]]"
+  },
+  {
+   "gate": "M12",
+   "name": "landing: intro (h1 + lede) visible on load, no chapter card yet",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "landing: clicking chapter 5 in the index opens the Stommel chapter",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "a11y earth: dock controls named/labelled, canvas described, ids unique",
+   "ok": true,
+   "detail": "A rotating sphere coloured by measured s"
+  },
+  {
+   "gate": "M12",
+   "name": "frame rate earth (SwiftShader software GL) 5.3 fps ≥ 5",
+   "ok": true,
+   "detail": "5.333333333333333"
+  },
+  {
+   "gate": "M12",
+   "name": "a11y energy: dock controls named/labelled, canvas described, ids unique",
+   "ok": true,
+   "detail": "A glowing yellow sphere on the left; it "
+  },
+  {
+   "gate": "M12",
+   "name": "frame rate energy (SwiftShader software GL) 9.3 fps ≥ 5",
+   "ok": true,
+   "detail": "9.333333333333334"
+  },
+  {
+   "gate": "M12",
+   "name": "a11y ocean: dock controls named/labelled, canvas described, ids unique",
+   "ok": true,
+   "detail": "A transparent block of sea water seen fr"
+  },
+  {
+   "gate": "M12",
+   "name": "frame rate ocean (SwiftShader software GL) 16.0 fps ≥ 5",
+   "ok": true,
+   "detail": "16"
+  },
+  {
+   "gate": "M12",
+   "name": "a11y density: dock controls named/labelled, canvas described, ids unique",
+   "ok": true,
+   "detail": "A tall translucent block of ocean, light"
+  },
+  {
+   "gate": "M12",
+   "name": "frame rate density (SwiftShader software GL) 25.3 fps ≥ 5",
+   "ok": true,
+   "detail": "25.333333333333332"
+  },
+  {
+   "gate": "M12",
+   "name": "a11y stommel: dock controls named/labelled, canvas described, ids unique",
+   "ok": true,
+   "detail": "Two glass basins, the warm tropics on th"
+  },
+  {
+   "gate": "M12",
+   "name": "frame rate stommel (SwiftShader software GL) 18.0 fps ≥ 5",
+   "ok": true,
+   "detail": "18"
+  },
+  {
+   "gate": "M12",
+   "name": "a11y seaice: dock controls named/labelled, canvas described, ids unique",
+   "ok": true,
+   "detail": "A white slab of sea ice floating in dark"
+  },
+  {
+   "gate": "M12",
+   "name": "frame rate seaice (SwiftShader software GL) 9.3 fps ≥ 5",
+   "ok": true,
+   "detail": "9.333333333333334"
+  },
+  {
+   "gate": "M12",
+   "name": "a11y icesheet: dock controls named/labelled, canvas described, ids unique",
+   "ok": true,
+   "detail": "A cut-away ice sheet resting on bedrock "
+  },
+  {
+   "gate": "M12",
+   "name": "frame rate icesheet (SwiftShader software GL) 13.3 fps ≥ 5",
+   "ok": true,
+   "detail": "13.333333333333334"
+  },
+  {
+   "gate": "M12",
+   "name": "landing session: no external requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "landing session: no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "reduced motion density/cool: camera jumps instead of gliding",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "reduced motion stommel/thermal: camera jumps instead of gliding",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "reduced motion seaice/drift: camera jumps instead of gliding",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "reduced motion icesheet/melt: camera jumps instead of gliding",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M12",
+   "name": "reduced motion: no errors",
    "ok": true,
    "detail": ""
   }
