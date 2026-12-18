@@ -3,7 +3,10 @@
 import * as E from '../science/energy.js';
 import * as K from '../science/ekman.js';
 import * as S from '../science/icesheet.js';
+import * as I from '../science/seaice.js';
 
+// Wind factor of the free-drift model at the chapter's default floe (1 m, 80° N, 10 m s⁻¹ wind): stated, not assumed.
+export const DRIFT_PCT = (100 * Math.hypot(...I.freeDrift({ ua: [0, 10], uo: [0, 0], h: 1, lat: 80 }).u) / 10).toFixed(1);
 const f2 = (x) => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(2);
 
 export const CHAPTERS = [
@@ -75,11 +78,11 @@ export const CHAPTERS = [
       { id: 'spiral', cam: 'side', light: 2,
         text: "Earth's spin turns each deeper layer further right and slower, tracing a spiral.",
         why: `Each layer drags the one below through friction, and Coriolis turns it again. The 45° surface angle is idealised (constant A_z = ${K.AZ} m² s⁻¹); real currents are 10–45° off the wind.`,
-        eq: { html: `|v(z)| = V₀ e^(−z/D), turning z/D; &nbsp;D = √(2 A_z / |f|), f = 2Ω sin φ; A_z = ${K.AZ} m² s⁻¹ (assumption)`, cite: '02 Atmosphere, slide 6 (Coriolis and friction terms); 05 Cryosphere, slide 6 (Ekman turning angle)' } },
+        eq: { html: `|v(z)| = V₀ e^(−z/D), turning z/D; &nbsp;V₀ = τ / (ρ √(A_z |f|)); &nbsp;D = √(2 A_z / |f|), f = 2Ω sin φ; A_z = ${K.AZ} m² s⁻¹ (assumption)`, cite: '02 Atmosphere, slide 6 (Coriolis and friction terms); 05 Cryosphere, slide 6 (Ekman turning angle)' } },
       { id: 'transport', cam: 'top', light: 3,
         text: 'Added up, the whole layer moves 90° to the right of the wind.',
         why: 'In steady state the Coriolis force on the whole layer must balance the wind stress. Coriolis acts at right angles to motion, so the net transport is at right angles to the wind.',
-        eq: { html: 'M = τ / (ρ f) &nbsp;[m² s⁻¹ per metre width], independent of A_z', cite: '03 Ocean, slide 3 (rotation-dominated ocean flow)' } },
+        eq: { html: 'M = τ / (ρ f) &nbsp;[m² s⁻¹ = m³ s⁻¹ per metre of width], independent of A_z', cite: '03 Ocean, slide 3 (rotation-dominated ocean flow)' } },
       { id: 'south', cam: 'top', spot: 'o-lat', light: 1,
         text: 'Cross into the Southern Hemisphere and everything mirrors to the left.',
         why: `f changes sign south of the equator. Excluded: |φ| < ${K.MIN_LAT}°, where f → 0 and nothing balances the wind, plus coasts and the sea floor.`,
@@ -167,7 +170,7 @@ export const CHAPTERS = [
         why: 'Between −1.8 °C and 0 °C nothing changes in this model. Above 0 °C a simple melt rate thins the ice; real summer melt is driven mostly by sunlight.' },
       { id: 'drift', cam: 'top', spot: 'si-wind', light: 4,
         text: 'Wind pushes the floe, water drag holds it back, and Earth’s rotation turns it right of the wind.',
-        why: 'In free drift the floes do not press on each other. To first order air stress balances water drag, with a smaller Coriolis term, so the ice moves at about 2 % of the wind speed.',
+        why: `In free drift the floes do not press on each other. To first order air stress balances water drag, with a smaller Coriolis term, so the ice moves at roughly 2 % of the wind speed (${DRIFT_PCT} % in this model).`,
         eq: { html: '0 = ρ<sub>a</sub>C<sub>a</sub>|u<sub>a</sub>|u<sub>a</sub> + ρ<sub>w</sub>C<sub>w</sub>|u<sub>o</sub> − u| R<sub>θ</sub>(u<sub>o</sub> − u) − m f k × (u − u<sub>o</sub>), &nbsp;∇·σ = 0 (free drift)', cite: '05 Cryosphere, slide 7 (scale analysis, free drift; drag laws on slide 6)' } },
       { id: 'south', cam: 'top', spot: 'si-hemi', light: 4,
         text: 'Move the floe to the Southern Hemisphere and the same wind turns it to the left.',
@@ -201,7 +204,7 @@ export const CHAPTERS = [
         eq: { html: `Δh<sub>w</sub> = α V ΔT / A = α ΔH / (ρ c<sub>p</sub> A<sub>o</sub>), &nbsp;ε = Δh/ΔH = ${(S.expansionEfficiency() * 1e24).toFixed(2)}×10⁻²⁴ m J⁻¹ (lecture ≈ 0.12×10⁻²⁴)`, cite: '04 Ocean thermodynamics, slide 5 (thermosteric sea-level rise, expansion efficiency)' } },
       { id: 'budget', cam: 'wide', light: 4,
         text: 'Since the 1990s the sea has risen 3.2 mm a year: warming water, glaciers and ice sheets share it.',
-        why: `Greenland 0.4 and Antarctica 0.3 mm a year, mountain glaciers 0.6; the remaining ${S.budget(S.LECTURE_BUDGET).thermosteric.toFixed(1)} mm is thermal expansion. The bar shows these lecture numbers; the sliders above are illustrative.`,
+        why: `Greenland 0.4 and Antarctica 0.3 mm a year, mountain glaciers 0.6; the remaining ${S.budget(S.LECTURE_BUDGET).thermosteric.toFixed(1)} mm is mostly thermal expansion (plus small terms such as water stored on land). The bar shows these lecture numbers; the sliders above are illustrative.`,
         eq: { html: `3.2 = 0.4 (Greenland) + 0.3 (Antarctica) + 0.6 (glaciers) + ${S.budget(S.LECTURE_BUDGET).thermosteric.toFixed(1)} (thermosteric remainder) mm yr⁻¹`, cite: '04 Ocean thermodynamics, slide 5 (sea-level rise since the 1990s; Zanna et al. 2019, IPCC SROCC 2019)' } },
     ],
     free: 'Your turn: balance snowfall against melt and calving, melt the shelf, heat the ocean, and watch the sea-level bar.',

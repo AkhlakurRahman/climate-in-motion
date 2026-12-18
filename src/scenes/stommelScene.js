@@ -89,17 +89,22 @@ export function createStommelScene(app) {
     scene.add(points);
     const sink = createArrow({ color: 0xffffff, radius: 0.06, headRadius: 0.17, headLength: 0.3, emissive: 0.8 });
     sink.group.rotation.z = -Math.PI / 2; scene.add(sink.group);
+    // fresh water H entering (H > 0) or leaving (H < 0, net evaporation) the polar box from above
+    const fresh = createArrow({ color: 0x8fd3ff, radius: 0.05, headRadius: 0.15, headLength: 0.26, emissive: 0.8 });
+    scene.add(fresh.group);
     const anchor = (x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); scene.add(o); return o; };
     const labels = createLabels(app.stage3d);
     const a2 = anchor(X2, YBOT - 0.75, 1.0), a1 = anchor(X1, YBOT - 0.75, 1.0);
     const L = {
-      b2: labels.add(a2, { text: '' }),
-      b1: labels.add(a1, { text: '' }),
-      q: labels.add(anchor(0, 0.05, 0), { text: '' }),
-      deep: labels.add(anchor(0, YBOT - 0.3, 0), { text: 'deep return flow', cls: 'small' }),
-      sink: labels.add(sink.group, { text: 'sinking here', cls: 'small', offset: [0, -1.7, 0] }),
+      b2: labels.add(a2, { text: '', cls: 'key' }),
+      b1: labels.add(a1, { text: '', cls: 'key' }),
+      q: labels.add(anchor(0, YTOP + 0.3, 0), { text: '', cls: 'key' }),
+      deep: labels.add(anchor(0, YBOT - 0.3, 0), { text: '', cls: 'small key' }),
+      sink: labels.add(sink.group, { text: '', cls: 'small key', offset: [0, -1.7, 0] }),
+      fresh: labels.add(fresh.group, { text: '', cls: 'small key', offset: [0, 0.15, 0] }),
+      g1: labels.add(b1.gauge, { text: 'bar = salinity', cls: 'small key', offset: [0, -0.25, 0] }),
     };
-    three = { scene, camera, controls, b1, b2, a1, a2, parts, points, sink, labels, L, userMoved: false };
+    three = { scene, camera, controls, b1, b2, a1, a2, parts, points, sink, fresh, labels, L, userMoved: false };
     controls.addEventListener('start', () => { three.userMoved = true; a1.visible = a2.visible = true; });
   }
 
@@ -128,8 +133,17 @@ export function createStommelScene(app) {
     sink.group.position.set(sb === 'tropics' ? X2 : X1, 0.75, 0.2);
     L.b2.set(`Tropics <b>${s.T2.toFixed(1)} °C</b> · S <b>${s.S2.toFixed(2)}</b>`);
     L.b1.set(`Polar sea <b>${s.T1.toFixed(1)} °C</b> · S <b>${s.S1.toFixed(2)}</b>`);
-    L.q.set(`q <b>${sgn(qSv(), 1)} Sv</b> ${qSv() > 0.05 ? '→ poleward' : qSv() < -0.05 ? '← reversed' : '· stalled'}`);
+    const qs = qSv();
+    L.q.set(qs > 0.05 ? `surface flow → to the pole · q <b>${sgn(qs, 1)} Sv</b>` : qs < -0.05 ? `← reversed: surface flow to the tropics · q <b>${sgn(qs, 1)} Sv</b>` : `flow stalled · q <b>${sgn(qs, 1)} Sv</b>`);
+    L.deep.set(qs > 0.05 ? '← deep water returns to the tropics' : qs < -0.05 ? 'deep water flows to the pole →' : '');
+    L.deep.el.hidden = Math.abs(qs) <= 0.05;
+    L.sink.set(`↓ dense water sinks here (${sb === 'tropics' ? 'tropics' : 'pole'})`);
     L.sink.el.hidden = sb === 'none';
+    const H = s.HSv, fl = Math.abs(H) < 0.005 ? 0 : Math.min(1.0, 0.3 + Math.abs(H) * 0.8);
+    three.fresh.setLength(fl);
+    three.fresh.group.rotation.z = H >= 0 ? -Math.PI / 2 : Math.PI / 2;
+    three.fresh.group.position.set(X1 - 0.75, H >= 0 ? 1.4 + fl : 1.4, 0.5);
+    L.fresh.set(H >= 0 ? `↓ fresh water in: rain, rivers, melt · H ${sgn(H, 2)} Sv` : `↑ net evaporation · H ${sgn(H, 2)} Sv`);
   }
 
   // ------------------------------------------------------------------ plot (analytic diagram, our own model)

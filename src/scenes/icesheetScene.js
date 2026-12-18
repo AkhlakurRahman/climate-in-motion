@@ -117,16 +117,20 @@ export function createIceSheetScene(app) {
     const fill = new THREE.Mesh(fillGeo, new THREE.MeshStandardMaterial({ color: 0x3fd0c0, emissive: 0x3fd0c0, emissiveIntensity: 0.45 }));
     fill.position.set(GAUGE_X, 0, 0.9);
     const elaLine = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.05, DEPTH + 0.02), new THREE.MeshBasicMaterial({ color: 0xffc35a }));
-    scene.add(iceMesh, shelf, sea, seaTop, snow, meltA.group, heatA.group, pole, zero, fill, elaLine, ...bergs);
+    // ice flow: slowly downhill from the accumulation zone to the coast (drawn just in front of the ice face)
+    const flowA = createArrow({ color: 0xdff3ff, radius: 0.035, headRadius: 0.11, headLength: 0.22, emissive: 0.5 });
+    flowA.setLength(3.1); flowA.group.position.set(-3.3, 1.25, DEPTH / 2 + 0.06); flowA.group.rotation.z = -Math.atan2(0.8, 3.2);
+    scene.add(iceMesh, shelf, sea, seaTop, snow, meltA.group, heatA.group, flowA.group, pole, zero, fill, elaLine, ...bergs);
 
     const anchor = (x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); scene.add(o); return o; };
     const labels = createLabels(app.stage3d);
     const aAcc = anchor(-3.0, 3.0, 0), aMelt = anchor(0, 0, 1.5), aCalve = anchor(XF + 0.55, 0.55, 1.2), aShelf = anchor((XG + XF) / 2, 0.25, 1.5);
     const aGauge = anchor(GAUGE_X, -0.85, 0.9), aHeat = anchor(2.2, -0.45, 1.2), aEla = anchor(0, 0, -1.5), aMass = anchor(-4.3, 1.3, 1.5);
     const L = {
-      acc: labels.add(aAcc, { text: '' }), melt: labels.add(aMelt, { text: '' }), calve: labels.add(aCalve, { text: '', cls: 'small' }),
-      shelf: labels.add(aShelf, { text: '', cls: 'small' }), gauge: labels.add(aGauge, { text: '' }), heat: labels.add(aHeat, { text: '' }),
-      ela: labels.add(aEla, { text: 'equilibrium line', cls: 'small' }), mass: labels.add(aMass, { text: '', cls: 'small' }),
+      acc: labels.add(aAcc, { text: '', cls: 'key' }), melt: labels.add(aMelt, { text: '', cls: 'key' }), calve: labels.add(aCalve, { text: '', cls: 'small key' }),
+      shelf: labels.add(aShelf, { text: '', cls: 'small key' }), gauge: labels.add(aGauge, { text: '', cls: 'key' }), heat: labels.add(aHeat, { text: '', cls: 'key' }),
+      ela: labels.add(aEla, { text: 'equilibrium line: snowfall = melt', cls: 'small' }), mass: labels.add(aMass, { text: '', cls: 'small' }),
+      flow: labels.add(flowA.group, { text: 'ice flows slowly downhill to the coast', cls: 'small', offset: [1.3, -0.15, 0] }),
     };
     three = { scene, camera, controls, iceGeo, shelf, sea, snow, snowPos, snowGeo, meltA, heatA, bergs, fill, elaLine, aAcc, aMelt, aCalve, aShelf, aGauge, aHeat, aEla, aMass, labels, L, view: 'wide', units: GAUGE_H / 10, t: 0, elaDrawn: null };
     controls.addEventListener('start', () => { three.view = 'free'; });
@@ -180,13 +184,13 @@ export function createIceSheetScene(app) {
     T.units = GAUGE_H / r;
     const hgt = tot * T.units;
     T.fill.scale.y = Math.max(1e-4, Math.abs(hgt)); T.fill.rotation.x = hgt < 0 ? Math.PI : 0;
-    T.L.acc.set(`Snowfall <b>+${s.acc.toFixed(0)} Gt/yr</b>`);
-    T.L.melt.set(`Melt <b>−${s.melt.toFixed(0)} Gt/yr</b>`);
-    T.L.calve.set(`calving <b>−${s.calving.toFixed(0)} Gt/yr</b>`);
+    T.L.acc.set(`Snowfall adds <b>+${s.acc.toFixed(0)} Gt/yr</b>`);
+    T.L.melt.set(`Melt runs off <b>−${s.melt.toFixed(0)} Gt/yr</b>`);
+    T.L.calve.set(`icebergs calve <b>−${s.calving.toFixed(0)} Gt/yr</b>`);
     T.L.mass.set(`ice mass change <b>${sgn(s.massGt, 0)} Gt</b>`);
     T.L.shelf.set(s.shelfMeltedGt > 0 ? `floating shelf melt <b>${sgn(slShelf(), 2)} mm</b> · same on land ${(s.shelfMeltedGt * S.mmPerGt()).toFixed(2)} mm` : `floating ice shelf <b>${SHELF_GT} Gt</b>`);
     T.L.gauge.set(`Sea level <b>${tot >= 0 ? '+' : '−'}${Math.abs(tot).toFixed(1)} mm</b>`);
-    T.L.heat.set(`ocean heat <b>${s.heat.toFixed(1)}×10²² J/yr</b>`);
+    T.L.heat.set(`↓ heat into the ocean <b>${s.heat.toFixed(1)}×10²² J/yr</b> · water expands`);
     const v = T.view;
     T.aShelf.visible = v === 'shelf' || v === 'coast';
     T.aMass.visible = v === 'wide' || v === 'free';

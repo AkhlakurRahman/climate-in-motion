@@ -12,9 +12,10 @@ import { createSeaIceScene } from './scenes/seaiceScene.js';
 import { createIceSheetScene } from './scenes/icesheetScene.js';
 import { renderPredict, renderSpeak } from './learning/widgets.js';
 import { CHAPTERS } from './story/chapters.js';
+import { termsFor, LINKS } from './story/terms.js';
 import { pickActive, createTween, changedFrom, litLinks } from './story/engine.js';
 
-export const VERSION = '0.2.0';
+export const VERSION = '0.3.0';
 const FLY_SECONDS = 1.6;
 
 function hasWebGL() {
@@ -28,7 +29,9 @@ const tagHTML = (t) => (t === 'measured' ? '<span class="tag data">measured</spa
 
 function beatHTML(ch, b, i) {
   const why = b.why ? `<details class="drawer d-why"><summary>Why?</summary><p>${b.why}</p></details>` : '';
-  const eq = b.eq ? `<details class="drawer d-eq"><summary>Equation</summary><p class="eq">${b.eq.html}</p><p class="cite">Lecture: ${b.eq.cite}</p></details>` : '';
+  const terms = b.eq ? termsFor(ch.id, b.id) : null;
+  const termList = terms ? `<p class="terms-h">What each symbol means <span>· live value in the model · what a change does</span></p><ul class="terms" data-key="${ch.id}/${b.id}">${terms.map((t, i) => `<li data-t="${i}"><code class="sym">${t.s}</code><span class="nm">${t.name}</span>${t.v ? '<b class="lv" aria-live="off"></b>' : ''}${t.fx ? `<span class="fx">${t.fx}</span>` : ''}</li>`).join('')}</ul>` : '';
+  const eq = b.eq ? `<details class="drawer d-eq"><summary>Equation</summary><p class="eq">${b.eq.html}</p>${termList}<p class="cite">Lecture: ${b.eq.cite}</p></details>` : '';
   return `<article class="beat" data-scene="${ch.id}" data-beat="${b.id}" id="beat-${ch.id}-${b.id}">
     <div class="card"><p class="step-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</p><p class="say">${b.text}</p>${why || eq ? `<div class="drawers">${why}${eq}</div>` : ''}</div></article>`;
 }
@@ -138,7 +141,27 @@ function boot() {
   let chainPrev = null, chainLitUntil = 0, chainFocus = -1;
   function renderChain(ch) {
     chainPrev = null; chainFocus = -1;
-    chainEl.innerHTML = ch.chain.map((label, i) => `${i ? `<li class="link" data-i="${i - 1}" aria-hidden="true"><i></i></li>` : ''}<li class="node" data-i="${i}"><span class="k">${label}</span><b class="v"></b></li>`).join('');
+    const verbs = LINKS[ch.id] || [];
+    // each arrow travels with the node it points to, so a wrapped row never starts or ends with a lone arrow
+    chainEl.innerHTML = ch.chain.map((label, i) => `<li class="grp">${i ? `<span class="link" data-i="${i - 1}" title="${verbs[i - 1] ?? ''}"><span class="verb">${verbs[i - 1] ?? ''}</span><span class="ln"><i></i></span></span>` : ''}<span class="node" data-i="${i}"><span class="k">${label}</span><b class="v"></b></span></li>`).join('')
+      + '<li class="cap" id="chain-cap" aria-live="off"></li>';
+  }
+  /** Show the verb on every arrow when the chain fits on one line; otherwise name the focused link in a caption row. */
+  function fitChain() {
+    if (window.innerWidth < 900) { chainEl.classList.remove('verbs'); return; }
+    chainEl.classList.add('verbs');
+    const nodes = chainEl.querySelectorAll('.node');
+    const top = nodes[0]?.getBoundingClientRect().top ?? 0;
+    const wrapped = [...nodes].some((n) => Math.abs(n.getBoundingClientRect().top - top) > 2);
+    if (wrapped || chainEl.scrollWidth > chainEl.clientWidth + 1) chainEl.classList.remove('verbs');
+  }
+  function setChainCaption(ch) {
+    const cap = document.getElementById('chain-cap');
+    if (!cap) return;
+    const verbs = LINKS[ch.id] || [];
+    const i = Math.max(1, Math.min(ch.chain.length - 1, chainFocus < 0 ? 1 : chainFocus)); // link into the focused node
+    cap.innerHTML = `<span>${ch.chain[i - 1]}</span> <i>→ ${verbs[i - 1] ?? ''} →</i> <span>${ch.chain[i]}</span>`;
+    placeNotice(); // the caption changes the chain height
   }
   function applyChainClasses(from, flash) {
     const n = chainEl.querySelectorAll('.node').length;
@@ -150,12 +173,41 @@ function boot() {
       nd.classList.toggle('focus', i === chainFocus);
     });
   }
+  const termPrev = new Map();
+  const numOf = (t) => { const m = String(t).replace(/−/g, '-').match(/[-+]?\d+(\.\d+)?/); return m ? Number(m[0]) : NaN; };
+  /** Fill the live values of every open Equation drawer in the active chapter; flag the direction of change. */
+  function pollTerms(vals) {
+    const id = app.active?.id; if (!id) return;
+    const open = document.querySelectorAll(`#ch-${id} .d-eq[open] .terms`);
+    if (!open.length) return;
+    const d = app.active.debug?.() ?? {};
+    for (const ul of open) {
+      const [sid, bid] = ul.dataset.key.split('/');
+      const terms = termsFor(sid, bid) || [];
+      ul.querySelectorAll('li').forEach((li) => {
+        const t = terms[Number(li.dataset.t)], lv = li.querySelector('.lv');
+        if (!t?.v || !lv) return;
+        let txt; try { txt = t.v(d, vals); } catch { txt = undefined; }
+        txt = txt ?? '—';
+        const key = `${ul.dataset.key}#${li.dataset.t}`, prev = termPrev.get(key);
+        if (prev !== txt) {
+          const a = numOf(prev), b = numOf(txt);
+          li.classList.toggle('up', prev !== undefined && b > a);
+          li.classList.toggle('down', prev !== undefined && b < a);
+          li.dataset.changed = String(performance.now());
+          lv.textContent = txt; termPrev.set(key, txt);
+        } else if (performance.now() - Number(li.dataset.changed || 0) > 1200) li.classList.remove('up', 'down');
+      });
+    }
+  }
   function pollChain(now) {
     const vals = app.active?.chainValues?.();
     if (!vals) return;
+    pollTerms(vals);
     const from = changedFrom(chainPrev, vals);
     if (chainPrev && from >= 0) { chainLitUntil = now + 900; chainEl.dataset.from = String(from); }
     if (from >= 0) chainEl.querySelectorAll('.node .v').forEach((v, i) => { if (v.textContent !== vals[i]) v.textContent = vals[i]; });
+    if (from >= 0 && chainEl.classList.contains('verbs') && chainEl.scrollWidth > chainEl.clientWidth + 1) chainEl.classList.remove('verbs'); // values grew: fall back to the caption
     chainPrev = vals;
     const flashing = now < chainLitUntil;
     applyChainClasses(flashing ? Number(chainEl.dataset.from) : -1, flashing);
@@ -163,13 +215,20 @@ function boot() {
   }
 
   // ---------------------------------------------------------------- scenes
-  function setNotice(text) { const n = $('notice'); n.hidden = !text; n.textContent = text || ''; }
+  function setNotice(text) { const n = $('notice'); n.hidden = !text; n.textContent = text || ''; placeNotice(); }
+  /** Keep the fallback notice just below the chain, whose height depends on its caption row. */
+  function placeNotice() {
+    const n = $('notice');
+    if (n.hidden || window.innerWidth < 900) { n.style.top = ''; return; }
+    const c = $('chain').getBoundingClientRect(), st = $('stage').getBoundingClientRect();
+    n.style.top = `${Math.max(78, c.bottom - st.top + 10)}px`;
+  }
 
   function activate(id) {
     const next = sceneOf(id) ?? scenes[0];
     if (app.active === next) return;
     app.active?.deactivate();
-    flight = null;
+    flight = null; dockOpen = false;
     app.active = next;
     document.body.dataset.scene = next.id;
     document.body.style.setProperty('--accent', next.color);
@@ -185,26 +244,50 @@ function boot() {
     next.activate();
     if (app.textView) app.refreshText();
     pollChain(performance.now()); // fill chain values first: on phones its wrapped height sets the camera framing
+    fitChain();
     resize();
     app.announce(`Chapter ${chapterOf(next.id).num}: ${chapterOf(next.id).label}`);
   }
 
   // ---------------------------------------------------------------- beats
   let activeBeat = null;
+  let dockOpen = false; // phone: "All controls" pressed during the guided story
+  function ensureMore(bar) {
+    let b = bar.querySelector(':scope > .more');
+    if (!b) {
+      b = document.createElement('button');
+      b.type = 'button'; b.className = 'more';
+      b.addEventListener('click', () => { dockOpen = !dockOpen; spotlight(activeDef, bar.classList.contains('free')); resize(); });
+      bar.appendChild(b);
+    }
+    b.setAttribute('aria-expanded', String(!bar.classList.contains('compact')));
+    b.textContent = bar.classList.contains('compact') ? 'All controls ▾' : 'Fewer controls ▴';
+    b.hidden = !bar.classList.contains('compact') && !dockOpen; // only during guided steps
+  }
+  let activeDef = null;
   function spotlight(beatDef, free) {
+    activeDef = beatDef;
     const bar = $('controlbar');
     bar.classList.toggle('free', free);
     bar.classList.toggle('guided', !free);
+    // CSS applies it on phones only: the step's control (or the chapter's main slider), play/time and a toggle.
+    // Chapter openers and free play show the whole dock.
+    const opener = !beatDef && !free;
+    bar.classList.toggle('compact', !free && !opener && !dockOpen);
+    bar.querySelectorAll('.has-spot, .main').forEach((e) => e.classList.remove('has-spot', 'main'));
+    if (!beatDef?.spot) bar.querySelector('.slider')?.classList.add('main');
     bar.querySelectorAll('.spot').forEach((e) => e.classList.remove('spot'));
     if (beatDef?.spot) {
       const el = bar.querySelector(`#${beatDef.spot}`);
       const box = el?.closest('.slider') || el;
       box?.classList.add('spot');
+      box?.closest('.pill-row, .slider, .row > *')?.classList.add('has-spot');
       if (box && bar.scrollHeight > bar.clientHeight) { // keep the spotlighted control inside a scrolling dock (no scrollIntoView: it would move the page)
         const r = box.getBoundingClientRect(), q = bar.getBoundingClientRect();
         if (r.top < q.top || r.bottom > q.bottom) bar.scrollTop += r.top - q.top - 6;
       }
     }
+    ensureMore(bar);
   }
   function setBeat(el) {
     if (activeBeat === el) return;
@@ -215,6 +298,7 @@ function boot() {
     const ch = chapterOf(sid);
     const def = ch.beats.find((b) => b.id === bid);
     chainFocus = def?.light ?? -1;
+    setChainCaption(ch);
     spotlight(def, bid === '_free');
     applyChainClasses(-1, false);
     app.active.applyBeat?.(bid);
@@ -288,6 +372,8 @@ function boot() {
   });
 
   function resize() {
+    fitChain();
+    placeNotice();
     const r = stage3d.getBoundingClientRect();
     if (!r.width || !r.height) return;
     if (app.renderer) app.renderer.setSize(r.width, r.height, false);

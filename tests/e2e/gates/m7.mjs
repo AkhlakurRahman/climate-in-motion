@@ -79,7 +79,7 @@ export async function gateM7({ open, check, dbg, shot }) {
   check(G, 'chain: warming evolves, so ΔR→ΔT links stay lit while it changes', ch.lit.includes(2) && ch.lit.includes(3), JSON.stringify(ch.lit));
   check(G, 'time indicator visible while the model runs', await page.locator('#g-year').isVisible());
   const R = (await dbg(page, 'energy')).R;
-  const netLab = await page.locator('.label3d', { hasText: 'gaining' }).textContent();
+  const netLab = await page.locator('.label3d', { hasText: 'net gain' }).textContent();
   check(G, 'in-world label: net imbalance label tracks ΔR', Math.abs(parseFloat(netLab.replace(/[^\d.]/g, '')) - R) < 0.2, `${netLab} vs ${R.toFixed(2)}`);
   await page.evaluate(() => window.__CIM.goBeat('energy', 'disc'));
   await page.waitForTimeout(250);

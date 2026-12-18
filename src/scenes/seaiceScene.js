@@ -24,6 +24,7 @@ const CAMS = {
   side: { pos: [0.6, 1.0, 8.6], target: [0, -0.35, 0] },
   top: { pos: [0.4, 10.5, 3.2], target: [0, 0, 0] },
 };
+const FORCE_SCALE = 10; // scene units per N m⁻² for the force arrows
 const angleDeg = (a, b) => (Math.atan2(a[0] * b[1] - a[1] * b[0], a[0] * b[0] + a[1] * b[1]) * 180) / Math.PI; // + = b left of a
 
 export function createSeaIceScene(app) {
@@ -39,6 +40,13 @@ export function createSeaIceScene(app) {
   const fc = () => (s.Ta < I.TF ? (I.KI * (I.TF - s.Ta)) / Math.max(s.h, 0.01) : 0); // W m⁻² conducted up
   const cmDay = () => (s.Ta < I.TF ? rate() * DAY * 100 : s.Ta > 0 ? -I.MELT_PER_K_DAY * s.Ta * 100 : 0);
   const side = () => (angle() < 0 ? 'right' : 'left');
+  /** Forces per area on the drifting floe (N m⁻², [east, north]); with the air stress they sum to zero (slide 7, free drift). */
+  function forces() {
+    const u = drift(), r = [-u[0], -u[1]], sp = Math.hypot(r[0], r[1]);
+    const th = Math.sign(lat()) * (I.THETA_DEG * Math.PI) / 180, c = Math.cos(th), sn = Math.sin(th);
+    const m = I.RHO_I * Math.max(s.h, 0.05), f = 2 * 7.2921e-5 * Math.sin((lat() * Math.PI) / 180);
+    return { drag: [I.RHO_W * I.CW * sp * (c * r[0] - sn * r[1]), I.RHO_W * I.CW * sp * (sn * r[0] + c * r[1])], cor: [m * f * u[1], -m * f * u[0]] };
+  }
 
   function newSegment() { s.seg = { t0: s.day, h0: s.h, Ta: s.Ta }; }
   function advance(days) {
@@ -71,20 +79,25 @@ export function createSeaIceScene(app) {
     const windA = createArrow({ color: 0xdfe9f5, radius: 0.04, headRadius: 0.13, headLength: 0.26, emissive: 0.6 });
     windA.group.position.y = 1.6;
     const driftA = createArrow({ color: 0x7fe0ff, radius: 0.06, headRadius: 0.17, headLength: 0.3, emissive: 0.8 });
-    scene.add(sea, seaTop, floe, freeze, heat.group, windA.group, driftA.group);
+    // force diagram on the floe (top view): water drag and Coriolis force, same N m⁻² scale (FORCE_SCALE)
+    const dragA = createArrow({ color: 0xff8a65, radius: 0.045, headRadius: 0.13, headLength: 0.24, emissive: 0.7 });
+    const corA = createArrow({ color: 0xc49bff, radius: 0.045, headRadius: 0.13, headLength: 0.24, emissive: 0.7 });
+    scene.add(sea, seaTop, floe, freeze, heat.group, windA.group, driftA.group, dragA.group, corA.group);
     const anchor = (x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); scene.add(o); return o; };
     const labels = createLabels(app.stage3d);
     const aThick = anchor(1.75, 0, 1.1), aAir = anchor(0, 1.15, 0), aRate = anchor(0, -1.6, 1.1);
-    const aWind = new THREE.Object3D(), aDrift = new THREE.Object3D(), aHeat = new THREE.Object3D(); scene.add(aWind, aDrift, aHeat);
+    const aWind = new THREE.Object3D(), aDrift = new THREE.Object3D(), aHeat = new THREE.Object3D(), aDrag = new THREE.Object3D(), aCor = new THREE.Object3D(); scene.add(aWind, aDrift, aHeat, aDrag, aCor);
     const L = {
-      heat: labels.add(aHeat, { text: '', cls: 'small' }),
-      thick: labels.add(aThick, { text: '' }),
-      air: labels.add(aAir, { text: '' }),
-      rate: labels.add(aRate, { text: '', cls: 'small' }),
-      wind: labels.add(aWind, { text: '', cls: 'small' }),
-      drift: labels.add(aDrift, { text: '' }),
+      heat: labels.add(aHeat, { text: '', cls: 'small key' }),
+      thick: labels.add(aThick, { text: '', cls: 'key' }),
+      air: labels.add(aAir, { text: '', cls: 'key' }),
+      rate: labels.add(aRate, { text: '', cls: 'small key' }),
+      wind: labels.add(aWind, { text: '', cls: 'small key' }),
+      drift: labels.add(aDrift, { text: '', cls: 'key' }),
+      drag: labels.add(aDrag, { text: '', cls: 'small key' }),
+      cor: labels.add(aCor, { text: '', cls: 'small key' }),
     };
-    three = { scene, camera, controls, floe, freeze, heat, windA, driftA, aThick, aAir, aRate, aWind, aDrift, aHeat, labels, L, view: 'side' };
+    three = { scene, camera, controls, floe, freeze, heat, windA, driftA, dragA, corA, aThick, aAir, aRate, aWind, aDrift, aHeat, aDrag, aCor, labels, L, view: 'side' };
     controls.addEventListener('start', () => { three.view = 'free'; });
   }
 
@@ -113,10 +126,20 @@ export function createSeaIceScene(app) {
     three.aHeat.position.set(-1.9, bot + heat.length + 0.15, 0.9); three.aHeat.visible = heat.group.visible;
     L.heat.set(`heat conducted up <b>${fc().toFixed(0)} W m⁻²</b>`);
     windA.group.visible = topView && windA.length > 1e-4; driftA.group.visible = topView && driftA.length > 1e-4;
+    const fz = forces();
+    for (const [A, anc, F] of [[three.dragA, three.aDrag, fz.drag], [three.corA, three.aCor, fz.cor]]) {
+      const mag = Math.hypot(F[0], F[1]), ang = Math.atan2(F[1], F[0]);
+      A.setLength(s.wind > 0 ? Math.min(2.6, mag * FORCE_SCALE) : 0);
+      A.group.rotation.y = ang; A.group.position.set(0, top + 0.12, 0);
+      A.group.visible = topView && A.length > 1e-4;
+      anc.position.set(...tip(A.length * 0.75, ang, top + 0.12)); anc.visible = A.group.visible;
+    }
+    L.drag.set(`water drag ${Math.hypot(...fz.drag).toFixed(3)} N m⁻² · holds the floe back`);
+    L.cor.set(`Coriolis ${Math.hypot(...fz.cor).toFixed(3)} N m⁻² · turns it ${lat() > 0 ? 'right' : 'left'}`);
     L.thick.set(`Ice <b>${s.h.toFixed(2)} m</b> thick`);
     L.air.set(`Air <b>${s.Ta.toFixed(1)} °C</b>`);
     L.rate.set(s.Ta < I.TF ? `freezing at the base <b>${cmDay().toFixed(2)} cm/day</b>` : s.Ta > 0 ? `surface melting <b>${(-cmDay()).toFixed(1)} cm/day</b>` : 'no growth: air not below −1.8 °C');
-    L.wind.set(`wind <b>${s.wind.toFixed(0)} m/s</b>`);
+    L.wind.set(`wind <b>${s.wind.toFixed(0)} m/s</b> · pushes the floe (${(I.RHO_A * I.CA * s.wind * s.wind).toFixed(3)} N m⁻²)`);
     L.drift.set(s.wind > 0 ? `drift <b>${speed().toFixed(2)} m/s</b> · ${Math.abs(angle()).toFixed(0)}° ${side()} of wind` : 'drift <b>0 m/s</b>');
   }
 
@@ -273,7 +296,7 @@ export function createSeaIceScene(app) {
       return `<h2>Chapter 6 in words and numbers</h2><p>Toy model. Cold air draws heat up through the ice, and sea water freezes onto its base; thick ice insulates, so growth slows and thickness rises like the square root of time. Wind pushes the floe and water drag resists; Earth’s rotation turns the drift right of the wind in the north and left in the south.</p>
         <table class="data"><caption>Current state</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Value</th><th scope="col" style="text-align:left">Unit / note</th></tr></thead><tbody>${rows}</tbody></table>`;
     },
-    debug: () => ({ h: s.h, Ta: s.Ta, day: s.day, fdd: s.fdd, rate: rate(), cmDay: cmDay(), fc: fc(), wind: ua(), u: drift(), speed: speed(), angle: angle(), hemi: s.hemi, lat: lat(), playing: s.playing, floeScale: three ? three.floe.scale.y / V : null }),
+    debug: () => ({ forces: forces(), h: s.h, Ta: s.Ta, day: s.day, fdd: s.fdd, rate: rate(), cmDay: cmDay(), fc: fc(), wind: ua(), u: drift(), speed: speed(), angle: angle(), hemi: s.hemi, lat: lat(), playing: s.playing, floeScale: three ? three.floe.scale.y / V : null }),
     api: {
       set(o) {
         if (o.Ta !== undefined) { s.TaGoal = null; s.Ta = o.Ta; }

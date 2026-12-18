@@ -2,7 +2,7 @@
 
 An offline, beginner-friendly scroll story of the climate system in seven chapters, built for the
 Leipzig "Dynamics of the Global Climate System" course (Summer 2026). One self-contained file:
-`dist/index.html` (Three.js r187, data, styles and scripts inlined; no network access). v0.2.0.
+`dist/index.html` (Three.js r187, data, styles and scripts inlined; no network access). v0.3.0.
 
 1. **Observed warming** (measured): NASA GISTEMP v4, 1200 km, land-ocean, 2° grid via NOAA PSL;
    anomalies relative to 1951–1980 on a 3D globe, 1880–2025.
@@ -23,6 +23,12 @@ a cause→effect chain and labels on the 3D objects; "Why?" and "Equation" drawe
 slides. Predictions and oral-exam prompts (timer and model answer) are kept. Text/table view,
 keyboard control, reduced motion and a 2D no-WebGL fallback are built in. Toy models and
 illustrative numbers are labelled. Not a forecast; not an official University of Leipzig product.
+
+v0.3.0 (CIM-03) explains everything in place: every Equation drawer lists each symbol with its meaning,
+its live value in the running model (▲/▼ while it changes) and what changing it does; every arrow in
+the cause→effect chain says what it does; every 3D arrow is labelled with what it is and its value
+(sea ice now shows the full free-drift force balance); phones get a compact step-by-step control dock.
+Numeric checks of every model against theory: `docs/SCIENCE-AUDIT.md`.
 
 ## Use
 Open `dist/index.html` in a current browser (double-click works; no server).

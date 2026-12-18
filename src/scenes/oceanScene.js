@@ -17,6 +17,7 @@ const PLOT_LATS = Array.from({ length: 141 }, (_, i) => i - 70);
 
 const ZMAX = 150;                 // m shown
 const DEPTHS = Array.from({ length: 15 }, (_, i) => i * 10);
+const DEEP_I = 4; // the 40 m current arrow gets its own label: slower and turned further than the surface
 const REF = { speed: 10, lat: 45 };
 const tauRef = K.windStress(REF.speed, 90);
 const V_REF = Math.hypot(...Object.values(K.velocity(tauRef, REF.lat, 0)));
@@ -85,9 +86,10 @@ export function createOceanScene(app) {
     mk('d0', 1.7, Y(0), 1.7); mk('d50', 1.7, Y(50), 1.7); mk('d100', 1.7, Y(100), 1.7); mk('d150', 1.7, Y(150), 1.7);
     const labels = createLabels(app.stage3d);
     const L = {
-      wind: labels.add(winds[1].group, { text: 'wind', offset: [0, 0.35, 0] }),
-      surface: labels.add(currents[0].group, { text: '', cls: 'small', offset: [0, 0.25, 0] }),
-      transport: labels.add(transportArrow.group, { text: '', offset: [0, -0.35, 0] }),
+      wind: labels.add(winds[1].group, { text: 'wind', cls: 'key', offset: [0, 0.35, 0] }),
+      surface: labels.add(currents[0].group, { text: '', cls: 'small key', offset: [0, 0.25, 0] }),
+      deep: labels.add(currents[DEEP_I].group, { text: '', cls: 'small key', offset: [0, 0.12, 0] }),
+      transport: labels.add(transportArrow.group, { text: '', cls: 'key', offset: [0, -0.35, 0] }),
       warn: labels.add(anchors.d50, { text: 'Equator: f ≈ 0, no Ekman balance', offset: [-1.7, 0, -1.7] }),
     };
     for (const k of ['N', 'E', 'S', 'W']) labels.add(anchors[k], { text: k, cls: 'small' });
@@ -130,6 +132,10 @@ export function createOceanScene(app) {
     } else three.transportArrow.setLength(0);
     three.L.surface.set(m.valid && s.speed > 0 ? `surface current · ${Math.abs(m.surfaceRel).toFixed(0)}° ${m.side} (idealised)` : '');
     three.L.surface.el.hidden = !(m.valid && s.speed > 0);
+    const dl = m.levels[DEEP_I];
+    three.L.deep.set(m.valid && s.speed > 0 && dl ? `current at ${DEPTHS[DEEP_I]} m · ${(dl.speed * 100).toFixed(1)} cm s⁻¹ · ${Math.abs(dl.relAngle).toFixed(0)}° ${dl.relAngle < 0 ? 'right' : 'left'}` : '');
+    three.L.deep.el.hidden = !(m.valid && s.speed > 0 && dl);
+    three.L.wind.set(s.speed > 0 ? `wind <b>${s.speed}</b> m s⁻¹ → ${compass(s.dir)}` : 'calm');
     three.L.transport.set(m.valid && m.Mmag > 0 ? `net transport ${m.Mmag.toFixed(2)} m² s⁻¹ · 90° ${m.side} of wind` : '');
     three.L.transport.el.hidden = !(m.valid && m.Mmag > 0);
     three.L.warn.el.hidden = m.valid;

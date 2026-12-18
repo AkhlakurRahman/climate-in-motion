@@ -1,6 +1,6 @@
 {
   "name": "climate-in-motion",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Offline scroll story of the climate system in seven chapters: observed warming (GISTEMP), energy balance, Ekman transport, seawater density, Stommel two-box overturning, sea ice growth and drift, ice sheets and sea level.",

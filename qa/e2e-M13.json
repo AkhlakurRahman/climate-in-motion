@@ -1,0 +1,900 @@
+{
+ "when": "2026-12-18T11:47:49.579Z",
+ "dist_bytes": 1743937,
+ "chromium": "/home/rabby/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+ "gates": [
+  "M13"
+ ],
+ "passed": 147,
+ "failed": 1,
+ "results": [
+  {
+   "gate": "M13",
+   "name": "earth/anomaly: 5 symbols explained, 2 with a live value",
+   "ok": true,
+   "detail": "5/5 rows, live 2/2"
+  },
+  {
+   "gate": "M13",
+   "name": "earth/arctic: 7 symbols explained, 1 with a live value",
+   "ok": true,
+   "detail": "7/7 rows, live 1/1"
+  },
+  {
+   "gate": "M13",
+   "name": "energy/disc: 4 symbols explained, 2 with a live value",
+   "ok": true,
+   "detail": "4/4 rows, live 2/2"
+  },
+  {
+   "gate": "M13",
+   "name": "energy/double: 5 symbols explained, 2 with a live value",
+   "ok": true,
+   "detail": "5/5 rows, live 2/2"
+  },
+  {
+   "gate": "M13",
+   "name": "energy/delay: 6 symbols explained, 5 with a live value",
+   "ok": true,
+   "detail": "6/6 rows, live 5/5"
+  },
+  {
+   "gate": "M13",
+   "name": "energy/balance: 5 symbols explained, 5 with a live value",
+   "ok": true,
+   "detail": "5/5 rows, live 5/5"
+  },
+  {
+   "gate": "M13",
+   "name": "energy/aerosol: 3 symbols explained, 3 with a live value",
+   "ok": true,
+   "detail": "3/3 rows, live 3/3"
+  },
+  {
+   "gate": "M13",
+   "name": "ocean/wind: 4 symbols explained, 2 with a live value",
+   "ok": true,
+   "detail": "4/4 rows, live 2/2"
+  },
+  {
+   "gate": "M13",
+   "name": "ocean/spiral: 7 symbols explained, 5 with a live value",
+   "ok": true,
+   "detail": "7/7 rows, live 5/5"
+  },
+  {
+   "gate": "M13",
+   "name": "ocean/transport: 4 symbols explained, 3 with a live value",
+   "ok": true,
+   "detail": "4/4 rows, live 3/3"
+  },
+  {
+   "gate": "M13",
+   "name": "ocean/south: 3 symbols explained, 2 with a live value",
+   "ok": true,
+   "detail": "3/3 rows, live 2/2"
+  },
+  {
+   "gate": "M13",
+   "name": "density/parcel: 8 symbols explained, 4 with a live value",
+   "ok": true,
+   "detail": "8/8 rows, live 4/4"
+  },
+  {
+   "gate": "M13",
+   "name": "density/cool: 3 symbols explained, 3 with a live value",
+   "ok": true,
+   "detail": "3/3 rows, live 3/3"
+  },
+  {
+   "gate": "M13",
+   "name": "density/salt: 3 symbols explained, 3 with a live value",
+   "ok": true,
+   "detail": "3/3 rows, live 3/3"
+  },
+  {
+   "gate": "M13",
+   "name": "density/pressure: 6 symbols explained, 4 with a live value",
+   "ok": true,
+   "detail": "6/6 rows, live 4/4"
+  },
+  {
+   "gate": "M13",
+   "name": "density/neutral: 3 symbols explained, 3 with a live value",
+   "ok": true,
+   "detail": "3/3 rows, live 3/3"
+  },
+  {
+   "gate": "M13",
+   "name": "stommel/boxes: 6 symbols explained, 4 with a live value",
+   "ok": true,
+   "detail": "6/6 rows, live 4/4"
+  },
+  {
+   "gate": "M13",
+   "name": "stommel/thermal: 3 symbols explained, 2 with a live value",
+   "ok": true,
+   "detail": "3/3 rows, live 2/2"
+  },
+  {
+   "gate": "M13",
+   "name": "stommel/saline: 3 symbols explained, 2 with a live value",
+   "ok": true,
+   "detail": "3/3 rows, live 2/2"
+  },
+  {
+   "gate": "M13",
+   "name": "stommel/fresh: 4 symbols explained, 3 with a live value",
+   "ok": true,
+   "detail": "4/4 rows, live 3/3"
+  },
+  {
+   "gate": "M13",
+   "name": "stommel/tip: 4 symbols explained, 3 with a live value",
+   "ok": true,
+   "detail": "4/4 rows, live 3/3"
+  },
+  {
+   "gate": "M13",
+   "name": "seaice/freeze: 7 symbols explained, 4 with a live value",
+   "ok": true,
+   "detail": "7/7 rows, live 4/4"
+  },
+  {
+   "gate": "M13",
+   "name": "seaice/thick: 4 symbols explained, 2 with a live value",
+   "ok": true,
+   "detail": "4/4 rows, live 2/2"
+  },
+  {
+   "gate": "M13",
+   "name": "seaice/drift: 7 symbols explained, 4 with a live value",
+   "ok": true,
+   "detail": "7/7 rows, live 4/4"
+  },
+  {
+   "gate": "M13",
+   "name": "seaice/south: 3 symbols explained, 2 with a live value",
+   "ok": true,
+   "detail": "3/3 rows, live 2/2"
+  },
+  {
+   "gate": "M13",
+   "name": "icesheet/balance: 4 symbols explained, 4 with a live value",
+   "ok": true,
+   "detail": "4/4 rows, live 4/4"
+  },
+  {
+   "gate": "M13",
+   "name": "icesheet/melt: 4 symbols explained, 3 with a live value",
+   "ok": true,
+   "detail": "4/4 rows, live 3/3"
+  },
+  {
+   "gate": "M13",
+   "name": "icesheet/float: 3 symbols explained, 2 with a live value",
+   "ok": true,
+   "detail": "3/3 rows, live 2/2"
+  },
+  {
+   "gate": "M13",
+   "name": "icesheet/expand: 6 symbols explained, 3 with a live value",
+   "ok": true,
+   "detail": "6/6 rows, live 3/3"
+  },
+  {
+   "gate": "M13",
+   "name": "icesheet/budget: 4 symbols explained, 0 with a live value",
+   "ok": true,
+   "detail": "4/4 rows, live 0/0"
+  },
+  {
+   "gate": "M13",
+   "name": "live term: F_CO₂ reads +3.71 at 560 ppm and +7.42 at 1120 ppm, flagged ▲ while rising",
+   "ok": true,
+   "detail": "+3.71 W m⁻² → +7.42 W m⁻², up=true"
+  },
+  {
+   "gate": "M13",
+   "name": "desktop earth: every chain arrow shows its verb (warm the globe / polar feedbacks amplify / ratio of the two) without covering a node",
+   "ok": true,
+   "detail": "[[\"warm the globe\",100],[\"polar feedbacks amplify\",100],[\"ratio of the two\",100]]"
+  },
+  {
+   "gate": "M13",
+   "name": "desktop energy: every chain arrow shows its verb (traps infrared / less heat escapes / heats the ocean / warmer Earth radiates more) without covering a node",
+   "ok": true,
+   "detail": "[[\"traps infrared\",82],[\"less heat escapes\",99],[\"heats the ocean\",92],[\"warmer Earth radiates more\",100]]"
+  },
+  {
+   "gate": "M13",
+   "name": "desktop ocean: every chain arrow shows its verb (meets Earth’s rotation / turns layer by layer / adds up to) without covering a node",
+   "ok": true,
+   "detail": "[[\"meets Earth’s rotation\",100],[\"turns layer by layer\",100],[\"adds up to\",96]]"
+  },
+  {
+   "gate": "M13",
+   "name": "desktop density: every chain arrow shows its verb (set / compared with water around / sinks if +, rises if − / stops at) without covering a node",
+   "ok": true,
+   "detail": "[[\"set\",14],[\"compared with water around\",100],[\"sinks if +, rises if −\",90],[\"stops at\",38]]"
+  },
+  {
+   "gate": "M13",
+   "name": "desktop stommel: every chain arrow shows its verb (freshens / lightens polar water / drives / carries salt north) without covering a node",
+   "ok": true,
+   "detail": "[[\"freshens\",51],[\"lightens polar water\",100],[\"drives\",38],[\"carries salt north\",91]]"
+  },
+  {
+   "gate": "M13",
+   "name": "desktop seaice: every chain arrow shows its verb (pulls heat up / freezes water at the base / thickens the ice / heavier ice turns more) without covering a node",
+   "ok": true,
+   "detail": "[[\"pulls heat up\",100],[\"freezes water at the base\",100],[\"thickens the ice\",100],[\"heavier ice turns more\",100]]"
+  },
+  {
+   "gate": "M13",
+   "name": "desktop icesheet: every chain arrow shows its verb (minus / equals / loss raises the sea / adds up over time) without covering a node",
+   "ok": true,
+   "detail": "[[\"minus\",69],[\"equals\",71],[\"loss raises the sea\",100],[\"adds up over time\",100]]"
+  },
+  {
+   "gate": "M13",
+   "name": "desktop earth/_open: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop earth/anomaly: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop earth/time: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop earth/arctic: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop earth/gaps: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop earth/_free: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop energy/_open: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop energy/disc: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop energy/double: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop energy/delay: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop energy/balance: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop energy/aerosol: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop energy/_free: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop ocean/_open: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop ocean/wind: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop ocean/spiral: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop ocean/transport: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop ocean/south: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop ocean/_free: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop density/_open: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop density/parcel: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop density/cool: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop density/salt: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop density/pressure: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop density/neutral: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop density/_free: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop stommel/_open: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop stommel/boxes: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop stommel/thermal: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop stommel/saline: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop stommel/fresh: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop stommel/tip: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop stommel/_free: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop seaice/_open: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop seaice/freeze: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop seaice/thick: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop seaice/melt: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop seaice/drift: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop seaice/south: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop seaice/_free: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop icesheet/_open: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop icesheet/balance: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop icesheet/melt: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop icesheet/float: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop icesheet/expand: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop icesheet/budget: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "desktop icesheet/_free: every arrow/object label shown and clear of UI and each other",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "sea-ice force arrows balance: |τ_air + drag + Coriolis| < 0.1 % of τ_air; Coriolis ≪ drag",
+   "ok": true,
+   "detail": "residual 3.42e-17 of 0.1560"
+  },
+  {
+   "gate": "M13",
+   "name": "Stommel: fresh-water input is drawn and labelled",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "gate": "M13",
+   "name": "desktop: no console errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "1024 px: chain caption names the focused link",
+   "ok": true,
+   "detail": "CO₂ → traps infrared → Forcing F"
+  },
+  {
+   "gate": "M13",
+   "name": "phone earth/_open: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone earth/anomaly: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone earth/time: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone earth/arctic: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone earth/gaps: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone earth/_free: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone earth: every chain arrow sits on the same row as the node it points to",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M13",
+   "name": "phone energy/_open: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone energy/disc: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone energy/double: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone energy/delay: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone energy/balance: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone energy/aerosol: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone energy/_free: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone energy: every chain arrow sits on the same row as the node it points to",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M13",
+   "name": "phone ocean/_open: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone ocean/wind: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone ocean/spiral: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone ocean/transport: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone ocean/south: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone ocean/_free: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone ocean: every chain arrow sits on the same row as the node it points to",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M13",
+   "name": "phone density/_open: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone density/parcel: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone density/cool: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone density/salt: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone density/pressure: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone density/neutral: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone density/_free: every arrow/object label shown and clear",
+   "ok": false,
+   "detail": "hidden: ↓ sinking: denser than the water here by"
+  },
+  {
+   "gate": "M13",
+   "name": "phone density: every chain arrow sits on the same row as the node it points to",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M13",
+   "name": "phone stommel/_open: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone stommel/boxes: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone stommel/thermal: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone stommel/saline: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone stommel/fresh: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone stommel/tip: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone stommel/_free: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone stommel: every chain arrow sits on the same row as the node it points to",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M13",
+   "name": "phone seaice/_open: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone seaice/freeze: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone seaice/thick: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone seaice/melt: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone seaice/drift: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone seaice/south: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone seaice/_free: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone seaice: every chain arrow sits on the same row as the node it points to",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M13",
+   "name": "phone icesheet/_open: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone icesheet/balance: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone icesheet/melt: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone icesheet/float: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone icesheet/expand: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone icesheet/budget: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone icesheet/_free: every arrow/object label shown and clear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "M13",
+   "name": "phone icesheet: every chain arrow sits on the same row as the node it points to",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "gate": "M13",
+   "name": "phone guided beat: dock shows the spotlighted control only, plus \"All controls\"",
+   "ok": true,
+   "detail": "{\"h\":113,\"sliders\":1,\"all\":3,\"spot\":true,\"more\":\"All controls ▾\"}"
+  },
+  {
+   "gate": "M13",
+   "name": "phone: \"All controls\" reveals every control",
+   "ok": true,
+   "detail": "{\"h\":232.46875,\"sliders\":3,\"all\":3,\"spot\":true,\"more\":\"Fewer controls ▴\"}"
+  },
+  {
+   "gate": "M13",
+   "name": "phone free play: every control shown",
+   "ok": true,
+   "detail": "{\"h\":232.46875,\"sliders\":3,\"all\":3,\"spot\":true,\"more\":\"Fewer controls ▴\"}"
+  },
+  {
+   "gate": "M13",
+   "name": "phone: an open Equation drawer fits the screen width",
+   "ok": true,
+   "detail": "{\"sw\":364,\"cw\":364,\"doc\":390,\"vw\":390}"
+  },
+  {
+   "gate": "M13",
+   "name": "phone: no console errors",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

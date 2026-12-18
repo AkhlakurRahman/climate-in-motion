@@ -6,8 +6,8 @@ import { readFileSync } from 'node:fs';
 const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
 const main = readFileSync(new URL('../../src/main.js', import.meta.url), 'utf8');
 
-test('release: package.json is v0.2.0 (CIM-02)', () => {
-  assert.equal(pkg.version, '0.2.0');
+test('release: package.json is v0.3.0 (CIM-03)', () => {
+  assert.equal(pkg.version, '0.3.0');
 });
 
 test('release: app footer VERSION equals package.json version (no -dev suffix)', () => {

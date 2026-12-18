@@ -112,6 +112,7 @@ export async function gateM12({ open, check, shot }) {
       return out;
     });
     check(G, `phone ${ch.id}: every chain node fully on screen, text inside its node`, chain.length === 0, chain.join('; '));
+    if (await mo.page.locator('#controlbar.compact').count()) { await mo.page.locator('#controlbar .more').click(); await mo.page.waitForTimeout(150); } // CIM-03: guided phone dock is compact; check the full set
     const dock = await mo.page.evaluate(() => { const b = document.querySelector('#controlbar'); return { sh: b.scrollHeight, ch: b.clientHeight }; });
     check(G, `phone ${ch.id}: control dock shows all controls without inner scrolling`, dock.sh <= dock.ch + 1, JSON.stringify(dock));
     const clash = await mo.page.evaluate(() => {

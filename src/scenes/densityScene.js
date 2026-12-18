@@ -67,9 +67,10 @@ export function createDensityScene(app) {
     const labels = createLabels(app.stage3d);
     const anchor = (x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); scene.add(o); return o; };
     const L = {
-      parcel: labels.add(parcel.group, { text: '', offset: [0, 0.45, 0] }),
-      water: labels.add(parcel.group, { text: '', cls: 'small', offset: [1.55, -0.1, 0] }),
-      neutral: labels.add(column.neutral, { text: '', offset: [-1.7, 0.05, 1.1] }),
+      parcel: labels.add(parcel.group, { text: '', cls: 'key', offset: [0, 0.45, 0] }),
+      water: labels.add(parcel.group, { text: '', cls: 'small key', offset: [1.55, -0.1, 0] }),
+      move: labels.add(arrow.group, { text: '', cls: 'small key', offset: [1.0, 0, 0] }),
+      neutral: labels.add(column.neutral, { text: '', cls: 'key', offset: [-1.7, 0.05, 1.1] }),
     };
     for (const z of [0, 1000, 2000, 3000]) labels.add(anchor(1.25, Y(z), 1.25), { text: `${z} m`, cls: 'small' });
     labels.add(anchor(-1.2, Y(0) + 0.25, -1.1), { text: 'warm, light surface water', cls: 'small' });
@@ -97,6 +98,7 @@ export function createDensityScene(app) {
     L.parcel.set(`ρ <b>${rho().toFixed(2)}</b> · ${s.T.toFixed(1)} °C · ${s.S.toFixed(1)} g/kg`);
     L.water.set(`water here ${rhoWater().toFixed(2)} kg m⁻³`);
     L.neutral.set(`neutral depth <b>${neutral().toFixed(0)} m</b>`);
+    L.move.set(s.w > 0 ? `↓ sinks: denser by ${Math.abs(drho()).toFixed(2)}` : `↑ rises: lighter by ${Math.abs(drho()).toFixed(2)}`);
   }
 
   // ------------------------------------------------------------------ DOM

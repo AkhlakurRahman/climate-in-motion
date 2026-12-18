@@ -21,7 +21,7 @@ export function createEnergyScene(app) {
   const s = { co2: E.CO2_REF, aerosol: 0, T: 0, t: 0, since: 0, spread: 0, spreadGoal: null, rate: 1, playing: true, history: [] };
   let three = null, dom = {}, chart = null, chartClock = 0;
   const CAMS = {
-    wide: { side: { pos: [-0.6, 2.4, 12.6], target: [-2.4, 0.75, 0] }, planet: { pos: [3.4, 1.4, 7.8], target: [0.9, 0.2, 0] }, wide: { pos: [-1.2, 4.0, 15.6], target: [-2.0, 0.2, 0] } },
+    wide: { side: { pos: [-0.6, 2.4, 12.6], target: [-2.4, 0.75, 0] }, planet: { pos: [3.9, 1.7, 8.9], target: [0.9, 0.55, 0] }, wide: { pos: [-1.2, 4.0, 15.6], target: [-2.0, 0.2, 0] } },
     narrow: { side: { pos: [3.2, 2.4, 7.6], target: [-2.2, 0.5, 0] }, planet: { pos: [2.2, 1.3, 5.0], target: [0, 0.4, 0] }, wide: { pos: [3.8, 3.4, 9.8], target: [-2.2, 0.4, 0] } },
   };
   let camKey = 'side';
@@ -102,10 +102,10 @@ export function createEnergyScene(app) {
     const L = {
       sun: labels.add(sun, { text: 'Sun · S₀ = 1360 W m⁻²', offset: [0, 1.25, 0] }),
       disc: labels.add(skin.mesh, { text: '', offset: [-1.55, -1.25, 0] }),
-      absorbed: labels.add(absorbed.group, { text: '', offset: [0.2, 0.15, 0] }),
-      reflected: labels.add(reflected.group, { text: '', cls: 'small', offset: [-0.55, 0.55, 0] }),
-      outgoing: labels.add(outgoing.group, { text: '', offset: [0.45, 1.55, 0] }),
-      net: labels.add(net.group, { text: '', offset: [0.5, -0.32, 0] }),
+      absorbed: labels.add(absorbed.group, { text: '', cls: 'key', offset: [-0.2, -0.3, 0] }),
+      reflected: labels.add(reflected.group, { text: '', cls: 'small key', offset: [-0.55, 0.55, 0] }),
+      outgoing: labels.add(outgoing.group, { text: '', cls: 'key', offset: [0.35, 0.75, 0] }),
+      net: labels.add(net.group, { text: '', cls: 'key', offset: [0.5, -0.32, 0] }),
       shell: labels.add(shell.group, { text: 'effective emission level', cls: 'small', offset: [1.0, 0.55, 0] }),
     };
     three = { scene, camera, controls, sun, planet, photons, seeds, skin, shell, absorbed, reflected, outgoing, net, labels, L, home: { pos: camera.position.clone(), target: controls.target.clone() }, userMoved: false, narrow: false };
@@ -138,10 +138,10 @@ export function createEnergyScene(app) {
     net.group.rotation.z = r >= 0 ? Math.PI * 0.75 : -Math.PI * 0.25; // toward the planet = gaining energy
     net.setColor(r >= 0 ? 0xff9b5b : 0x5fb4ff);
     planet.material.emissiveIntensity = Math.max(0, Math.min(0.2, s.T * 0.05));
-    L.absorbed.set(`absorbed ${ASR.toFixed(0)}`);
-    L.reflected.set(`reflected ${REFLECTED.toFixed(0)}`);
-    L.outgoing.set(`outgoing heat ${olr().toFixed(1)}`);
-    L.net.set(Math.abs(r) < 0.005 ? 'in balance' : `${r > 0 ? 'gaining' : 'losing'} ${Math.abs(r).toFixed(2)} W m⁻²`);
+    L.absorbed.set(`↓ sunlight absorbed <b>${ASR.toFixed(0)}</b> W m⁻²`);
+    L.reflected.set(`↗ sunlight reflected ${REFLECTED.toFixed(0)}`);
+    L.outgoing.set(`↑ infrared heat to space <b>${olr().toFixed(1)}</b>`);
+    L.net.set(Math.abs(r) < 0.005 ? 'in balance' : `net ${r > 0 ? 'gain → warming' : 'loss → cooling'} <b>${Math.abs(r).toFixed(2)}</b> W m⁻²`);
     three.net.group.visible = Math.abs(r) >= 0.005;
   }
 
